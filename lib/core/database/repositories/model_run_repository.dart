@@ -203,6 +203,71 @@ class ModelRunRepository {
     });
   }
 
+  /// Saves a successful Skin Lesion Classification run.
+  ///
+  /// [scores] is a map of class label → probability in training order:
+  ///   {'akiec': ..., 'bcc': ..., 'bkl': ..., 'df': ..., 'mel': ..., 'nv': ..., 'vasc': ...}
+  Future<void> saveSuccessfulSkinLesionRun({
+    required String runId,
+    required String resultId,
+    required String findingId,
+    required String examinationId,
+    required String modelId,
+    required String modelVersionId,
+    required String inputImageId,
+    required DateTime inputImageDate,
+    required DateTime executionTimestamp,
+    required String prediction,
+    required double confidence,
+    required Map<String, double> scores,
+  }) {
+    return database.transaction(() async {
+      await database
+          .into(database.modelRuns)
+          .insert(
+            ModelRunsCompanion.insert(
+              id: runId,
+              examinationId: examinationId,
+              modelId: modelId,
+              modelVersionId: modelVersionId,
+              inputImageId: inputImageId,
+              inputImageDate: inputImageDate,
+              executionTimestamp: executionTimestamp,
+            ),
+          );
+
+      await database
+          .into(database.modelRunResults)
+          .insert(
+            ModelRunResultsCompanion.insert(
+              id: resultId,
+              modelRunId: runId,
+              status: 'SUCCESS',
+              confidence: Value(confidence.toString()),
+              rawModelOutput: Value(
+                jsonEncode({
+                  'prediction': prediction,
+                  'modelType': 'skin_lesion',
+                  ...scores,
+                }),
+              ),
+            ),
+          );
+
+      await database
+          .into(database.modelFindings)
+          .insert(
+            ModelFindingsCompanion.insert(
+              id: findingId,
+              modelRunResultId: resultId,
+              label: 'classification',
+              value: prediction,
+              confidence: Value(confidence.toString()),
+            ),
+          );
+    });
+  }
+
   Future<List<ModelRun>> getRunsForExamination(String examinationId) {
     return (database.select(database.modelRuns)
           ..where((run) => run.examinationId.equals(examinationId))

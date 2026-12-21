@@ -104,6 +104,9 @@ class MedicalModelRepository {
   static const String diabeticRetinopathyVersionId =
       'wisteria-diabetic-retinopathy-resnet18-v1';
 
+  static const String skinLesionModelId = 'wisteria-skin-lesion-resnet18';
+  static const String skinLesionVersionId = 'wisteria-skin-lesion-resnet18-v1';
+
   Future<({String modelId, String versionId})> ensureBundledPneumoniaModel() async {
     await ModelRegistryService(database).synchronizeCatalog();
     return (modelId: bundledModelId, versionId: bundledVersionId);

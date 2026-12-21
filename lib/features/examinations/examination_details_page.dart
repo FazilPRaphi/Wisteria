@@ -56,6 +56,13 @@ String? _validateModality({
         'Please select a retinal fundus image.';
   }
 
+  // Skin Lesion model accepts Dermoscopy only.
+  if (mod == 'dermoscopy' && img != 'dermoscopy') {
+    return 'The $modelDisplayName model requires a dermoscopy image, '
+        'but the selected image has modality "$imageModality". '
+        'Please select a dermoscopy image.';
+  }
+
   return null;
 }
 
@@ -213,11 +220,20 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                           'FUNDUS')) ||
               _examination?.examinationType.toUpperCase() == 'RETINAL FUNDUS' ||
               _examination?.examinationType.toUpperCase() == 'OPHTHALMOLOGY';
+          final isDermoscopy = (_medicalImages.isNotEmpty &&
+                  _medicalImages.first.modality.toUpperCase() ==
+                      'DERMOSCOPY') ||
+              _examination?.examinationType.toUpperCase() == 'DERMOSCOPY' ||
+              _examination?.examinationType.toUpperCase() == 'DERMATOLOGY' ||
+              (_examination?.examinationType.toUpperCase().contains('SKIN') ??
+                  false);
           final preferredModelId = isMri
               ? MedicalModelRepository.brainTumorModelId
               : (isFundus
                   ? MedicalModelRepository.diabeticRetinopathyModelId
-                  : MedicalModelRepository.bundledModelId);
+                  : (isDermoscopy
+                      ? MedicalModelRepository.skinLesionModelId
+                      : MedicalModelRepository.bundledModelId));
 
           final matchedChoice = choices
               .where((c) => c.model.id == preferredModelId)
@@ -297,6 +313,8 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
       } else if (modelId ==
           MedicalModelRepository.diabeticRetinopathyModelId) {
         await _runDiabeticRetinopathyInference(image, choice);
+      } else if (modelId == MedicalModelRepository.skinLesionModelId) {
+        await _runSkinLesionInference(image, choice);
       } else {
         throw UnsupportedError(
           'No inference implementation for model "$modelId". '
@@ -406,6 +424,35 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
     final findingId = const Uuid().v4();
 
     await _modelRunRepository.saveSuccessfulDiabeticRetinopathyRun(
+      runId: runId,
+      resultId: resultId,
+      findingId: findingId,
+      examinationId: widget.examinationId,
+      modelId: choice.model.id,
+      modelVersionId: choice.version.id,
+      inputImageId: image.id,
+      inputImageDate: image.clinicalDate,
+      executionTimestamp: result.executedAt,
+      prediction: result.prediction,
+      confidence: result.confidence,
+      scores: result.scores,
+    );
+  }
+
+  Future<void> _runSkinLesionInference(
+    MedicalImage image,
+    _InstalledModelChoice choice,
+  ) async {
+    final service = SkinLesionInferenceService.instance;
+    await service.initialize();
+
+    final result = await service.analyzeImage(File(image.filePath));
+
+    final runId = const Uuid().v4();
+    final resultId = const Uuid().v4();
+    final findingId = const Uuid().v4();
+
+    await _modelRunRepository.saveSuccessfulSkinLesionRun(
       runId: runId,
       resultId: resultId,
       findingId: findingId,
@@ -586,6 +633,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
       'X-Ray',
       'CT',
       'MRI',
+      'Dermoscopy',
       'Ultrasound',
       'Mammography',
       'Other',
@@ -825,6 +873,9 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
 
     final isMri = examination.examinationType.toUpperCase().contains('MRI') ||
         examination.examinationType.toUpperCase().contains('BRAIN');
+    final isDermoscopy =
+        examination.examinationType.toUpperCase().contains('DERMOSCOPY') ||
+            examination.examinationType.toUpperCase().contains('SKIN');
 
     return Scaffold(
       backgroundColor: colors.background,
@@ -883,7 +934,12 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             // 1. Prominent Examination Header Banner
-                            _buildHeaderHero(examination, isMri, colors),
+                            _buildHeaderHero(
+                              examination,
+                              isMri,
+                              isDermoscopy,
+                              colors,
+                            ),
 
                             const SizedBox(height: 24),
 
@@ -968,9 +1024,12 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
   Widget _buildHeaderHero(
     Examination examination,
     bool isMri,
+    bool isDermoscopy,
     WisteriaColorPalette colors,
   ) {
-    final typeAccent = isMri ? const Color(0xFF8E24AA) : colors.primary;
+    final typeAccent = isMri
+        ? const Color(0xFF8E24AA)
+        : (isDermoscopy ? const Color(0xFFD84315) : colors.primary);
 
     return Container(
       width: double.infinity,
@@ -999,7 +1058,11 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                     ),
             ),
             child: Icon(
-              isMri ? Icons.psychology_outlined : Icons.favorite_border_rounded,
+              isMri
+                  ? Icons.psychology_outlined
+                  : (isDermoscopy
+                      ? Icons.healing_outlined
+                      : Icons.favorite_border_rounded),
               color: Theme.of(context).brightness == Brightness.dark
                   ? Colors.white
                   : typeAccent,
@@ -1465,7 +1528,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Attach an X-Ray or MRI image to enable automated AI diagnostic inference.',
+                    'Attach an X-Ray, MRI, retinal fundus, or dermoscopy image to enable automated AI diagnostic inference.',
                     style: TextStyle(
                       fontSize: 12,
                       color: colors.textMuted,
@@ -1488,7 +1551,10 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
   ) {
     final isSelected = _selectedImageId == image.id;
     final isMri = image.modality.toUpperCase() == 'MRI';
-    final tagColor = isMri ? const Color(0xFF8E24AA) : colors.primary;
+    final isDermoscopy = image.modality.toUpperCase() == 'DERMOSCOPY';
+    final tagColor = isMri
+        ? const Color(0xFF8E24AA)
+        : (isDermoscopy ? const Color(0xFFD84315) : colors.primary);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -1854,13 +1920,18 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
         rawOutput?['modelType'] == 'diabetic_retinopathy' ||
             inference.modelName.toLowerCase().contains('diabetic') ||
             inference.modelName.toLowerCase().contains('retinopathy');
+    final isSkinLesion = rawOutput?['modelType'] == 'skin_lesion' ||
+        inference.modelName.toLowerCase().contains('skin');
 
     final isPneumonia = prediction.toUpperCase() == 'PNEUMONIA';
     final isNoTumor = prediction.toLowerCase() == 'notumor';
     final isNoDr = prediction == 'No_DR';
+    final isHighRiskSkinLesion =
+        SkinLesionInferenceService.highRiskClasses.contains(prediction);
     final isAlertCondition = isPneumonia ||
         (!isNoTumor && isBrainTumor) ||
-        (!isNoDr && isDiabeticRetinopathy);
+        (!isNoDr && isDiabeticRetinopathy) ||
+        (isSkinLesion && isHighRiskSkinLesion);
     final alertColor = isAlertCondition ? colors.warning : colors.success;
 
     // Actual probability scores for Pneumonia
@@ -1936,6 +2007,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                           prediction,
                           isBrainTumor: isBrainTumor,
                           isDiabeticRetinopathy: isDiabeticRetinopathy,
+                          isSkinLesion: isSkinLesion,
                         ),
                         style: TextStyle(
                           fontSize: 18,
@@ -1993,7 +2065,10 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Actual Pneumonia & Normal Progress Bars
-                if (!isBrainTumor && (normalProb != null || pneumoniaProb != null)) ...[
+                if (!isBrainTumor &&
+                    !isDiabeticRetinopathy &&
+                    !isSkinLesion &&
+                    (normalProb != null || pneumoniaProb != null)) ...[
                   Text(
                     'PROBABILITY DISTRIBUTION',
                     style: TextStyle(
@@ -2131,6 +2206,56 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                       colors: colors,
                     ),
                   ],
+                  const SizedBox(height: 14),
+                ],
+
+                // Skin Lesion Multi-Class Bars (exact training order 0..6)
+                if (isSkinLesion && rawOutput != null) ...[
+                  Text(
+                    'CLASS PROBABILITIES',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w700,
+                      color: colors.textMuted,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  for (var i = 0;
+                      i < SkinLesionInferenceService.classLabels.length;
+                      i++) ...[
+                    if (rawOutput[SkinLesionInferenceService.classLabels[i]]
+                        is num) ...[
+                      _buildProbabilityBar(
+                        label:
+                            '${SkinLesionInferenceService.classDisplayNames[i]} (${SkinLesionInferenceService.classLabels[i]})',
+                        percentage: (rawOutput[SkinLesionInferenceService
+                                .classLabels[i]] as num)
+                            .toDouble(),
+                        color: const [
+                          Color(0xFFFB8C00), // akiec
+                          Color(0xFFE53935), // bcc
+                          Color(0xFF0288D1), // bkl
+                          Color(0xFF26A69A), // df
+                          Color(0xFFB71C1C), // mel
+                          Color(0xFF43A047), // nv
+                          Color(0xFF8E24AA), // vasc
+                        ][i],
+                        colors: colors,
+                      ),
+                      if (i < SkinLesionInferenceService.classLabels.length - 1)
+                        const SizedBox(height: 6),
+                    ],
+                  ],
+                  const SizedBox(height: 10),
+                  Text(
+                    'Experimental AI-assisted finding requiring qualified doctor review. Not a definitive diagnosis.',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: colors.textMuted,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
                   const SizedBox(height: 14),
                 ],
 
@@ -2651,7 +2776,16 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
     String prediction, {
     required bool isBrainTumor,
     required bool isDiabeticRetinopathy,
+    required bool isSkinLesion,
   }) {
+    if (isSkinLesion) {
+      final idx = SkinLesionInferenceService.classLabels.indexOf(prediction);
+      if (idx >= 0) {
+        return '${SkinLesionInferenceService.classDisplayNames[idx]} ($prediction)';
+      }
+      return prediction;
+    }
+
     if (isDiabeticRetinopathy) {
       switch (prediction) {
         case 'No_DR':

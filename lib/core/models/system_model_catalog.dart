@@ -98,11 +98,44 @@ class SystemModelCatalog {
     isSupported: true,
   );
 
+  /// Skin Lesion ResNet18 V5 model.
+  ///
+  /// Seven-class classification of dermoscopy images (HAM10000 / ISIC 2018).
+  /// Input: [1, 3, 224, 224] float32, tensor name 'input', RGB, ImageNet normalization.
+  /// Output: [1, 7] raw logits, tensor name 'output'. Softmax applied at runtime.
+  /// Class order (matching training notebook exactly):
+  ///   0 = akiec (Actinic Keratoses and Intraepithelial Carcinoma)
+  ///   1 = bcc   (Basal Cell Carcinoma)
+  ///   2 = bkl   (Benign Keratosis-like Lesions)
+  ///   3 = df    (Dermatofibroma)
+  ///   4 = mel   (Melanoma)
+  ///   5 = nv    (Melanocytic Nevi)
+  ///   6 = vasc  (Vascular Lesions)
+  static const CatalogModel skinLesionResNet18 = CatalogModel(
+    id: 'wisteria-skin-lesion-resnet18',
+    displayName: 'Skin Lesion ResNet18 V5',
+    description:
+        'Experimental seven-class skin lesion classification from dermoscopy images. '
+        'Classes: akiec, bcc, bkl, df, mel, nv, vasc. Locally bundled ONNX model. '
+        'AI-assisted findings require doctor review and are not definitive diagnoses.',
+    task: 'Skin Lesion Classification',
+    modality: 'Dermoscopy',
+    architecture: 'ResNet-18',
+    runtime: 'ONNX Runtime',
+    inputRequirements: '224x224 RGB Dermoscopy Image Tensor (NCHW, Float32)',
+    outputClasses: ['akiec', 'bcc', 'bkl', 'df', 'mel', 'nv', 'vasc'],
+    assetPath: 'assets/models/wisteria_skin_resnet18_v5.onnx',
+    version: '5.0.0',
+    compatibility: 'Wisteria 1.0',
+    isSupported: true,
+  );
+
   /// Predefined catalog of authoritative medical AI models supported by Wisteria.
   static List<CatalogModel> get allModels => [
         pneumoniaResNet18,
         brainTumorResNet18,
         diabeticRetinopathyResNet18,
+        skinLesionResNet18,
       ];
 
   static CatalogModel? getById(String id) {
