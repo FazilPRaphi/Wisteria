@@ -76,6 +76,15 @@ class PatientRepository {
   }
 
   Future<bool> deletePatient(String id) async {
+    if (await (database.select(database.medicalDocuments)
+              ..where((d) => d.patientId.equals(id))
+              ..limit(1))
+            .getSingleOrNull() !=
+        null) {
+      throw StateError(
+        'Remove the patient’s medical documents first to preserve source files and evidence.',
+      );
+    }
     final deletedRows = await (database.delete(
       database.patients,
     )..where((patient) => patient.id.equals(id))).go();

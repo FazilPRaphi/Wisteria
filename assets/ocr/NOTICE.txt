@@ -1,0 +1,20 @@
+Wisteria offline document recognition
+
+PaddlePaddle PP-OCRv6 medium ONNX models and PaddleOCR dictionary
+Apache License 2.0 (see LICENSE.txt).
+
+det.onnx
+https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_onnx/blob/61323801669c338b7891481ec7bac61ce31b576a/inference.onnx
+SHA-256 eb13b44b25bb36f89528b68720af8a61d9cf381176107f465db1757b65d086e1
+
+inference.onnx
+https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx/blob/50c7eacafc52fa7bcf4194e8cd08e46f8558504b/inference.onnx
+SHA-256 9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba
+
+ppocr_v6_dict.txt
+https://github.com/PaddlePaddle/PaddleOCR/blob/main/ppocr/utils/dict/ppocrv6_dict.txt
+Modified by adding the space class as the last line for pp_ocr 0.5.5.
+SHA-256 d051391881962ec266c4b4ee7b6a493fa2aeabaa2cd9ee369148cf3f6980af99
+
+OpenCV 4.12.0 for Windows, Apache License 2.0
+https://github.com/opencv/opencv/releases/tag/4.12.0

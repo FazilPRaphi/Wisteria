@@ -123,7 +123,7 @@ For desktop development on Windows, install:
 
 Optional for AI features:
 
-- [Ollama](https://ollama.com/) for WisChat
+- [Ollama](https://ollama.com/) for WisChat, structured document extraction and examination insights
 - A compatible local model such as `gemma3:4b`
 
 ### 1. Clone the repository
@@ -133,11 +133,14 @@ git clone https://github.com/FazilPRaphi/Wisteria.git
 cd Wisteria
 ```
 
-### 2. Install Flutter dependencies
+### 2. Install Flutter and Windows OCR dependencies
 
-```bash
+```powershell
 flutter pub get
+.\tool\setup_windows_ocr.ps1
 ```
+
+The setup script checks for OpenCV 4.12.0 under `.windows-deps`. On a new machine it downloads the Windows archive and verifies its SHA-256 checksum before extraction. For offline setup, place the archive at `.windows-deps/opencv-4.12.0-windows.exe` before running the script. The Windows build packages the OpenCV DLL, a shared ONNX Runtime and the [PaddleOCR assets](assets/ocr/NOTICE.txt).
 
 ### 3. Verify the environment
 
@@ -153,7 +156,7 @@ Resolve any issues reported by Flutter before running the app.
 flutter run -d windows
 ```
 
-### 5. Optional: configure WisChat
+### 5. Configure local AI features
 
 Install Ollama and pull the model used by the app:
 
@@ -161,7 +164,14 @@ Install Ollama and pull the model used by the app:
 ollama pull gemma3:4b
 ```
 
-Then start Ollama locally so the WisChat tab can communicate with `http://localhost:11434`.
+Start Ollama locally on `http://localhost:11434`. If Ollama is unavailable, imported files remain in the patient's record. Use **Retry Extraction** after the model becomes available.
+
+## Medical History & Trends
+
+1. Open a patient and choose **Medical History & Trends**. Select **Import Medical Document** to add one or more PDFs, PNGs or JPEGs.
+2. Review the extracted text, identity, dates, findings and units against the original. **Save Draft** keeps corrections for later. **Save Verified Record** makes the reviewed information eligible for examination context.
+3. Use **Clinical Timeline** to review dated events. **Trends** requires verified numerical results with the same test name and unit on at least two clinical dates.
+4. In a new or existing examination, select the history window and any older verified documents. **Generate clinical insight** saves a draft and the source snapshots used to generate it. Check the draft against those snapshots before relying on it.
 
 ## Testing
 
@@ -175,12 +185,15 @@ Focused checks can also be run on individual files, for example:
 
 ```bash
 flutter test test/widget_test.dart
+flutter test test/medical_history_test.dart
 flutter test test/offline_model_verification_test.dart
 ```
 
 ## Local data and privacy
 
 Wisteria stores clinical information locally on the device. The app uses local SQLite storage for patient and examination data, while model and chat-related data are kept in local application storage paths.
+
+Schema version 5 adds medical document metadata, text and review state. Original files live under the application support directory in `Wisteria/patients/<patient-id>/documents/<document-id>/`. Back up both the database and this directory. Deleting a document removes its managed copy and leaves the selected source file intact. A saved examination citation blocks deletion to preserve evidence.
 
 Important reminders:
 

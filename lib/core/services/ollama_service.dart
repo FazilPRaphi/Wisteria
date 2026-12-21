@@ -35,11 +35,7 @@ class OllamaService {
   /// or malformed responses.
   Stream<String> chatStream(List<Map<String, String>> messages) async* {
     final uri = Uri.parse('$baseUrl/api/chat');
-    final payload = {
-      'model': model,
-      'messages': messages,
-      'stream': true,
-    };
+    final payload = {'model': model, 'messages': messages, 'stream': true};
     final body = jsonEncode(payload);
 
     HttpClient? client;
@@ -73,10 +69,7 @@ class OllamaService {
             errorMessage = errorBody;
           }
         }
-        throw OllamaException(
-          errorMessage,
-          type: OllamaErrorType.serverError,
-        );
+        throw OllamaException(errorMessage, type: OllamaErrorType.serverError);
       }
 
       // Stream decoder handles multi-byte UTF-8 split across packets,
@@ -156,6 +149,86 @@ class OllamaService {
     return buffer.toString();
   }
 
+  /// Strict local-only mode for clinical records. No streaming fragments,
+  /// redirects, system proxies or remote model tags are accepted here.
+  Future<Map<String, dynamic>> structured(
+    String instructions,
+    Object data,
+    Map<String, dynamic> schema, {
+    Future<void>? cancel,
+  }) async {
+    final endpoint = Uri.parse('$baseUrl/api/chat');
+    if (!{'localhost', '127.0.0.1', '::1'}.contains(endpoint.host) ||
+        model.contains('cloud')) {
+      throw const OllamaException(
+        'Clinical requests require a local Ollama model.',
+      );
+    }
+    final client = HttpClient()..connectionTimeout = timeout;
+    client.findProxy = (_) => 'DIRECT';
+    cancel?.then((_) {
+      client.close(force: true);
+    });
+    try {
+      final request = await client.postUrl(endpoint).timeout(timeout);
+      request.followRedirects = false;
+      request.headers.contentType = ContentType.json;
+      request.add(
+        utf8.encode(
+          jsonEncode({
+            'model': model,
+            'stream': false,
+            'format': schema,
+            'options': {'temperature': 0, 'num_ctx': 8192, 'num_predict': 3000},
+            'messages': [
+              {
+                'role': 'system',
+                'content':
+                    '$instructions\nUse exactly this JSON schema. Keep the answer brief and do not repeat items.\n${jsonEncode(schema)}',
+              },
+              {'role': 'user', 'content': jsonEncode(data)},
+            ],
+          }),
+        ),
+      );
+      final response = await request.close().timeout(timeout);
+      if (response.statusCode != 200) {
+        throw OllamaException(
+          'Ollama returned HTTP ${response.statusCode}. Check the installed $model model.',
+        );
+      }
+      final body = jsonDecode(
+        await response.transform(utf8.decoder).join().timeout(timeout),
+      );
+      if (body is! Map ||
+          body['done'] != true ||
+          body['done_reason'] == 'length' ||
+          body['message'] is! Map ||
+          body['message']['content'] is! String) {
+        throw const FormatException('Incomplete local model response.');
+      }
+      final value = jsonDecode(body['message']['content']);
+      if (value is! Map<String, dynamic>) {
+        throw const FormatException('Expected a JSON object.');
+      }
+      return value;
+    } on TimeoutException {
+      throw const OllamaException(
+        'Ollama timed out. Retry after the model loads.',
+      );
+    } on IOException {
+      throw const OllamaException(
+        'Cannot reach local Ollama. Start Ollama and retry.',
+      );
+    } on FormatException {
+      throw const OllamaException(
+        'Ollama returned incomplete or invalid JSON. Retry extraction.',
+      );
+    } finally {
+      client.close(force: true);
+    }
+  }
+
   /// Checks whether Ollama is reachable at [baseUrl].
   Future<bool> isAvailable() async {
     HttpClient? client;
@@ -165,8 +238,9 @@ class OllamaService {
       final request = await client
           .getUrl(Uri.parse(baseUrl))
           .timeout(const Duration(seconds: 3));
-      final response =
-          await request.close().timeout(const Duration(seconds: 3));
+      final response = await request.close().timeout(
+        const Duration(seconds: 3),
+      );
       await response.drain<void>();
       return response.statusCode == 200;
     } catch (_) {

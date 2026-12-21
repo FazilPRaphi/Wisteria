@@ -179,14 +179,14 @@ class _PatientDetailsPageState extends State<PatientDetailsPage> {
                   final desktopCardHeight =
                       ((viewportConstraints.maxHeight - 60 - 20) / 2).clamp(
                         225.0,
-                        300.0,
+                        350.0,
                       );
 
                   return SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(28, 24, 28, 36),
                     child: Center(
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 1320),
+                        constraints: const BoxConstraints(maxWidth: 1380),
                         child: LayoutBuilder(
                           builder: (context, constraints) {
                             final width = constraints.maxWidth;
@@ -355,7 +355,7 @@ class _PatientDetailsPageState extends State<PatientDetailsPage> {
       imagePath: 'assets/images/patient analytics.jpg',
       title: 'Patient Analytics',
       description:
-          'Longitudinal statistical summaries, automated diagnostic trends, and AI risk stratification',
+          'Screening distribution, model confidence and examination history',
       badgeColor: const Color(0xFF0891B2),
       height: height,
       onTap: _openPatientAnalytics,

@@ -696,6 +696,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.5.2"
+  pp_ocr:
+    dependency: "direct main"
+    description:
+      name: pp_ocr
+      sha256: "60ac582be9ecdf32860f941fff3c9688183a2b595ebf32dd23767adb0cb5c194"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.5.5"
   pub_semver:
     dependency: transitive
     description:

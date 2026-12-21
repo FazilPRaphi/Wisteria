@@ -55,7 +55,30 @@ add_subdirectory("runner")
 
 # Generated plugin build rules, which manage building the plugins and adding
 # them to the application.
+# pp_ocr and the classifier plugin must load the same ONNX Runtime DLL.
+# flutter_onnxruntime configures its x64 SDK before pp_ocr is configured.
+set(ONNXRUNTIME_VERSION "1.22.0" CACHE STRING "Shared ONNX Runtime version")
+set(ONNXRUNTIME_ROOT "${CMAKE_BINARY_DIR}/plugins/flutter_onnxruntime/onnxruntime/onnxruntime-win-x64-${ONNXRUNTIME_VERSION}")
+set(WISTERIA_OPENCV "${CMAKE_CURRENT_SOURCE_DIR}/../.windows-deps/opencv/build")
+if(EXISTS "${WISTERIA_OPENCV}/OpenCVConfig.cmake")
+  set(OpenCV_DIR "${WISTERIA_OPENCV}/x64/vc16/lib")
+  # OpenCV only publishes Debug and Release import libraries.
+  set(CMAKE_MAP_IMPORTED_CONFIG_PROFILE Release)
+elseif(NOT DEFINED OpenCV_DIR AND NOT DEFINED ENV{OpenCV_DIR})
+  message(FATAL_ERROR "OpenCV missing. Run tool/setup_windows_ocr.ps1 from the Wisteria project root.")
+endif()
 include(flutter/generated_plugins.cmake)
+unset(CMAKE_MAP_IMPORTED_CONFIG_PROFILE)
+if(MSVC AND TARGET pp_ocr_plugin)
+  # pp_ocr 0.5.5 uses getenv and shadows a parameter in its preprocessor.
+  # Native debug logging includes the entire OCR transcript by default.
+  target_compile_definitions(pp_ocr_plugin PRIVATE _CRT_SECURE_NO_WARNINGS PADDLE_OCR_DEBUG=0)
+  target_compile_options(pp_ocr_plugin PRIVATE /wd4457 /wd4189 /wd4101)
+endif()
+if(EXISTS "${WISTERIA_OPENCV}/OpenCVConfig.cmake")
+  list(APPEND PLUGIN_BUNDLED_LIBRARIES
+    "${WISTERIA_OPENCV}/x64/vc16/bin/opencv_world4120$<$<CONFIG:Debug>:d>.dll")
+endif()
 
 
 # === Installation ===

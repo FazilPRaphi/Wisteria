@@ -1,0 +1,2 @@
+# Recognizer class IDs depend on exact dictionary bytes, including the final space.
+assets/ocr/ppocr_v6_dict.txt -text -diff
