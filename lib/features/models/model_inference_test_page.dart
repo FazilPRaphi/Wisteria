@@ -8,7 +8,7 @@ import '../../core/services/onnx_inference_service.dart';
 import '../../core/theme/wisteria_theme.dart';
 
 /// Discriminator for which model is active in this test session.
-enum _ActiveModel { pneumonia, brainTumor, diabeticRetinopathy }
+enum _ActiveModel { pneumonia, brainTumor, diabeticRetinopathy, skinLesion }
 
 /// Model-aware ONNX inference test page.
 ///
@@ -19,6 +19,7 @@ enum _ActiveModel { pneumonia, brainTumor, diabeticRetinopathy }
 ///   • [MedicalModelRepository.bundledModelId]  → Pneumonia ResNet18
 ///   • [MedicalModelRepository.brainTumorModelId] → Brain Tumor ResNet18
 ///   • [MedicalModelRepository.diabeticRetinopathyModelId] → Diabetic Retinopathy ResNet18
+///   • [MedicalModelRepository.skinLesionModelId] → Skin Lesion ResNet18 V5
 class ModelInferenceTestPage extends StatefulWidget {
   /// The stable model ID from [MedicalModelRepository] / [SystemModelCatalog].
   final String modelId;
@@ -43,6 +44,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
   PneumoniaInferenceResult? _pneumoniaResult;
   BrainTumorInferenceResult? _brainTumorResult;
   DiabeticRetinopathyInferenceResult? _drResult;
+  SkinLesionInferenceResult? _skinLesionResult;
 
   @override
   void initState() {
@@ -53,6 +55,8 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
     } else if (widget.modelId ==
         MedicalModelRepository.diabeticRetinopathyModelId) {
       _model = _ActiveModel.diabeticRetinopathy;
+    } else if (widget.modelId == MedicalModelRepository.skinLesionModelId) {
+      _model = _ActiveModel.skinLesion;
     } else {
       // Default + explicit pneumonia model ID.
       _model = _ActiveModel.pneumonia;
@@ -65,18 +69,21 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
         _ActiveModel.pneumonia => 'Pneumonia ResNet18',
         _ActiveModel.brainTumor => 'Brain Tumor ResNet18',
         _ActiveModel.diabeticRetinopathy => 'Diabetic Retinopathy — ResNet18',
+        _ActiveModel.skinLesion => 'Skin Lesion ResNet18 V5',
       };
 
   String get _modalityLabel => switch (_model) {
         _ActiveModel.pneumonia => 'Chest X-ray',
         _ActiveModel.brainTumor => 'Brain MRI',
         _ActiveModel.diabeticRetinopathy => 'Retinal Fundus',
+        _ActiveModel.skinLesion => 'Dermoscopy',
       };
 
   String get _pickImageLabel => switch (_model) {
         _ActiveModel.pneumonia => 'Choose X-ray image',
         _ActiveModel.brainTumor => 'Choose MRI image',
         _ActiveModel.diabeticRetinopathy => 'Choose Fundus image',
+        _ActiveModel.skinLesion => 'Choose Dermoscopy image',
       };
 
   String get _modelDescription => switch (_model) {
@@ -92,12 +99,18 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
           'Five-class diabetic retinopathy severity classification from retinal fundus images.\n'
               'Classes: Mild, Moderate, No DR, Proliferative DR, Severe\n'
               'Architecture: ResNet-18 · Runtime: ONNX · v1.0.0',
+        _ActiveModel.skinLesion =>
+          'Experimental seven-class skin lesion classification from dermoscopy images.\n'
+              'Classes: akiec, bcc, bkl, df, mel, nv, vasc\n'
+              'Architecture: ResNet-18 · Runtime: ONNX · v5.0.0\n'
+              'AI-assisted findings require doctor review; not a definitive diagnosis.',
       };
 
   bool get _hasResult =>
       _pneumoniaResult != null ||
       _brainTumorResult != null ||
-      _drResult != null;
+      _drResult != null ||
+      _skinLesionResult != null;
 
   // ── Actions ──
 
@@ -110,6 +123,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
       _pneumoniaResult = null;
       _brainTumorResult = null;
       _drResult = null;
+      _skinLesionResult = null;
       _error = null;
     });
   }
@@ -125,6 +139,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
       _pneumoniaResult = null;
       _brainTumorResult = null;
       _drResult = null;
+      _skinLesionResult = null;
     });
 
     try {
@@ -135,6 +150,8 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
           await _runBrainTumorInference(image);
         case _ActiveModel.diabeticRetinopathy:
           await _runDiabeticRetinopathyInference(image);
+        case _ActiveModel.skinLesion:
+          await _runSkinLesionInference(image);
       }
     } catch (e) {
       if (!mounted) return;
@@ -180,6 +197,17 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
     final result = await service.analyzeImage(image);
     if (!mounted) return;
     setState(() => _drResult = result);
+  }
+
+  Future<void> _runSkinLesionInference(File image) async {
+    final service = SkinLesionInferenceService.instance;
+    await service.initialize();
+    if (!mounted) return;
+    setState(() => _loadingModel = false);
+
+    final result = await service.analyzeImage(image);
+    if (!mounted) return;
+    setState(() => _skinLesionResult = result);
   }
 
   // ── Build ──
@@ -315,6 +343,8 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
                   _buildBrainTumorResults(colors, _brainTumorResult!),
                 if (_drResult != null)
                   _buildDiabeticRetinopathyResults(colors, _drResult!),
+                if (_skinLesionResult != null)
+                  _buildSkinLesionResults(colors, _skinLesionResult!),
                 const SizedBox(height: 16),
                 Text(
                   'Development test only. This output is not a validated '
@@ -613,6 +643,90 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
             '%'),
         _resultRow(
             colors, 'Executed at', result.executedAt.toLocal().toString()),
+      ],
+    );
+  }
+
+  Widget _buildSkinLesionResults(
+    WisteriaColorPalette colors,
+    SkinLesionInferenceResult result,
+  ) {
+    final isHighRisk =
+        SkinLesionInferenceService.highRiskClasses.contains(result.prediction);
+    final resultColor =
+        isHighRisk ? WisteriaColors.warning : WisteriaColors.success;
+
+    final scores = result.scores;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Prediction banner
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.only(bottom: 16),
+          decoration: BoxDecoration(
+            color: resultColor.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(WisteriaRadius.sm),
+            border: Border.all(color: resultColor.withValues(alpha: 0.25)),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                isHighRisk
+                    ? Icons.warning_amber_rounded
+                    : Icons.check_circle_outline_rounded,
+                color: resultColor,
+                size: 28,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${result.displayName} (${result.prediction})',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: resultColor,
+                      ),
+                    ),
+                    Text(
+                      'Confidence: ${(result.confidence * 100).toStringAsFixed(2)}%',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        _resultRow(
+          colors,
+          'Predicted class',
+          '${result.displayName} (${result.prediction})',
+        ),
+        _resultRow(
+          colors,
+          'Model confidence',
+          '${(result.confidence * 100).toStringAsFixed(2)}%',
+        ),
+        for (var i = 0; i < SkinLesionInferenceService.classLabels.length; i++)
+          _resultRow(
+            colors,
+            '${SkinLesionInferenceService.classDisplayNames[i]} (${SkinLesionInferenceService.classLabels[i]})',
+            '${((scores[SkinLesionInferenceService.classLabels[i]] ?? 0.0) * 100).toStringAsFixed(2)}%',
+          ),
+        _resultRow(
+          colors,
+          'Executed at',
+          result.executedAt.toLocal().toString(),
+        ),
       ],
     );
   }

@@ -18,7 +18,7 @@ import '../shared/wisteria_back_button.dart';
 /// AI-first New Examination workflow.
 ///
 /// Stages:
-///   0 — Specialty Selection (Cardiology / Neurology / Ophthalmology)
+///   0 — Specialty Selection (Cardiology / Neurology / Ophthalmology / Dermatology)
 ///   A — Examination Setup (type, image selection)
 ///   B — Run AI Analysis
 ///   C — Review AI Results
@@ -51,7 +51,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   late final MedicalImageStorage _imageStorage;
 
   // ── Specialty selection ──
-  String? _selectedSpecialty; // 'Cardiology', 'Neurology', 'Ophthalmology'
+  String? _selectedSpecialty; // 'Cardiology', 'Neurology', 'Ophthalmology', 'Dermatology'
   List<_InstalledModelChoice> _installedModels = [];
 
   // Mapping specialty → model IDs
@@ -59,6 +59,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     'Cardiology': MedicalModelRepository.bundledModelId,
     'Neurology': MedicalModelRepository.brainTumorModelId,
     'Ophthalmology': MedicalModelRepository.diabeticRetinopathyModelId,
+    'Dermatology': MedicalModelRepository.skinLesionModelId,
   };
 
   // ── Stage tracking ──
@@ -68,7 +69,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   // ── Examination metadata ──
   String get _examinationType => _isBrainTumorActive
       ? 'MRI'
-      : (_isDiabeticRetinopathyActive ? 'Retinal Fundus' : 'Chest X-Ray');
+      : (_isDiabeticRetinopathyActive
+          ? 'Retinal Fundus'
+          : (_isSkinLesionActive ? 'Dermoscopy' : 'Chest X-Ray'));
   static const String _previousDataRange = '6 Months';
 
   // ── Image ──
@@ -76,6 +79,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   String? _selectedImageOriginalName;
   String? _savedImageId;
   String? _savedImagePath;
+  bool _isPickingImage = false;
 
   // ── Model ──
   String? _bundledModelId;
@@ -90,6 +94,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   PneumoniaInferenceResult? _inferenceResult;
   BrainTumorInferenceResult? _brainTumorResult;
   DiabeticRetinopathyInferenceResult? _drResult;
+  SkinLesionInferenceResult? _skinLesionResult;
 
   // ── Doctor notes ──
   final _notesController = TextEditingController();
@@ -171,33 +176,65 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
 
   /// Pick an image file from disk.
   Future<void> _pickImage() async {
-    final picked = await FilePicker.pickFile(
-      type: FileType.custom,
-      allowedExtensions: ['jpg', 'jpeg', 'png', 'webp', 'bmp'],
-    );
-
-    if (picked == null || picked.path == null) return;
-    if (!mounted) return;
-
-    final file = File(picked.path!);
-    if (!await file.exists()) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Selected file does not exist.')),
-      );
-      return;
-    }
+    if (_isPickingImage || _runningInference) return;
 
     setState(() {
-      _selectedImageFile = file;
-      _selectedImageOriginalName = picked.name;
-      // Reset inference if image changes
-      _inferenceResult = null;
-      _brainTumorResult = null;
-      _drResult = null;
-      _inferenceCompleted = false;
-      _inferenceError = null;
+      _isPickingImage = true;
     });
+
+    try {
+      final picked = await FilePicker.pickFile(
+        dialogTitle: 'Select Medical Image',
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png', 'webp', 'bmp'],
+        windowsOptions: const WindowsOptions(lockParentWindow: true),
+      );
+
+      if (picked == null) return;
+      if (!mounted) return;
+
+      final filePath = picked.path;
+      if (filePath == null || filePath.isEmpty) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Could not access the selected image file path.'),
+          ),
+        );
+        return;
+      }
+
+      final file = File(filePath);
+      if (!await file.exists()) {
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Selected file does not exist.')),
+        );
+        return;
+      }
+
+      setState(() {
+        _selectedImageFile = file;
+        _selectedImageOriginalName = picked.name;
+        // Reset inference if image changes
+        _inferenceResult = null;
+        _brainTumorResult = null;
+        _drResult = null;
+        _skinLesionResult = null;
+        _inferenceCompleted = false;
+        _inferenceError = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to open image picker: $e')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isPickingImage = false;
+        });
+      }
+    }
   }
 
   /// Resolves the correct model ID from the selected specialty.
@@ -214,10 +251,16 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   bool get _isDiabeticRetinopathyActive =>
       _activeModelId == MedicalModelRepository.diabeticRetinopathyModelId;
 
+  /// Whether the active specialty uses the skin lesion model.
+  bool get _isSkinLesionActive =>
+      _activeModelId == MedicalModelRepository.skinLesionModelId;
+
   /// The image modality label for the active specialty.
   String get _activeModality => _isBrainTumorActive
       ? 'MRI'
-      : (_isDiabeticRetinopathyActive ? 'Retinal Fundus' : 'X-Ray');
+      : (_isDiabeticRetinopathyActive
+          ? 'Retinal Fundus'
+          : (_isSkinLesionActive ? 'Dermoscopy' : 'X-Ray'));
 
   /// The active model's display name.
   String get _activeModelDisplayName {
@@ -239,6 +282,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
       _inferenceResult = null;
       _brainTumorResult = null;
       _drResult = null;
+      _skinLesionResult = null;
     });
 
     try {
@@ -307,6 +351,16 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
           _inferenceCompleted = true;
           _runningInference = false;
         });
+      } else if (_isSkinLesionActive) {
+        final service = SkinLesionInferenceService.instance;
+        await service.initialize();
+        final result = await service.analyzeImage(inferenceFile);
+        if (!mounted) return;
+        setState(() {
+          _skinLesionResult = result;
+          _inferenceCompleted = true;
+          _runningInference = false;
+        });
       } else {
         final service = OnnxInferenceService.instance;
         await service.initialize();
@@ -333,7 +387,8 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     if (_draftExaminationId == null) return;
     if (_inferenceResult == null &&
         _brainTumorResult == null &&
-        _drResult == null) {
+        _drResult == null &&
+        _skinLesionResult == null) {
       return;
     }
 
@@ -354,7 +409,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
               ? MedicalModelRepository.brainTumorVersionId
               : (_isDiabeticRetinopathyActive
                   ? MedicalModelRepository.diabeticRetinopathyVersionId
-                  : _bundledVersionId!));
+                  : (_isSkinLesionActive
+                      ? MedicalModelRepository.skinLesionVersionId
+                      : _bundledVersionId!)));
 
       if (_brainTumorResult != null) {
         final result = _brainTumorResult!;
@@ -380,6 +437,22 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
       } else if (_drResult != null) {
         final result = _drResult!;
         await _runRepo.saveSuccessfulDiabeticRetinopathyRun(
+          runId: _uuid.v4(),
+          resultId: _uuid.v4(),
+          findingId: _uuid.v4(),
+          examinationId: _draftExaminationId!,
+          modelId: modelId,
+          modelVersionId: versionId,
+          inputImageId: _savedImageId!,
+          inputImageDate: DateTime.now(),
+          executionTimestamp: result.executedAt,
+          prediction: result.prediction,
+          confidence: result.confidence,
+          scores: result.scores,
+        );
+      } else if (_skinLesionResult != null) {
+        final result = _skinLesionResult!;
+        await _runRepo.saveSuccessfulSkinLesionRun(
           runId: _uuid.v4(),
           resultId: _uuid.v4(),
           findingId: _uuid.v4(),
@@ -505,6 +578,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
           _inferenceResult = null;
           _brainTumorResult = null;
           _drResult = null;
+          _skinLesionResult = null;
           _inferenceCompleted = false;
           _notesController.clear();
         });
@@ -697,6 +771,21 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
           });
         },
       ),
+      _SpecialtyCard(
+        name: 'Dermatology',
+        subtitle: 'Skin Lesion Classification · Dermoscopy',
+        description:
+            'Experimental seven-class ResNet-18 V5 analysis of dermoscopy images (akiec, bcc, bkl, df, mel, nv, vasc). Requires doctor review.',
+        imagePath: null,
+        icon: Icons.healing_rounded,
+        accentColor: const Color(0xFFD84315),
+        isComingSoon: false,
+        onTap: () {
+          setState(() {
+            _selectedSpecialty = 'Dermatology';
+          });
+        },
+      ),
     ];
 
     return Column(
@@ -750,12 +839,14 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
 
         const SizedBox(height: 24),
 
-        // Three spacious horizontal cards stacked vertically (Option B)
+        // Spacious horizontal specialty cards stacked vertically
         cards[0],
         const SizedBox(height: 20),
         cards[1],
         const SizedBox(height: 20),
         cards[2],
+        const SizedBox(height: 20),
+        cards[3],
       ],
     );
   }
@@ -805,7 +896,8 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                         if (_inferenceCompleted &&
                             (_inferenceResult != null ||
                                 _brainTumorResult != null ||
-                                _drResult != null)) ...[
+                                _drResult != null ||
+                                _skinLesionResult != null)) ...[
                           const SizedBox(height: 20),
                           _buildStageC(colors),
                         ],
@@ -832,7 +924,8 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                 if (_inferenceCompleted &&
                     (_inferenceResult != null ||
                         _brainTumorResult != null ||
-                        _drResult != null)) ...[
+                        _drResult != null ||
+                        _skinLesionResult != null)) ...[
                   const SizedBox(height: 20),
                   _buildStageC(colors),
                 ],
@@ -887,7 +980,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                       ? 'Pneumonia Detection · Chest X-Ray Workflow'
                       : (_selectedSpecialty == 'Ophthalmology'
                           ? 'Diabetic Retinopathy · Retinal Fundus Workflow'
-                          : 'Brain Tumor Detection · MRI Workflow'),
+                          : (_selectedSpecialty == 'Dermatology'
+                              ? 'Skin Lesion Classification · Dermoscopy Workflow'
+                              : 'Brain Tumor Detection · MRI Workflow')),
                   style: TextStyle(fontSize: 12, color: colors.textMuted),
                 ),
               ],
@@ -913,6 +1008,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                       _inferenceResult = null;
                       _brainTumorResult = null;
                       _drResult = null;
+                      _skinLesionResult = null;
                       _inferenceCompleted = false;
                       _inferenceError = null;
                     });
@@ -1011,7 +1107,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return InkWell(
       borderRadius: BorderRadius.zero,
-      onTap: _runningInference ? null : _pickImage,
+      onTap: (_runningInference || _isPickingImage) ? null : _pickImage,
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
@@ -1046,7 +1142,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                   ? 'Click to select a brain MRI image'
                   : (_isDiabeticRetinopathyActive
                       ? 'Click to select a retinal fundus image'
-                      : 'Click to select a chest X-ray image'),
+                      : (_isSkinLesionActive
+                          ? 'Click to select a dermoscopy image'
+                          : 'Click to select a chest X-ray image')),
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
@@ -1065,11 +1163,22 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                   borderRadius: BorderRadius.circular(WisteriaRadius.sm),
                 ),
               ),
-              onPressed: _runningInference ? null : _pickImage,
-              icon: const Icon(Icons.folder_open_rounded, size: 16),
-              label: const Text(
-                'Browse Image File',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              onPressed: (_runningInference || _isPickingImage)
+                  ? null
+                  : _pickImage,
+              icon: _isPickingImage
+                  ? const SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.folder_open_rounded, size: 16),
+              label: Text(
+                _isPickingImage ? 'Opening...' : 'Browse Image File',
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
@@ -1470,6 +1579,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     if (_drResult != null) {
       return _buildStageCDiabeticRetinopathy(_drResult!, colors);
     }
+    if (_skinLesionResult != null) {
+      return _buildStageCSkinLesion(_skinLesionResult!, colors);
+    }
     return _buildStageCPneumonia(_inferenceResult!, colors);
   }
 
@@ -1833,6 +1945,132 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     );
   }
 
+  Widget _buildStageCSkinLesion(
+    SkinLesionInferenceResult result,
+    WisteriaColorPalette colors,
+  ) {
+    final isHighRisk =
+        SkinLesionInferenceService.highRiskClasses.contains(result.prediction);
+    final alertColor = isHighRisk ? colors.warning : colors.success;
+    final scores = result.scores;
+
+    const barColors = [
+      Color(0xFFFB8C00), // akiec
+      Color(0xFFE53935), // bcc
+      Color(0xFF0288D1), // bkl
+      Color(0xFF26A69A), // df
+      Color(0xFFB71C1C), // mel
+      Color(0xFF43A047), // nv
+      Color(0xFF8E24AA), // vasc
+    ];
+
+    return _buildSection(
+      number: '3',
+      title: 'AI Classification Findings',
+      icon: Icons.analytics_outlined,
+      colors: colors,
+      children: [
+        // Primary Prediction Banner
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: alertColor.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.zero,
+            border: Border.all(color: alertColor.withValues(alpha: 0.3)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: alertColor.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.zero,
+                ),
+                child: Icon(
+                  isHighRisk
+                      ? Icons.warning_amber_rounded
+                      : Icons.check_circle_outline_rounded,
+                  color: alertColor,
+                  size: 28,
+                ),
+              ),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${result.displayName} (${result.prediction})',
+                      style: TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w700,
+                        color: alertColor,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      'Model Confidence: ${(result.confidence * 100).toStringAsFixed(2)}%',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: colors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 18),
+
+        // All 7 class probability bars in exact training order (0..6)
+        for (var i = 0; i < SkinLesionInferenceService.classLabels.length; i++) ...[
+          _buildProbabilityBar(
+            label:
+                '${SkinLesionInferenceService.classDisplayNames[i]} (${SkinLesionInferenceService.classLabels[i]})',
+            percentage:
+                scores[SkinLesionInferenceService.classLabels[i]] ?? 0.0,
+            color: barColors[i],
+            colors: colors,
+          ),
+          if (i < SkinLesionInferenceService.classLabels.length - 1)
+            const SizedBox(height: 8),
+        ],
+
+        const SizedBox(height: 16),
+
+        _buildResultRow(
+          'Model Identifier',
+          'Skin Lesion ResNet18 V5 (v5.0.0)',
+          colors,
+        ),
+        _buildResultRow(
+          'Execution Timestamp',
+          _formatDateTime(result.executedAt),
+          colors,
+        ),
+
+        const SizedBox(height: 12),
+        Text(
+          'Experimental AI-assisted finding requiring qualified doctor review. '
+          'Not a definitive medical diagnosis.',
+          style: TextStyle(
+            fontSize: 11.5,
+            color: colors.textMuted,
+            fontStyle: FontStyle.italic,
+          ),
+        ),
+        const SizedBox(height: 10),
+        _buildAILabel(colors),
+      ],
+    );
+  }
+
   Widget _buildProbabilityBar({
     required String label,
     required double percentage,
@@ -2171,7 +2409,7 @@ class _SpecialtyCard extends StatefulWidget {
   final String name;
   final String subtitle;
   final String description;
-  final String imagePath;
+  final String? imagePath;
   final IconData icon;
   final Color accentColor;
   final bool isComingSoon;
@@ -2227,14 +2465,25 @@ class _SpecialtyCardState extends State<_SpecialtyCard> {
                       ? const Color(0xFF1D1D1D)
                       : colors.surfaceContainer,
                 ),
-                Image.asset(
-                  widget.imagePath,
-                  fit: BoxFit.cover,
-                  errorBuilder: (ctx, err, stack) => Container(
+                if (widget.imagePath != null)
+                  Image.asset(
+                    widget.imagePath!,
+                    fit: BoxFit.cover,
+                    errorBuilder: (ctx, err, stack) => Container(
+                      color: colors.surfaceContainer,
+                      child:
+                          Icon(widget.icon, size: 40, color: colors.textMuted),
+                    ),
+                  )
+                else
+                  Container(
                     color: colors.surfaceContainer,
-                    child: Icon(widget.icon, size: 40, color: colors.textMuted),
+                    child: Icon(
+                      widget.icon,
+                      size: 44,
+                      color: widget.accentColor.withValues(alpha: 0.85),
+                    ),
                   ),
-                ),
                 // Subtle gradient overlay for optimal badge contrast
                 Container(
                   decoration: BoxDecoration(
