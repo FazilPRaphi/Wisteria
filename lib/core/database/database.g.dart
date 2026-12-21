@@ -2734,6 +2734,1030 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
   }
 }
 
+class $MedicalDocumentsTable extends MedicalDocuments
+    with TableInfo<$MedicalDocumentsTable, MedicalDocument> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MedicalDocumentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _patientIdMeta = const VerificationMeta(
+    'patientId',
+  );
+  @override
+  late final GeneratedColumn<String> patientId = GeneratedColumn<String>(
+    'patient_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES patients (id)',
+    ),
+  );
+  static const VerificationMeta _originalNameMeta = const VerificationMeta(
+    'originalName',
+  );
+  @override
+  late final GeneratedColumn<String> originalName = GeneratedColumn<String>(
+    'original_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _filePathMeta = const VerificationMeta(
+    'filePath',
+  );
+  @override
+  late final GeneratedColumn<String> filePath = GeneratedColumn<String>(
+    'file_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _formatMeta = const VerificationMeta('format');
+  @override
+  late final GeneratedColumn<String> format = GeneratedColumn<String>(
+    'format',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _byteCountMeta = const VerificationMeta(
+    'byteCount',
+  );
+  @override
+  late final GeneratedColumn<int> byteCount = GeneratedColumn<int>(
+    'byte_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _checksumMeta = const VerificationMeta(
+    'checksum',
+  );
+  @override
+  late final GeneratedColumn<String> checksum = GeneratedColumn<String>(
+    'checksum',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _importedAtMeta = const VerificationMeta(
+    'importedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> importedAt = GeneratedColumn<DateTime>(
+    'imported_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _clinicalDateMeta = const VerificationMeta(
+    'clinicalDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> clinicalDate = GeneratedColumn<DateTime>(
+    'clinical_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _categoryMeta = const VerificationMeta(
+    'category',
+  );
+  @override
+  late final GeneratedColumn<String> category = GeneratedColumn<String>(
+    'category',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pagesJsonMeta = const VerificationMeta(
+    'pagesJson',
+  );
+  @override
+  late final GeneratedColumn<String> pagesJson = GeneratedColumn<String>(
+    'pages_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _extractionJsonMeta = const VerificationMeta(
+    'extractionJson',
+  );
+  @override
+  late final GeneratedColumn<String> extractionJson = GeneratedColumn<String>(
+    'extraction_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _reviewedJsonMeta = const VerificationMeta(
+    'reviewedJson',
+  );
+  @override
+  late final GeneratedColumn<String> reviewedJson = GeneratedColumn<String>(
+    'reviewed_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _failureMeta = const VerificationMeta(
+    'failure',
+  );
+  @override
+  late final GeneratedColumn<String> failure = GeneratedColumn<String>(
+    'failure',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _verifiedAtMeta = const VerificationMeta(
+    'verifiedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> verifiedAt = GeneratedColumn<DateTime>(
+    'verified_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    patientId,
+    originalName,
+    filePath,
+    format,
+    byteCount,
+    checksum,
+    importedAt,
+    clinicalDate,
+    title,
+    category,
+    status,
+    pagesJson,
+    extractionJson,
+    reviewedJson,
+    notes,
+    failure,
+    verifiedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'medical_documents';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MedicalDocument> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('patient_id')) {
+      context.handle(
+        _patientIdMeta,
+        patientId.isAcceptableOrUnknown(data['patient_id']!, _patientIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_patientIdMeta);
+    }
+    if (data.containsKey('original_name')) {
+      context.handle(
+        _originalNameMeta,
+        originalName.isAcceptableOrUnknown(
+          data['original_name']!,
+          _originalNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_originalNameMeta);
+    }
+    if (data.containsKey('file_path')) {
+      context.handle(
+        _filePathMeta,
+        filePath.isAcceptableOrUnknown(data['file_path']!, _filePathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_filePathMeta);
+    }
+    if (data.containsKey('format')) {
+      context.handle(
+        _formatMeta,
+        format.isAcceptableOrUnknown(data['format']!, _formatMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_formatMeta);
+    }
+    if (data.containsKey('byte_count')) {
+      context.handle(
+        _byteCountMeta,
+        byteCount.isAcceptableOrUnknown(data['byte_count']!, _byteCountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_byteCountMeta);
+    }
+    if (data.containsKey('checksum')) {
+      context.handle(
+        _checksumMeta,
+        checksum.isAcceptableOrUnknown(data['checksum']!, _checksumMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_checksumMeta);
+    }
+    if (data.containsKey('imported_at')) {
+      context.handle(
+        _importedAtMeta,
+        importedAt.isAcceptableOrUnknown(data['imported_at']!, _importedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_importedAtMeta);
+    }
+    if (data.containsKey('clinical_date')) {
+      context.handle(
+        _clinicalDateMeta,
+        clinicalDate.isAcceptableOrUnknown(
+          data['clinical_date']!,
+          _clinicalDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('category')) {
+      context.handle(
+        _categoryMeta,
+        category.isAcceptableOrUnknown(data['category']!, _categoryMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('pages_json')) {
+      context.handle(
+        _pagesJsonMeta,
+        pagesJson.isAcceptableOrUnknown(data['pages_json']!, _pagesJsonMeta),
+      );
+    }
+    if (data.containsKey('extraction_json')) {
+      context.handle(
+        _extractionJsonMeta,
+        extractionJson.isAcceptableOrUnknown(
+          data['extraction_json']!,
+          _extractionJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reviewed_json')) {
+      context.handle(
+        _reviewedJsonMeta,
+        reviewedJson.isAcceptableOrUnknown(
+          data['reviewed_json']!,
+          _reviewedJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('failure')) {
+      context.handle(
+        _failureMeta,
+        failure.isAcceptableOrUnknown(data['failure']!, _failureMeta),
+      );
+    }
+    if (data.containsKey('verified_at')) {
+      context.handle(
+        _verifiedAtMeta,
+        verifiedAt.isAcceptableOrUnknown(data['verified_at']!, _verifiedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {patientId, checksum},
+  ];
+  @override
+  MedicalDocument map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MedicalDocument(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      patientId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}patient_id'],
+      )!,
+      originalName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}original_name'],
+      )!,
+      filePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_path'],
+      )!,
+      format: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}format'],
+      )!,
+      byteCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}byte_count'],
+      )!,
+      checksum: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}checksum'],
+      )!,
+      importedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}imported_at'],
+      )!,
+      clinicalDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}clinical_date'],
+      ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      category: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      pagesJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}pages_json'],
+      ),
+      extractionJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}extraction_json'],
+      ),
+      reviewedJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reviewed_json'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      failure: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}failure'],
+      ),
+      verifiedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}verified_at'],
+      ),
+    );
+  }
+
+  @override
+  $MedicalDocumentsTable createAlias(String alias) {
+    return $MedicalDocumentsTable(attachedDatabase, alias);
+  }
+}
+
+class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
+  final String id;
+  final String patientId;
+  final String originalName;
+  final String filePath;
+  final String format;
+  final int byteCount;
+  final String checksum;
+  final DateTime importedAt;
+  final DateTime? clinicalDate;
+  final String title;
+  final String category;
+  final String status;
+  final String? pagesJson;
+  final String? extractionJson;
+  final String? reviewedJson;
+  final String? notes;
+  final String? failure;
+  final DateTime? verifiedAt;
+  const MedicalDocument({
+    required this.id,
+    required this.patientId,
+    required this.originalName,
+    required this.filePath,
+    required this.format,
+    required this.byteCount,
+    required this.checksum,
+    required this.importedAt,
+    this.clinicalDate,
+    required this.title,
+    required this.category,
+    required this.status,
+    this.pagesJson,
+    this.extractionJson,
+    this.reviewedJson,
+    this.notes,
+    this.failure,
+    this.verifiedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['patient_id'] = Variable<String>(patientId);
+    map['original_name'] = Variable<String>(originalName);
+    map['file_path'] = Variable<String>(filePath);
+    map['format'] = Variable<String>(format);
+    map['byte_count'] = Variable<int>(byteCount);
+    map['checksum'] = Variable<String>(checksum);
+    map['imported_at'] = Variable<DateTime>(importedAt);
+    if (!nullToAbsent || clinicalDate != null) {
+      map['clinical_date'] = Variable<DateTime>(clinicalDate);
+    }
+    map['title'] = Variable<String>(title);
+    map['category'] = Variable<String>(category);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || pagesJson != null) {
+      map['pages_json'] = Variable<String>(pagesJson);
+    }
+    if (!nullToAbsent || extractionJson != null) {
+      map['extraction_json'] = Variable<String>(extractionJson);
+    }
+    if (!nullToAbsent || reviewedJson != null) {
+      map['reviewed_json'] = Variable<String>(reviewedJson);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    if (!nullToAbsent || failure != null) {
+      map['failure'] = Variable<String>(failure);
+    }
+    if (!nullToAbsent || verifiedAt != null) {
+      map['verified_at'] = Variable<DateTime>(verifiedAt);
+    }
+    return map;
+  }
+
+  MedicalDocumentsCompanion toCompanion(bool nullToAbsent) {
+    return MedicalDocumentsCompanion(
+      id: Value(id),
+      patientId: Value(patientId),
+      originalName: Value(originalName),
+      filePath: Value(filePath),
+      format: Value(format),
+      byteCount: Value(byteCount),
+      checksum: Value(checksum),
+      importedAt: Value(importedAt),
+      clinicalDate: clinicalDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clinicalDate),
+      title: Value(title),
+      category: Value(category),
+      status: Value(status),
+      pagesJson: pagesJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pagesJson),
+      extractionJson: extractionJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(extractionJson),
+      reviewedJson: reviewedJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reviewedJson),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      failure: failure == null && nullToAbsent
+          ? const Value.absent()
+          : Value(failure),
+      verifiedAt: verifiedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(verifiedAt),
+    );
+  }
+
+  factory MedicalDocument.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MedicalDocument(
+      id: serializer.fromJson<String>(json['id']),
+      patientId: serializer.fromJson<String>(json['patientId']),
+      originalName: serializer.fromJson<String>(json['originalName']),
+      filePath: serializer.fromJson<String>(json['filePath']),
+      format: serializer.fromJson<String>(json['format']),
+      byteCount: serializer.fromJson<int>(json['byteCount']),
+      checksum: serializer.fromJson<String>(json['checksum']),
+      importedAt: serializer.fromJson<DateTime>(json['importedAt']),
+      clinicalDate: serializer.fromJson<DateTime?>(json['clinicalDate']),
+      title: serializer.fromJson<String>(json['title']),
+      category: serializer.fromJson<String>(json['category']),
+      status: serializer.fromJson<String>(json['status']),
+      pagesJson: serializer.fromJson<String?>(json['pagesJson']),
+      extractionJson: serializer.fromJson<String?>(json['extractionJson']),
+      reviewedJson: serializer.fromJson<String?>(json['reviewedJson']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      failure: serializer.fromJson<String?>(json['failure']),
+      verifiedAt: serializer.fromJson<DateTime?>(json['verifiedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'patientId': serializer.toJson<String>(patientId),
+      'originalName': serializer.toJson<String>(originalName),
+      'filePath': serializer.toJson<String>(filePath),
+      'format': serializer.toJson<String>(format),
+      'byteCount': serializer.toJson<int>(byteCount),
+      'checksum': serializer.toJson<String>(checksum),
+      'importedAt': serializer.toJson<DateTime>(importedAt),
+      'clinicalDate': serializer.toJson<DateTime?>(clinicalDate),
+      'title': serializer.toJson<String>(title),
+      'category': serializer.toJson<String>(category),
+      'status': serializer.toJson<String>(status),
+      'pagesJson': serializer.toJson<String?>(pagesJson),
+      'extractionJson': serializer.toJson<String?>(extractionJson),
+      'reviewedJson': serializer.toJson<String?>(reviewedJson),
+      'notes': serializer.toJson<String?>(notes),
+      'failure': serializer.toJson<String?>(failure),
+      'verifiedAt': serializer.toJson<DateTime?>(verifiedAt),
+    };
+  }
+
+  MedicalDocument copyWith({
+    String? id,
+    String? patientId,
+    String? originalName,
+    String? filePath,
+    String? format,
+    int? byteCount,
+    String? checksum,
+    DateTime? importedAt,
+    Value<DateTime?> clinicalDate = const Value.absent(),
+    String? title,
+    String? category,
+    String? status,
+    Value<String?> pagesJson = const Value.absent(),
+    Value<String?> extractionJson = const Value.absent(),
+    Value<String?> reviewedJson = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    Value<String?> failure = const Value.absent(),
+    Value<DateTime?> verifiedAt = const Value.absent(),
+  }) => MedicalDocument(
+    id: id ?? this.id,
+    patientId: patientId ?? this.patientId,
+    originalName: originalName ?? this.originalName,
+    filePath: filePath ?? this.filePath,
+    format: format ?? this.format,
+    byteCount: byteCount ?? this.byteCount,
+    checksum: checksum ?? this.checksum,
+    importedAt: importedAt ?? this.importedAt,
+    clinicalDate: clinicalDate.present ? clinicalDate.value : this.clinicalDate,
+    title: title ?? this.title,
+    category: category ?? this.category,
+    status: status ?? this.status,
+    pagesJson: pagesJson.present ? pagesJson.value : this.pagesJson,
+    extractionJson: extractionJson.present
+        ? extractionJson.value
+        : this.extractionJson,
+    reviewedJson: reviewedJson.present ? reviewedJson.value : this.reviewedJson,
+    notes: notes.present ? notes.value : this.notes,
+    failure: failure.present ? failure.value : this.failure,
+    verifiedAt: verifiedAt.present ? verifiedAt.value : this.verifiedAt,
+  );
+  MedicalDocument copyWithCompanion(MedicalDocumentsCompanion data) {
+    return MedicalDocument(
+      id: data.id.present ? data.id.value : this.id,
+      patientId: data.patientId.present ? data.patientId.value : this.patientId,
+      originalName: data.originalName.present
+          ? data.originalName.value
+          : this.originalName,
+      filePath: data.filePath.present ? data.filePath.value : this.filePath,
+      format: data.format.present ? data.format.value : this.format,
+      byteCount: data.byteCount.present ? data.byteCount.value : this.byteCount,
+      checksum: data.checksum.present ? data.checksum.value : this.checksum,
+      importedAt: data.importedAt.present
+          ? data.importedAt.value
+          : this.importedAt,
+      clinicalDate: data.clinicalDate.present
+          ? data.clinicalDate.value
+          : this.clinicalDate,
+      title: data.title.present ? data.title.value : this.title,
+      category: data.category.present ? data.category.value : this.category,
+      status: data.status.present ? data.status.value : this.status,
+      pagesJson: data.pagesJson.present ? data.pagesJson.value : this.pagesJson,
+      extractionJson: data.extractionJson.present
+          ? data.extractionJson.value
+          : this.extractionJson,
+      reviewedJson: data.reviewedJson.present
+          ? data.reviewedJson.value
+          : this.reviewedJson,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      failure: data.failure.present ? data.failure.value : this.failure,
+      verifiedAt: data.verifiedAt.present
+          ? data.verifiedAt.value
+          : this.verifiedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicalDocument(')
+          ..write('id: $id, ')
+          ..write('patientId: $patientId, ')
+          ..write('originalName: $originalName, ')
+          ..write('filePath: $filePath, ')
+          ..write('format: $format, ')
+          ..write('byteCount: $byteCount, ')
+          ..write('checksum: $checksum, ')
+          ..write('importedAt: $importedAt, ')
+          ..write('clinicalDate: $clinicalDate, ')
+          ..write('title: $title, ')
+          ..write('category: $category, ')
+          ..write('status: $status, ')
+          ..write('pagesJson: $pagesJson, ')
+          ..write('extractionJson: $extractionJson, ')
+          ..write('reviewedJson: $reviewedJson, ')
+          ..write('notes: $notes, ')
+          ..write('failure: $failure, ')
+          ..write('verifiedAt: $verifiedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    patientId,
+    originalName,
+    filePath,
+    format,
+    byteCount,
+    checksum,
+    importedAt,
+    clinicalDate,
+    title,
+    category,
+    status,
+    pagesJson,
+    extractionJson,
+    reviewedJson,
+    notes,
+    failure,
+    verifiedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MedicalDocument &&
+          other.id == this.id &&
+          other.patientId == this.patientId &&
+          other.originalName == this.originalName &&
+          other.filePath == this.filePath &&
+          other.format == this.format &&
+          other.byteCount == this.byteCount &&
+          other.checksum == this.checksum &&
+          other.importedAt == this.importedAt &&
+          other.clinicalDate == this.clinicalDate &&
+          other.title == this.title &&
+          other.category == this.category &&
+          other.status == this.status &&
+          other.pagesJson == this.pagesJson &&
+          other.extractionJson == this.extractionJson &&
+          other.reviewedJson == this.reviewedJson &&
+          other.notes == this.notes &&
+          other.failure == this.failure &&
+          other.verifiedAt == this.verifiedAt);
+}
+
+class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
+  final Value<String> id;
+  final Value<String> patientId;
+  final Value<String> originalName;
+  final Value<String> filePath;
+  final Value<String> format;
+  final Value<int> byteCount;
+  final Value<String> checksum;
+  final Value<DateTime> importedAt;
+  final Value<DateTime?> clinicalDate;
+  final Value<String> title;
+  final Value<String> category;
+  final Value<String> status;
+  final Value<String?> pagesJson;
+  final Value<String?> extractionJson;
+  final Value<String?> reviewedJson;
+  final Value<String?> notes;
+  final Value<String?> failure;
+  final Value<DateTime?> verifiedAt;
+  final Value<int> rowid;
+  const MedicalDocumentsCompanion({
+    this.id = const Value.absent(),
+    this.patientId = const Value.absent(),
+    this.originalName = const Value.absent(),
+    this.filePath = const Value.absent(),
+    this.format = const Value.absent(),
+    this.byteCount = const Value.absent(),
+    this.checksum = const Value.absent(),
+    this.importedAt = const Value.absent(),
+    this.clinicalDate = const Value.absent(),
+    this.title = const Value.absent(),
+    this.category = const Value.absent(),
+    this.status = const Value.absent(),
+    this.pagesJson = const Value.absent(),
+    this.extractionJson = const Value.absent(),
+    this.reviewedJson = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.failure = const Value.absent(),
+    this.verifiedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MedicalDocumentsCompanion.insert({
+    required String id,
+    required String patientId,
+    required String originalName,
+    required String filePath,
+    required String format,
+    required int byteCount,
+    required String checksum,
+    required DateTime importedAt,
+    this.clinicalDate = const Value.absent(),
+    required String title,
+    required String category,
+    required String status,
+    this.pagesJson = const Value.absent(),
+    this.extractionJson = const Value.absent(),
+    this.reviewedJson = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.failure = const Value.absent(),
+    this.verifiedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       patientId = Value(patientId),
+       originalName = Value(originalName),
+       filePath = Value(filePath),
+       format = Value(format),
+       byteCount = Value(byteCount),
+       checksum = Value(checksum),
+       importedAt = Value(importedAt),
+       title = Value(title),
+       category = Value(category),
+       status = Value(status);
+  static Insertable<MedicalDocument> custom({
+    Expression<String>? id,
+    Expression<String>? patientId,
+    Expression<String>? originalName,
+    Expression<String>? filePath,
+    Expression<String>? format,
+    Expression<int>? byteCount,
+    Expression<String>? checksum,
+    Expression<DateTime>? importedAt,
+    Expression<DateTime>? clinicalDate,
+    Expression<String>? title,
+    Expression<String>? category,
+    Expression<String>? status,
+    Expression<String>? pagesJson,
+    Expression<String>? extractionJson,
+    Expression<String>? reviewedJson,
+    Expression<String>? notes,
+    Expression<String>? failure,
+    Expression<DateTime>? verifiedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (patientId != null) 'patient_id': patientId,
+      if (originalName != null) 'original_name': originalName,
+      if (filePath != null) 'file_path': filePath,
+      if (format != null) 'format': format,
+      if (byteCount != null) 'byte_count': byteCount,
+      if (checksum != null) 'checksum': checksum,
+      if (importedAt != null) 'imported_at': importedAt,
+      if (clinicalDate != null) 'clinical_date': clinicalDate,
+      if (title != null) 'title': title,
+      if (category != null) 'category': category,
+      if (status != null) 'status': status,
+      if (pagesJson != null) 'pages_json': pagesJson,
+      if (extractionJson != null) 'extraction_json': extractionJson,
+      if (reviewedJson != null) 'reviewed_json': reviewedJson,
+      if (notes != null) 'notes': notes,
+      if (failure != null) 'failure': failure,
+      if (verifiedAt != null) 'verified_at': verifiedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MedicalDocumentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? patientId,
+    Value<String>? originalName,
+    Value<String>? filePath,
+    Value<String>? format,
+    Value<int>? byteCount,
+    Value<String>? checksum,
+    Value<DateTime>? importedAt,
+    Value<DateTime?>? clinicalDate,
+    Value<String>? title,
+    Value<String>? category,
+    Value<String>? status,
+    Value<String?>? pagesJson,
+    Value<String?>? extractionJson,
+    Value<String?>? reviewedJson,
+    Value<String?>? notes,
+    Value<String?>? failure,
+    Value<DateTime?>? verifiedAt,
+    Value<int>? rowid,
+  }) {
+    return MedicalDocumentsCompanion(
+      id: id ?? this.id,
+      patientId: patientId ?? this.patientId,
+      originalName: originalName ?? this.originalName,
+      filePath: filePath ?? this.filePath,
+      format: format ?? this.format,
+      byteCount: byteCount ?? this.byteCount,
+      checksum: checksum ?? this.checksum,
+      importedAt: importedAt ?? this.importedAt,
+      clinicalDate: clinicalDate ?? this.clinicalDate,
+      title: title ?? this.title,
+      category: category ?? this.category,
+      status: status ?? this.status,
+      pagesJson: pagesJson ?? this.pagesJson,
+      extractionJson: extractionJson ?? this.extractionJson,
+      reviewedJson: reviewedJson ?? this.reviewedJson,
+      notes: notes ?? this.notes,
+      failure: failure ?? this.failure,
+      verifiedAt: verifiedAt ?? this.verifiedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (patientId.present) {
+      map['patient_id'] = Variable<String>(patientId.value);
+    }
+    if (originalName.present) {
+      map['original_name'] = Variable<String>(originalName.value);
+    }
+    if (filePath.present) {
+      map['file_path'] = Variable<String>(filePath.value);
+    }
+    if (format.present) {
+      map['format'] = Variable<String>(format.value);
+    }
+    if (byteCount.present) {
+      map['byte_count'] = Variable<int>(byteCount.value);
+    }
+    if (checksum.present) {
+      map['checksum'] = Variable<String>(checksum.value);
+    }
+    if (importedAt.present) {
+      map['imported_at'] = Variable<DateTime>(importedAt.value);
+    }
+    if (clinicalDate.present) {
+      map['clinical_date'] = Variable<DateTime>(clinicalDate.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(category.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (pagesJson.present) {
+      map['pages_json'] = Variable<String>(pagesJson.value);
+    }
+    if (extractionJson.present) {
+      map['extraction_json'] = Variable<String>(extractionJson.value);
+    }
+    if (reviewedJson.present) {
+      map['reviewed_json'] = Variable<String>(reviewedJson.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (failure.present) {
+      map['failure'] = Variable<String>(failure.value);
+    }
+    if (verifiedAt.present) {
+      map['verified_at'] = Variable<DateTime>(verifiedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MedicalDocumentsCompanion(')
+          ..write('id: $id, ')
+          ..write('patientId: $patientId, ')
+          ..write('originalName: $originalName, ')
+          ..write('filePath: $filePath, ')
+          ..write('format: $format, ')
+          ..write('byteCount: $byteCount, ')
+          ..write('checksum: $checksum, ')
+          ..write('importedAt: $importedAt, ')
+          ..write('clinicalDate: $clinicalDate, ')
+          ..write('title: $title, ')
+          ..write('category: $category, ')
+          ..write('status: $status, ')
+          ..write('pagesJson: $pagesJson, ')
+          ..write('extractionJson: $extractionJson, ')
+          ..write('reviewedJson: $reviewedJson, ')
+          ..write('notes: $notes, ')
+          ..write('failure: $failure, ')
+          ..write('verifiedAt: $verifiedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $ExaminationsTable extends Examinations
     with TableInfo<$ExaminationsTable, Examination> {
   @override
@@ -8189,6 +9213,9 @@ abstract class _$WisteriaDatabase extends GeneratedDatabase {
       $PreviousMedicationsTable(this);
   late final $PreviousTestResultsTable previousTestResults =
       $PreviousTestResultsTable(this);
+  late final $MedicalDocumentsTable medicalDocuments = $MedicalDocumentsTable(
+    this,
+  );
   late final $ExaminationsTable examinations = $ExaminationsTable(this);
   late final $MedicalImagesTable medicalImages = $MedicalImagesTable(this);
   late final $MedicalModelsTable medicalModels = $MedicalModelsTable(this);
@@ -8213,6 +9240,7 @@ abstract class _$WisteriaDatabase extends GeneratedDatabase {
     previousMedicalInformations,
     previousMedications,
     previousTestResults,
+    medicalDocuments,
     examinations,
     medicalImages,
     medicalModels,
@@ -8656,6 +9684,27 @@ final class $$PatientsTableReferences
     );
   }
 
+  static MultiTypedResultKey<$MedicalDocumentsTable, List<MedicalDocument>>
+  _medicalDocumentsRefsTable(_$WisteriaDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.medicalDocuments,
+        aliasName: 'patients__id__medical_documents__patient_id',
+      );
+
+  $$MedicalDocumentsTableProcessedTableManager get medicalDocumentsRefs {
+    final manager = $$MedicalDocumentsTableTableManager(
+      $_db,
+      $_db.medicalDocuments,
+    ).filter((f) => f.patientId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _medicalDocumentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<$ExaminationsTable, List<Examination>>
   _examinationsRefsTable(_$WisteriaDatabase db) =>
       MultiTypedResultKey.fromTable(
@@ -8800,6 +9849,31 @@ class $$PatientsTableFilterComposer
           }) => $$PreviousTestResultsTableFilterComposer(
             $db: $db,
             $table: $db.previousTestResults,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> medicalDocumentsRefs(
+    Expression<bool> Function($$MedicalDocumentsTableFilterComposer f) f,
+  ) {
+    final $$MedicalDocumentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicalDocuments,
+      getReferencedColumn: (t) => t.patientId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicalDocumentsTableFilterComposer(
+            $db: $db,
+            $table: $db.medicalDocuments,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9015,6 +10089,31 @@ class $$PatientsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> medicalDocumentsRefs<T extends Object>(
+    Expression<T> Function($$MedicalDocumentsTableAnnotationComposer a) f,
+  ) {
+    final $$MedicalDocumentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.medicalDocuments,
+      getReferencedColumn: (t) => t.patientId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MedicalDocumentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.medicalDocuments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> examinationsRefs<T extends Object>(
     Expression<T> Function($$ExaminationsTableAnnotationComposer a) f,
   ) {
@@ -9058,6 +10157,7 @@ class $$PatientsTableTableManager
             bool previousMedicalInformationsRefs,
             bool previousMedicationsRefs,
             bool previousTestResultsRefs,
+            bool medicalDocumentsRefs,
             bool examinationsRefs,
           })
         > {
@@ -9133,6 +10233,7 @@ class $$PatientsTableTableManager
                 previousMedicalInformationsRefs = false,
                 previousMedicationsRefs = false,
                 previousTestResultsRefs = false,
+                medicalDocumentsRefs = false,
                 examinationsRefs = false,
               }) {
                 return PrefetchHooks(
@@ -9142,6 +10243,7 @@ class $$PatientsTableTableManager
                       db.previousMedicalInformations,
                     if (previousMedicationsRefs) db.previousMedications,
                     if (previousTestResultsRefs) db.previousTestResults,
+                    if (medicalDocumentsRefs) db.medicalDocuments,
                     if (examinationsRefs) db.examinations,
                   ],
                   addJoins: null,
@@ -9210,6 +10312,27 @@ class $$PatientsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (medicalDocumentsRefs)
+                        await $_getPrefetchedData<
+                          Patient,
+                          $PatientsTable,
+                          MedicalDocument
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PatientsTableReferences
+                              ._medicalDocumentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PatientsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).medicalDocumentsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.patientId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (examinationsRefs)
                         await $_getPrefetchedData<
                           Patient,
@@ -9255,6 +10378,7 @@ typedef $$PatientsTableProcessedTableManager =
         bool previousMedicalInformationsRefs,
         bool previousMedicationsRefs,
         bool previousTestResultsRefs,
+        bool medicalDocumentsRefs,
         bool examinationsRefs,
       })
     >;
@@ -10427,6 +11551,595 @@ typedef $$PreviousTestResultsTableProcessedTableManager =
       $$PreviousTestResultsTableUpdateCompanionBuilder,
       (PreviousTestResult, $$PreviousTestResultsTableReferences),
       PreviousTestResult,
+      PrefetchHooks Function({bool patientId})
+    >;
+typedef $$MedicalDocumentsTableCreateCompanionBuilder =
+    MedicalDocumentsCompanion Function({
+      required String id,
+      required String patientId,
+      required String originalName,
+      required String filePath,
+      required String format,
+      required int byteCount,
+      required String checksum,
+      required DateTime importedAt,
+      Value<DateTime?> clinicalDate,
+      required String title,
+      required String category,
+      required String status,
+      Value<String?> pagesJson,
+      Value<String?> extractionJson,
+      Value<String?> reviewedJson,
+      Value<String?> notes,
+      Value<String?> failure,
+      Value<DateTime?> verifiedAt,
+      Value<int> rowid,
+    });
+typedef $$MedicalDocumentsTableUpdateCompanionBuilder =
+    MedicalDocumentsCompanion Function({
+      Value<String> id,
+      Value<String> patientId,
+      Value<String> originalName,
+      Value<String> filePath,
+      Value<String> format,
+      Value<int> byteCount,
+      Value<String> checksum,
+      Value<DateTime> importedAt,
+      Value<DateTime?> clinicalDate,
+      Value<String> title,
+      Value<String> category,
+      Value<String> status,
+      Value<String?> pagesJson,
+      Value<String?> extractionJson,
+      Value<String?> reviewedJson,
+      Value<String?> notes,
+      Value<String?> failure,
+      Value<DateTime?> verifiedAt,
+      Value<int> rowid,
+    });
+
+final class $$MedicalDocumentsTableReferences
+    extends
+        BaseReferences<
+          _$WisteriaDatabase,
+          $MedicalDocumentsTable,
+          MedicalDocument
+        > {
+  $$MedicalDocumentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $PatientsTable _patientIdTable(_$WisteriaDatabase db) =>
+      db.patients.createAlias('medical_documents__patient_id__patients__id');
+
+  $$PatientsTableProcessedTableManager get patientId {
+    final $_column = $_itemColumn<String>('patient_id')!;
+
+    final manager = $$PatientsTableTableManager(
+      $_db,
+      $_db.patients,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_patientIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MedicalDocumentsTableFilterComposer
+    extends Composer<_$WisteriaDatabase, $MedicalDocumentsTable> {
+  $$MedicalDocumentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get format => $composableBuilder(
+    column: $table.format,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get byteCount => $composableBuilder(
+    column: $table.byteCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get checksum => $composableBuilder(
+    column: $table.checksum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get clinicalDate => $composableBuilder(
+    column: $table.clinicalDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get pagesJson => $composableBuilder(
+    column: $table.pagesJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get extractionJson => $composableBuilder(
+    column: $table.extractionJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reviewedJson => $composableBuilder(
+    column: $table.reviewedJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get failure => $composableBuilder(
+    column: $table.failure,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get verifiedAt => $composableBuilder(
+    column: $table.verifiedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PatientsTableFilterComposer get patientId {
+    final $$PatientsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.patientId,
+      referencedTable: $db.patients,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PatientsTableFilterComposer(
+            $db: $db,
+            $table: $db.patients,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalDocumentsTableOrderingComposer
+    extends Composer<_$WisteriaDatabase, $MedicalDocumentsTable> {
+  $$MedicalDocumentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get filePath => $composableBuilder(
+    column: $table.filePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get format => $composableBuilder(
+    column: $table.format,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get byteCount => $composableBuilder(
+    column: $table.byteCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get checksum => $composableBuilder(
+    column: $table.checksum,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get clinicalDate => $composableBuilder(
+    column: $table.clinicalDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get pagesJson => $composableBuilder(
+    column: $table.pagesJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get extractionJson => $composableBuilder(
+    column: $table.extractionJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reviewedJson => $composableBuilder(
+    column: $table.reviewedJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get failure => $composableBuilder(
+    column: $table.failure,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get verifiedAt => $composableBuilder(
+    column: $table.verifiedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PatientsTableOrderingComposer get patientId {
+    final $$PatientsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.patientId,
+      referencedTable: $db.patients,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PatientsTableOrderingComposer(
+            $db: $db,
+            $table: $db.patients,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalDocumentsTableAnnotationComposer
+    extends Composer<_$WisteriaDatabase, $MedicalDocumentsTable> {
+  $$MedicalDocumentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get originalName => $composableBuilder(
+    column: $table.originalName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get filePath =>
+      $composableBuilder(column: $table.filePath, builder: (column) => column);
+
+  GeneratedColumn<String> get format =>
+      $composableBuilder(column: $table.format, builder: (column) => column);
+
+  GeneratedColumn<int> get byteCount =>
+      $composableBuilder(column: $table.byteCount, builder: (column) => column);
+
+  GeneratedColumn<String> get checksum =>
+      $composableBuilder(column: $table.checksum, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get importedAt => $composableBuilder(
+    column: $table.importedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get clinicalDate => $composableBuilder(
+    column: $table.clinicalDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get pagesJson =>
+      $composableBuilder(column: $table.pagesJson, builder: (column) => column);
+
+  GeneratedColumn<String> get extractionJson => $composableBuilder(
+    column: $table.extractionJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reviewedJson => $composableBuilder(
+    column: $table.reviewedJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get failure =>
+      $composableBuilder(column: $table.failure, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get verifiedAt => $composableBuilder(
+    column: $table.verifiedAt,
+    builder: (column) => column,
+  );
+
+  $$PatientsTableAnnotationComposer get patientId {
+    final $$PatientsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.patientId,
+      referencedTable: $db.patients,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PatientsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.patients,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MedicalDocumentsTableTableManager
+    extends
+        RootTableManager<
+          _$WisteriaDatabase,
+          $MedicalDocumentsTable,
+          MedicalDocument,
+          $$MedicalDocumentsTableFilterComposer,
+          $$MedicalDocumentsTableOrderingComposer,
+          $$MedicalDocumentsTableAnnotationComposer,
+          $$MedicalDocumentsTableCreateCompanionBuilder,
+          $$MedicalDocumentsTableUpdateCompanionBuilder,
+          (MedicalDocument, $$MedicalDocumentsTableReferences),
+          MedicalDocument,
+          PrefetchHooks Function({bool patientId})
+        > {
+  $$MedicalDocumentsTableTableManager(
+    _$WisteriaDatabase db,
+    $MedicalDocumentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MedicalDocumentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MedicalDocumentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MedicalDocumentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> patientId = const Value.absent(),
+                Value<String> originalName = const Value.absent(),
+                Value<String> filePath = const Value.absent(),
+                Value<String> format = const Value.absent(),
+                Value<int> byteCount = const Value.absent(),
+                Value<String> checksum = const Value.absent(),
+                Value<DateTime> importedAt = const Value.absent(),
+                Value<DateTime?> clinicalDate = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> category = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String?> pagesJson = const Value.absent(),
+                Value<String?> extractionJson = const Value.absent(),
+                Value<String?> reviewedJson = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> failure = const Value.absent(),
+                Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MedicalDocumentsCompanion(
+                id: id,
+                patientId: patientId,
+                originalName: originalName,
+                filePath: filePath,
+                format: format,
+                byteCount: byteCount,
+                checksum: checksum,
+                importedAt: importedAt,
+                clinicalDate: clinicalDate,
+                title: title,
+                category: category,
+                status: status,
+                pagesJson: pagesJson,
+                extractionJson: extractionJson,
+                reviewedJson: reviewedJson,
+                notes: notes,
+                failure: failure,
+                verifiedAt: verifiedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String patientId,
+                required String originalName,
+                required String filePath,
+                required String format,
+                required int byteCount,
+                required String checksum,
+                required DateTime importedAt,
+                Value<DateTime?> clinicalDate = const Value.absent(),
+                required String title,
+                required String category,
+                required String status,
+                Value<String?> pagesJson = const Value.absent(),
+                Value<String?> extractionJson = const Value.absent(),
+                Value<String?> reviewedJson = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<String?> failure = const Value.absent(),
+                Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MedicalDocumentsCompanion.insert(
+                id: id,
+                patientId: patientId,
+                originalName: originalName,
+                filePath: filePath,
+                format: format,
+                byteCount: byteCount,
+                checksum: checksum,
+                importedAt: importedAt,
+                clinicalDate: clinicalDate,
+                title: title,
+                category: category,
+                status: status,
+                pagesJson: pagesJson,
+                extractionJson: extractionJson,
+                reviewedJson: reviewedJson,
+                notes: notes,
+                failure: failure,
+                verifiedAt: verifiedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MedicalDocumentsTable, MedicalDocument>(table),
+                  $$MedicalDocumentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({patientId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (patientId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.patientId,
+                                referencedTable:
+                                    $$MedicalDocumentsTableReferences
+                                        ._patientIdTable(db),
+                                referencedColumn:
+                                    $$MedicalDocumentsTableReferences
+                                        ._patientIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MedicalDocumentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$WisteriaDatabase,
+      $MedicalDocumentsTable,
+      MedicalDocument,
+      $$MedicalDocumentsTableFilterComposer,
+      $$MedicalDocumentsTableOrderingComposer,
+      $$MedicalDocumentsTableAnnotationComposer,
+      $$MedicalDocumentsTableCreateCompanionBuilder,
+      $$MedicalDocumentsTableUpdateCompanionBuilder,
+      (MedicalDocument, $$MedicalDocumentsTableReferences),
+      MedicalDocument,
       PrefetchHooks Function({bool patientId})
     >;
 typedef $$ExaminationsTableCreateCompanionBuilder =
@@ -15889,6 +17602,8 @@ class $WisteriaDatabaseManager {
       $$PreviousMedicationsTableTableManager(_db, _db.previousMedications);
   $$PreviousTestResultsTableTableManager get previousTestResults =>
       $$PreviousTestResultsTableTableManager(_db, _db.previousTestResults);
+  $$MedicalDocumentsTableTableManager get medicalDocuments =>
+      $$MedicalDocumentsTableTableManager(_db, _db.medicalDocuments);
   $$ExaminationsTableTableManager get examinations =>
       $$ExaminationsTableTableManager(_db, _db.examinations);
   $$MedicalImagesTableTableManager get medicalImages =>

@@ -4,6 +4,7 @@
 
 list(APPEND FLUTTER_PLUGIN_LIST
   flutter_onnxruntime
+  pp_ocr
   url_launcher_linux
 )
 

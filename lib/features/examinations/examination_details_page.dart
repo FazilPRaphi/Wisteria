@@ -15,6 +15,7 @@ import '../../core/services/onnx_inference_service.dart';
 import '../../core/storage/medical_image_storage.dart';
 import '../../core/theme/wisteria_theme.dart';
 import '../shared/wisteria_back_button.dart';
+import 'history_insight_panel.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Modality validation helper
@@ -1823,6 +1824,11 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
             ),
           ),
 
+          if (!_isLoadingInferenceData)
+            HistoryInsightPanel(
+              database: widget.database,
+              examinationId: widget.examinationId,
+            ),
           if (_isLoadingInferenceData)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 32),

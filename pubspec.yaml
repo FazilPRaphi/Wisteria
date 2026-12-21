@@ -46,6 +46,7 @@ dependencies:
   pdfrx: ^2.4.8
   flutter_markdown: ^0.7.7+1
   flutter_svg: ^2.3.0
+  pp_ocr: ^0.5.5
 
 dev_dependencies:
   flutter_test:
@@ -72,6 +73,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/ocr/
     - assets/wisteria_banner.png
     - assets/models/pneumonia_resnet18.onnx
     - assets/models/brain_tumor_resnet18.onnx

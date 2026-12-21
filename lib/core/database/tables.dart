@@ -128,6 +128,38 @@ class PreviousTestResults extends Table {
 }
 
 // ============================================================
+// PATIENT MEDICAL DOCUMENTS
+// ============================================================
+
+class MedicalDocuments extends Table {
+  TextColumn get id => text()();
+  TextColumn get patientId => text().references(Patients, #id)();
+  TextColumn get originalName => text()();
+  TextColumn get filePath => text()();
+  TextColumn get format => text()();
+  IntColumn get byteCount => integer()();
+  TextColumn get checksum => text()();
+  DateTimeColumn get importedAt => dateTime()();
+  DateTimeColumn get clinicalDate => dateTime().nullable()();
+  TextColumn get title => text()();
+  TextColumn get category => text()();
+  TextColumn get status => text()();
+  TextColumn get pagesJson => text().nullable()();
+  TextColumn get extractionJson => text().nullable()();
+  TextColumn get reviewedJson => text().nullable()();
+  TextColumn get notes => text().nullable()();
+  TextColumn get failure => text().nullable()();
+  DateTimeColumn get verifiedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {patientId, checksum},
+  ];
+}
+
+// ============================================================
 // EXAMINATION
 // ============================================================
 

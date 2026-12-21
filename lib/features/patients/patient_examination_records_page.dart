@@ -1,21 +1,47 @@
+import 'dart:io';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:pdfrx/pdfrx.dart';
 
 import '../../core/database/database.dart';
-import '../../core/database/repositories/examination_repository.dart';
+import '../../core/database/repositories/examination_archive_repository.dart';
 import '../../core/database/repositories/patient_repository.dart';
 import '../../core/theme/wisteria_theme.dart';
 import '../examinations/create_examination_page.dart';
 import '../examinations/examination_details_page.dart';
-import '../shared/wisteria_back_button.dart';
+import '../shared/wisteria_page_route.dart';
+import '../shared/wisteria_tooltip.dart';
 
-/// Patient Examination Records Page.
-///
-/// Dedicated full-screen repository of all saved clinical examinations,
-/// status tracking, and AI diagnostic runs for the selected patient.
+part 'examination_worklist.dart';
+part 'examination_preview.dart';
+
+String _two(int value) => value.toString().padLeft(2, '0');
+String _date(DateTime d) => '${_two(d.day)}/${_two(d.month)}/${d.year}';
+String _time(DateTime d) => '${_two(d.hour)}:${_two(d.minute)}';
+String _statusLabel(String s) =>
+    s[0] + s.substring(1).toLowerCase().replaceAll('_', ' ');
+
+extension _ArchiveStyle on WisteriaColorPalette {
+  bool get dark => brightness == Brightness.dark;
+  Color get paper => dark ? surfaceLow : surface;
+  Color get accent => dark ? tertiary : primaryMuted;
+  Color get tint =>
+      dark ? primaryContainer : primaryContainer.withValues(alpha: .7);
+  TextStyle get label =>
+      TextStyle(fontSize: 12, color: textSecondary, height: 1.35);
+  TextStyle get section =>
+      TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: textPrimary);
+  BoxDecoration get frame => BoxDecoration(
+    color: paper,
+    border: Border.all(color: border),
+    borderRadius: BorderRadius.circular(4),
+  );
+}
+
 class PatientExaminationRecordsPage extends StatefulWidget {
   final WisteriaDatabase database;
   final String patientId;
-
   const PatientExaminationRecordsPage({
     super.key,
     required this.database,
@@ -27,455 +53,425 @@ class PatientExaminationRecordsPage extends StatefulWidget {
       _PatientExaminationRecordsPageState();
 }
 
+enum _Action { preview, open, report }
+
 class _PatientExaminationRecordsPageState
     extends State<PatientExaminationRecordsPage> {
-  late final PatientRepository _patientRepository;
-  late final ExaminationRepository _examinationRepository;
-
+  final _search = TextEditingController();
   Patient? _patient;
-  List<Examination> _examinations = [];
-  bool _isLoading = true;
+  bool _loading = true,
+      _error = false,
+      _ascending = false,
+      _collapsed = false,
+      _overlay = false;
+  List<ArchiveEntry> _all = [];
+  String? _selectedId, _modality, _status;
+  DateTimeRange? _range;
+  int _revision = 0;
 
   @override
   void initState() {
     super.initState();
-    _patientRepository = PatientRepository(widget.database);
-    _examinationRepository = ExaminationRepository(widget.database);
-    _loadData();
+    _load();
   }
 
-  Future<void> _loadData() async {
-    final patient = await _patientRepository.getPatientById(widget.patientId);
-    final examinations = await _examinationRepository.getExaminationsForPatient(
-      widget.patientId,
-    );
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
 
-    // Sort newest first
-    final sortedExams = List<Examination>.from(examinations)
-      ..sort((a, b) => b.examinationDate.compareTo(a.examinationDate));
-
-    if (!mounted) return;
+  Future<void> _load() async {
     setState(() {
-      _patient = patient;
-      _examinations = sortedExams;
-      _isLoading = false;
+      // Keep the existing table mounted when returning from an exam so
+      // the doctor can continue at the same scroll position.
+      _loading = _all.isEmpty || _error;
+      _error = false;
     });
+    try {
+      final patient = await PatientRepository(
+        widget.database,
+      ).getPatientById(widget.patientId);
+      final entries = await ExaminationArchiveRepository(
+        widget.database,
+      ).load(widget.patientId);
+      if (!mounted) return;
+      setState(() {
+        _patient = patient;
+        _all = entries;
+        _loading = false;
+        if (!entries.any((row) => row.modality == _modality)) _modality = null;
+        if (!entries.any((row) => row.screening.status == _status)) {
+          _status = null;
+        }
+      });
+    } catch (error, trace) {
+      debugPrint('Examination archive: ${error.runtimeType}\n$trace');
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _error = true;
+        });
+      }
+    }
   }
 
-  String _formatDateTime(DateTime dateTime) {
-    final day = dateTime.day.toString().padLeft(2, '0');
-    final month = dateTime.month.toString().padLeft(2, '0');
-    final year = dateTime.year.toString();
-
-    final hour = dateTime.hour == 0
-        ? 12
-        : dateTime.hour > 12
-        ? dateTime.hour - 12
-        : dateTime.hour;
-
-    final minute = dateTime.minute.toString().padLeft(2, '0');
-    final period = dateTime.hour >= 12 ? 'PM' : 'AM';
-
-    return '$day/$month/$year · $hour:$minute $period';
+  Future<void> _navigate(Widget page) async {
+    await Navigator.push(context, WisteriaPageRoute(page: page));
+    if (mounted) await _load();
   }
 
-  Future<void> _startNewExamination() async {
+  void _newExam() {
     final patient = _patient;
-    if (patient == null) return;
-
-    final created = await Navigator.push<bool>(
-      context,
-      MaterialPageRoute(
-        builder: (_) => CreateExaminationPage(
+    if (patient != null) {
+      _navigate(
+        CreateExaminationPage(
           database: widget.database,
           patientId: patient.id,
           patientName: patient.name,
         ),
+      );
+    }
+  }
+
+  void _filter(VoidCallback update) => setState(() {
+    update();
+    _revision++;
+    _overlay = false;
+    _selectedId = null;
+  });
+
+  void _clear() => _filter(() {
+    _search.clear();
+    _modality = null;
+    _status = null;
+    _range = null;
+    _ascending = false;
+  });
+
+  Future<void> _pickDates() async {
+    final start = _all.last.exam.examinationDate;
+    final end = _all.first.exam.examinationDate;
+    final chosen = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(
+        math.min(start.year, _range?.start.year ?? start.year),
+      ),
+      lastDate: DateTime(
+        math.max(end.year, _range?.end.year ?? end.year),
+        12,
+        31,
+      ),
+      initialDateRange: _range,
+      helpText: 'Examination dates',
+      saveText: 'Apply',
+      builder: (context, child) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 650, maxHeight: 680),
+          child: child,
+        ),
       ),
     );
+    if (chosen != null && mounted) _filter(() => _range = chosen);
+  }
 
-    if (created == true && mounted) {
-      await _loadData();
-    }
+  List<ArchiveEntry> _matches() {
+    final tokens = _search.text.trim().toLowerCase().split(RegExp(r'\s+'));
+    final range = _range;
+    final source = _ascending ? _all.reversed : _all;
+    return source.where((r) {
+      if (_modality != null && r.modality != _modality) return false;
+      if (_status != null && r.screening.status != _status) return false;
+      if (range != null) {
+        final day = DateUtils.dateOnly(r.exam.examinationDate);
+        if (day.isBefore(range.start) || day.isAfter(range.end)) return false;
+      }
+      return tokens.first.isEmpty || tokens.every(r.searchText.contains);
+    }).toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    final colors = WisteriaColors.of(context);
-
-    if (_isLoading) {
-      return Scaffold(
-        backgroundColor: colors.background,
-        body: Center(child: CircularProgressIndicator(color: colors.primary)),
-      );
-    }
-
-    final patientName = _patient?.name ?? 'Patient';
-
+    final c = WisteriaColors.of(context);
     return Scaffold(
-      backgroundColor: colors.background,
+      backgroundColor: c.background,
       body: SafeArea(
-        child: Column(
-          children: [
-            // ── Top Navigation Bar ──
-            _buildTopBar(colors),
-
-            // ── Content ──
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(28, 20, 28, 40),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 1100),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Header banner
-                        _buildHeaderBanner(patientName, colors),
-
-                        const SizedBox(height: 24),
-
-                        // Examination List or Empty State
-                        if (_examinations.isEmpty)
-                          _buildEmptyState(patientName, colors)
-                        else
-                          _buildExaminationsList(colors),
-                      ],
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final compact = box.maxWidth < 700;
+            final padding = compact ? 10.0 : 18.0;
+            final rows = _matches();
+            final modalities = _all.map((r) => r.modality).toSet().toList()
+              ..sort();
+            final statuses =
+                _all.map((r) => r.screening.status).toSet().toList()..sort();
+            final tools = Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _header(c, compact),
+                if (!_loading && !_error && _patient != null && _all.isNotEmpty)
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(padding, 12, padding, 12),
+                    child: _ArchiveToolbar(
+                      search: _search,
+                      onSearch: () => _filter(() {}),
+                      modality: _modality,
+                      modalities: modalities,
+                      onModality: (v) => _filter(() => _modality = v),
+                      status: _status,
+                      statuses: statuses,
+                      onStatus: (v) => _filter(() => _status = v),
+                      range: _range,
+                      onDates: _pickDates,
+                      ascending: _ascending,
+                      onSort: () => _filter(() => _ascending = !_ascending),
+                      onClear: _clear,
                     ),
                   ),
+              ],
+            );
+            return Column(
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(maxHeight: box.maxHeight * .58),
+                  child: SingleChildScrollView(primary: false, child: tools),
                 ),
-              ),
-            ),
-          ],
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(padding, 0, padding, 12),
+                    child: _loading
+                        ? Center(
+                            child: CircularProgressIndicator(color: c.primary),
+                          )
+                        : _error
+                        ? _empty(
+                            c,
+                            'Unable to load examination records.',
+                            'Retry',
+                            _load,
+                          )
+                        : _patient == null
+                        ? _empty(
+                            c,
+                            'Patient record not found.',
+                            'Back to dashboard',
+                            () => Navigator.pop(context),
+                          )
+                        : _all.isEmpty
+                        ? _empty(
+                            c,
+                            'No examinations recorded.',
+                            'New Examination',
+                            _newExam,
+                          )
+                        : rows.isEmpty
+                        ? _empty(
+                            c,
+                            'No examinations match these filters.',
+                            'Clear filters',
+                            _clear,
+                          )
+                        : _workspace(rows),
+                  ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _buildTopBar(WisteriaColorPalette colors) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
-      decoration: BoxDecoration(
-        color: colors.background,
-        border: Border(
-          bottom: BorderSide(color: colors.borderSubtle, width: 1),
-        ),
+  Widget _header(WisteriaColorPalette c, bool compact) {
+    final p = _patient;
+    final show = p != null && !_loading && !_error;
+    final create = FilledButton.icon(
+      style: FilledButton.styleFrom(
+        backgroundColor: c.primaryMuted,
+        foregroundColor: c.textOnPrimary,
+        minimumSize: const Size(0, 37),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
       ),
-      child: Row(
-        children: [
-          WisteriaBackButton(
-            label: 'Patient Dashboard',
-            onTap: () => Navigator.of(context).pop(),
+      onPressed: _newExam,
+      icon: const Icon(Icons.add, size: 17),
+      label: const Text('New Examination'),
+    );
+    final identity = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Examination Records',
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 20,
+            color: c.textPrimary,
           ),
-          const SizedBox(width: 16),
-          Container(height: 16, width: 1, color: colors.border),
-          const SizedBox(width: 16),
-          Text(
-            'Recorded Examinations Archive',
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: colors.textMuted,
-              letterSpacing: 0.2,
+        ),
+        if (show)
+          WisteriaTooltip(
+            message: '${p.name} · ${p.id}',
+            child: Text(
+              '${p.name}   ·   ID  ${p.id}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: c.label,
             ),
           ),
-        ],
-      ),
+      ],
     );
-  }
-
-  Widget _buildHeaderBanner(String patientName, WisteriaColorPalette colors) {
     return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: const EdgeInsets.fromLTRB(12, 12, 18, 10),
       decoration: BoxDecoration(
-        color: colors.surfaceLow,
-        borderRadius: BorderRadius.zero,
-        border: Border.all(color: colors.border),
+        color: c.paper,
+        border: Border(bottom: BorderSide(color: c.border)),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Examination Records',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: colors.textPrimary,
-                      letterSpacing: -0.2,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '${_examinations.length} saved examination${_examinations.length == 1 ? '' : 's'} with AI diagnostic findings for $patientName',
-                    style: TextStyle(fontSize: 12.5, color: colors.textMuted),
-                  ),
-                ],
+              IconButton(
+                tooltip: 'Patient Dashboard',
+                onPressed: () => Navigator.pop(context),
+                icon: Icon(Icons.arrow_back, size: 20, color: c.textSecondary),
               ),
+              const SizedBox(width: 8),
+              Expanded(child: identity),
+              if (show && !compact) create,
             ],
           ),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: colors.primary,
-              foregroundColor: colors.textOnPrimary,
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(WisteriaRadius.sm),
+          if (show)
+            Padding(
+              padding: EdgeInsets.only(left: compact ? 6 : 48, top: 9),
+              child: Wrap(
+                spacing: 22,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  for (final (title, count) in [
+                    ('Total', _all.length),
+                    (
+                      'Completed',
+                      _all.where((r) => r.screening.completed).length,
+                    ),
+                    ('Pending', _all.where((r) => r.screening.pending).length),
+                  ])
+                    Text.rich(
+                      TextSpan(
+                        style: c.label,
+                        children: [
+                          TextSpan(text: '$count  ', style: c.section),
+                          TextSpan(text: title),
+                        ],
+                      ),
+                    ),
+                  if (compact) create,
+                ],
               ),
             ),
-            onPressed: _startNewExamination,
-            icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('New Examination'),
-          ),
         ],
       ),
     );
   }
 
-  Widget _buildEmptyState(String patientName, WisteriaColorPalette colors) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 32),
-      decoration: BoxDecoration(
-        color: colors.surfaceLow,
-        borderRadius: BorderRadius.zero,
-        border: Border.all(color: colors.border),
-      ),
+  Widget _empty(
+    WisteriaColorPalette c,
+    String title,
+    String label,
+    VoidCallback action,
+  ) => Center(
+    child: SingleChildScrollView(
+      primary: false,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            'No Examinations Recorded',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
-              color: colors.textPrimary,
-            ),
-          ),
+          Text(title, style: c.section),
           const SizedBox(height: 8),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 460),
-            child: Text(
-              'No clinical diagnostic runs or AI evaluations have been created for $patientName yet. Start a new examination to capture imaging and run AI inference.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 13.5,
-                color: colors.textSecondary,
-                height: 1.45,
-              ),
-            ),
-          ),
-          const SizedBox(height: 28),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: colors.primary,
-              foregroundColor: colors.textOnPrimary,
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(WisteriaRadius.sm),
-              ),
-            ),
-            onPressed: _startNewExamination,
-            icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Begin First Examination'),
-          ),
+          TextButton(onPressed: action, child: Text(label)),
         ],
       ),
-    );
-  }
+    ),
+  );
 
-  Widget _buildExaminationsList(WisteriaColorPalette colors) {
-    return ListView.separated(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: _examinations.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        final exam = _examinations[index];
-        final isMri =
-            exam.examinationType.toUpperCase().contains('MRI') ||
-            exam.examinationType.toUpperCase().contains('BRAIN');
-
-        return _ExaminationRecordCard(
-          examination: exam,
-          formattedDate: _formatDateTime(exam.examinationDate),
-          isMri: isMri,
-          onTap: () async {
-            await Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => ExaminationDetailsPage(
+  Widget _workspace(List<ArchiveEntry> rows) {
+    final selected =
+        rows.where((r) => r.exam.id == _selectedId).firstOrNull ?? rows.first;
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = box.maxWidth >= 1220;
+        final visible = wide ? !_collapsed : _overlay;
+        void close() => setState(() {
+          _overlay = false;
+          _collapsed = true;
+        });
+        void action(ArchiveEntry row, _Action type) {
+          switch (type) {
+            case _Action.open:
+              setState(() => _selectedId = row.exam.id);
+              _navigate(
+                ExaminationDetailsPage(
                   database: widget.database,
-                  examinationId: exam.id,
+                  examinationId: row.exam.id,
                 ),
+              );
+            case _Action.preview:
+              setState(() {
+                _selectedId = row.exam.id;
+                _collapsed = false;
+                _overlay = !wide;
+              });
+            case _Action.report:
+              _showReport(context, row);
+          }
+        }
+
+        final table = _Worklist(
+          key: ValueKey(_revision),
+          rows: rows,
+          selectedId: selected.exam.id,
+          previewOpen: visible,
+          onAction: action,
+          onToggle: visible ? close : () => action(selected, _Action.preview),
+          ascending: _ascending,
+          onSort: () => _filter(() => _ascending = !_ascending),
+        );
+        final preview = SizedBox(
+          width: math.min(
+            box.maxWidth,
+            (box.maxWidth * .26).clamp(324.0, 430.0),
+          ),
+          child: _Preview(
+            key: ValueKey(selected.exam.id),
+            entry: selected,
+            onClose: close,
+            onAction: (a) => action(selected, a),
+          ),
+        );
+        if (wide) {
+          return Row(
+            children: [
+              Expanded(child: table),
+              if (visible) ...[const SizedBox(width: 12), preview],
+            ],
+          );
+        }
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            table,
+            if (visible) ...[
+              ModalBarrier(
+                dismissible: true,
+                onDismiss: close,
+                color: Colors.black26,
+                semanticsLabel: 'Close preview',
               ),
-            );
-            if (mounted) {
-              await _loadData();
-            }
-          },
+              Align(alignment: Alignment.centerRight, child: preview),
+            ],
+          ],
         );
       },
-    );
-  }
-}
-
-class _ExaminationRecordCard extends StatefulWidget {
-  final Examination examination;
-  final String formattedDate;
-  final bool isMri;
-  final VoidCallback onTap;
-
-  const _ExaminationRecordCard({
-    required this.examination,
-    required this.formattedDate,
-    required this.isMri,
-    required this.onTap,
-  });
-
-  @override
-  State<_ExaminationRecordCard> createState() => _ExaminationRecordCardState();
-}
-
-class _ExaminationRecordCardState extends State<_ExaminationRecordCard> {
-  bool _isHovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = WisteriaColors.of(context);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final isCompleted =
-        widget.examination.status.trim().toUpperCase() == 'COMPLETED';
-
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _isHovered = true),
-      onExit: (_) => setState(() => _isHovered = false),
-      child: GestureDetector(
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 160),
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            color: _isHovered
-                ? (isDark ? colors.surfaceContainer : colors.surface)
-                : colors.surfaceLow,
-            borderRadius: BorderRadius.zero,
-            border: Border.all(
-              color: _isHovered
-                  ? colors.primary.withValues(alpha: 0.6)
-                  : colors.border,
-              width: 1,
-            ),
-            boxShadow: _isHovered
-                ? [
-                    BoxShadow(
-                      blurRadius: 10,
-                      offset: const Offset(0, 3),
-                      color: Colors.black.withValues(
-                        alpha: isDark ? 0.3 : 0.08,
-                      ),
-                    ),
-                  ]
-                : [],
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Text(
-                          widget.examination.examinationType,
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: colors.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isCompleted
-                                ? colors.success.withValues(alpha: 0.12)
-                                : colors.warning.withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.zero,
-                            border: Border.all(
-                              color: isCompleted
-                                  ? colors.success.withValues(alpha: 0.25)
-                                  : colors.warning.withValues(alpha: 0.25),
-                            ),
-                          ),
-                          child: Text(
-                            widget.examination.status,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: isCompleted
-                                  ? colors.success
-                                  : colors.warning,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      widget.formattedDate,
-                      style: TextStyle(fontSize: 12, color: colors.textMuted),
-                    ),
-                    if (widget.examination.doctorNotes != null &&
-                        widget.examination.doctorNotes!.trim().isNotEmpty) ...[
-                      const SizedBox(height: 6),
-                      Text(
-                        widget.examination.doctorNotes!,
-                        style: TextStyle(
-                          fontSize: 12.5,
-                          color: colors.textSecondary,
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'View Report',
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      color: colors.primary,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 16,
-                    color: colors.primary,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }

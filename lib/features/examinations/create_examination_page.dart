@@ -14,6 +14,7 @@ import '../../core/services/onnx_inference_service.dart';
 import '../../core/storage/medical_image_storage.dart';
 import '../../core/theme/wisteria_theme.dart';
 import '../shared/wisteria_back_button.dart';
+import 'history_insight_panel.dart';
 
 /// AI-first New Examination workflow.
 ///
@@ -2186,6 +2187,20 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
             alignLabelWithHint: true,
           ),
         ),
+        if (_draftExaminationId != null)
+          HistoryInsightPanel(
+            key: ValueKey(_draftExaminationId),
+            database: widget.database,
+            examinationId: _draftExaminationId!,
+            notes: _notesController,
+            prediction: {
+              'model': _activeModelDisplayName,
+              'prediction': _brainTumorResult?.prediction ?? _drResult?.prediction ??
+                  _skinLesionResult?.prediction ?? _inferenceResult?.prediction,
+              'confidence': _brainTumorResult?.confidence ?? _drResult?.confidence ??
+                  _skinLesionResult?.confidence ?? _inferenceResult?.confidence,
+            },
+          ),
       ],
     );
   }
