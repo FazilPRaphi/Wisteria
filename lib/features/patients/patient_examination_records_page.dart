@@ -7,6 +7,8 @@ import 'package:pdfrx/pdfrx.dart';
 import '../../core/database/database.dart';
 import '../../core/database/repositories/examination_archive_repository.dart';
 import '../../core/database/repositories/patient_repository.dart';
+import '../../core/services/multi_model_examination_service.dart'
+    show mixedExaminationType;
 import '../../core/theme/wisteria_theme.dart';
 import '../examinations/create_examination_page.dart';
 import '../examinations/examination_details_page.dart';
@@ -130,8 +132,10 @@ class _PatientExaminationRecordsPageState
       if (!mounted) return;
       final patient = results[0] as Patient?;
       final entries = results[1] as List<ArchiveEntry>;
-      final modalities = entries.map((r) => r.modality).toSet().toList()
-        ..sort();
+      final modalities = {
+        ...entries.map((r) => r.modality),
+        mixedExaminationType,
+      }.toList()..sort();
       final statuses =
           entries.map((r) => r.screening.status).toSet().toList()..sort();
       var completed = 0;

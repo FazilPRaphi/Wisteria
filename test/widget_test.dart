@@ -858,7 +858,7 @@ void main() {
               examinationType: 'MRI',
               examinationDate: DateTime.now(),
               previousDataRange: '6 Months',
-              status: 'COMPLETED',
+              status: 'DRAFT',
             ),
           );
 

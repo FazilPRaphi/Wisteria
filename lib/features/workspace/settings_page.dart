@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/database/database.dart';
 import '../../core/theme/wisteria_theme.dart';
 import '../shared/wisteria_back_button.dart';
+import '../shared/wisteria_page_route.dart';
+import 'privacy_policy_viewer_page.dart';
 
 /// Settings page with genuine application preferences.
 class SettingsPage extends StatefulWidget {
@@ -155,6 +157,29 @@ class _SettingsPageState extends State<SettingsPage> {
                           ],
                         ),
 
+                        const SizedBox(height: 20),
+
+                        // ── Privacy & Legal ──
+                        _buildSection(
+                          colors: colors,
+                          title: 'Privacy & Legal',
+                          icon: Icons.shield_outlined,
+                          children: [
+                            _buildNavigationTile(
+                              colors: colors,
+                              icon: Icons.policy_outlined,
+                              title: 'Privacy Policy',
+                              subtitle:
+                                  'Learn how Wisteria handles and protects your information.',
+                              onTap: () => Navigator.of(context).push(
+                                WisteriaPageRoute(
+                                  page: const PrivacyPolicyViewerPage(),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+
                         const SizedBox(height: 48),
                       ],
                     ),
@@ -241,6 +266,61 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
         trailing,
       ],
+    );
+  }
+
+  Widget _buildNavigationTile({
+    required WisteriaColorPalette colors,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        hoverColor: colors.primary.withValues(alpha: 0.08),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          decoration: BoxDecoration(
+            color: colors.surfaceLowest,
+            border: Border.all(color: colors.borderSubtle),
+          ),
+          child: Row(
+            children: [
+              Icon(icon, size: 20, color: colors.primary),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: colors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      subtitle,
+                      style: TextStyle(fontSize: 12, color: colors.textMuted),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: colors.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

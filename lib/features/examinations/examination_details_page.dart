@@ -14,8 +14,11 @@ import '../../core/models/system_model_catalog.dart';
 import '../../core/services/onnx_inference_service.dart';
 import '../../core/storage/medical_image_storage.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../patients/patient_examination_records_page.dart';
 import '../shared/wisteria_back_button.dart';
+import '../shared/wisteria_page_route.dart';
 import 'history_insight_panel.dart';
+import 'mixed_examination_details_page.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Modality validation helper
@@ -248,9 +251,17 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
     return _installedModels.where((c) => c.model.id == preferred).firstOrNull;
   }
 
+  bool get _isFinalized =>
+      ExaminationRepository.isFinalizedStatus(_examination?.status);
+
+  bool get _hasSuccessfulInference => _savedInferences.any(
+        (inf) => inf.result.status.trim().toUpperCase() == 'SUCCESS',
+      );
+
   // ── Inference Execution ───────────────────────────────────────────────────
 
   Future<void> _runInference() async {
+    if (_isFinalized || _hasSuccessfulInference) return;
     final imageId = _selectedImageId ??
         (_medicalImages.isNotEmpty ? _medicalImages.first.id : null);
     if (imageId == null) {
@@ -474,7 +485,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
 
   Future<void> _saveResult() async {
     final examination = _examination;
-    if (examination == null) return;
+    if (examination == null || _isFinalized || _isSavingResult) return;
 
     setState(() => _isSavingResult = true);
 
@@ -484,14 +495,21 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
         status: 'COMPLETED',
       );
 
-      await _loadExamination();
-
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Examination result confirmed and saved to record.'),
+          content: Text('Examination finalized and saved to records.'),
           behavior: SnackBarBehavior.floating,
+        ),
+      );
+
+      Navigator.of(context).pushReplacement(
+        WisteriaPageRoute(
+          page: PatientExaminationRecordsPage(
+            database: widget.database,
+            patientId: examination.patientId,
+          ),
         ),
       );
     } catch (e) {
@@ -512,6 +530,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
   // ── Image Management ──────────────────────────────────────────────────────
 
   Future<void> _addMedicalImage() async {
+    if (_isFinalized || _hasSuccessfulInference) return;
     setState(() => _isAddingImage = true);
 
     try {
@@ -573,6 +592,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
   }
 
   Future<void> _deleteMedicalImage(MedicalImage image) async {
+    if (_isFinalized || _hasSuccessfulInference) return;
     final colors = WisteriaColors.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
@@ -818,6 +838,12 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_examination?.examinationType.trim().toUpperCase() == 'MIXED') {
+      return MixedExaminationDetailsPage(
+        database: widget.database,
+        examinationId: widget.examinationId,
+      );
+    }
     final colors = WisteriaColors.of(context);
 
     if (_isLoading) {
@@ -918,6 +944,10 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                   const Spacer(),
                   // Quick examination status pill
                   _buildStatusPill(examination.status, colors),
+                  if (_isFinalized) ...[
+                    const SizedBox(width: 8),
+                    _buildReadOnlyPill(colors),
+                  ],
                 ],
               ),
             ),
@@ -1095,6 +1125,10 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                     ),
                     const SizedBox(width: 12),
                     _buildStatusPill(examination.status, colors),
+                    if (_isFinalized) ...[
+                      const SizedBox(width: 8),
+                      _buildReadOnlyPill(colors),
+                    ],
                   ],
                 ),
                 const SizedBox(height: 6),
@@ -1150,51 +1184,21 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
             ),
           ),
 
-          // Quick Action Header Buttons
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: colors.textSecondary,
-                  side: BorderSide(color: colors.border),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(WisteriaRadius.sm),
-                  ),
-                ),
-                onPressed: _isAddingImage ? null : _addMedicalImage,
-                icon: const Icon(Icons.add_photo_alternate_outlined, size: 16),
-                label: const Text('Add Image', style: TextStyle(fontSize: 12)),
-              ),
-              const SizedBox(width: 10),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: colors.primary,
-                  foregroundColor: colors.textOnPrimary,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(WisteriaRadius.sm),
-                  ),
-                ),
-                onPressed: _isSavingResult ? null : _saveResult,
-                icon: _isSavingResult
-                    ? SizedBox(
-                        width: 14,
-                        height: 14,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: colors.textOnPrimary,
-                        ),
-                      )
-                    : const Icon(Icons.check_circle_outline_rounded, size: 16),
-                label: Text(
-                  _isSavingResult ? 'Saving...' : 'Save Result',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          // Quick Action Header Buttons (only before inference completes / finalization)
+          if (!_isFinalized && !_hasSuccessfulInference)
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: colors.textSecondary,
+                side: BorderSide(color: colors.border),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(WisteriaRadius.sm),
                 ),
               ),
-            ],
-          ),
+              onPressed: _isAddingImage ? null : _addMedicalImage,
+              icon: const Icon(Icons.add_photo_alternate_outlined, size: 16),
+              label: const Text('Add Image', style: TextStyle(fontSize: 12)),
+            ),
         ],
       ),
     );
@@ -1473,32 +1477,34 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
               ),
             ),
           ),
-          const SizedBox(width: 8),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: colors.primary,
-              foregroundColor: colors.textOnPrimary,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(WisteriaRadius.sm),
+          if (!_isFinalized && !_hasSuccessfulInference) ...[
+            const SizedBox(width: 8),
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: colors.primary,
+                foregroundColor: colors.textOnPrimary,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(WisteriaRadius.sm),
+                ),
+              ),
+              onPressed: _isAddingImage ? null : _addMedicalImage,
+              icon: _isAddingImage
+                  ? SizedBox(
+                      width: 14,
+                      height: 14,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: colors.textOnPrimary,
+                      ),
+                    )
+                  : const Icon(Icons.add_photo_alternate_outlined, size: 15),
+              label: Text(
+                _isAddingImage ? 'Adding...' : 'Add Image',
+                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
               ),
             ),
-            onPressed: _isAddingImage ? null : _addMedicalImage,
-            icon: _isAddingImage
-                ? SizedBox(
-                    width: 14,
-                    height: 14,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: colors.textOnPrimary,
-                    ),
-                  )
-                : const Icon(Icons.add_photo_alternate_outlined, size: 15),
-            label: Text(
-              _isAddingImage ? 'Adding...' : 'Add Image',
-              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
-            ),
-          ),
+          ],
         ],
       ),
       child: Column(
@@ -1571,13 +1577,15 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
       ),
       child: InkWell(
         borderRadius: BorderRadius.zero,
-        onTap: () {
-          setState(() {
-            _selectedImageId = image.id;
-            _selectedModelVersionId = null;
-            _inferenceError = null;
-          });
-        },
+        onTap: (_isFinalized || _hasSuccessfulInference)
+            ? null
+            : () {
+                setState(() {
+                  _selectedImageId = image.id;
+                  _selectedModelVersionId = null;
+                  _inferenceError = null;
+                });
+              },
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
@@ -1745,15 +1753,16 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                 ),
                 onPressed: () => _showImagePreviewDialog(image),
               ),
-              IconButton(
-                tooltip: 'Delete image',
-                icon: Icon(
-                  Icons.delete_outline_rounded,
-                  size: 18,
-                  color: colors.error.withValues(alpha: 0.8),
+              if (!_isFinalized && !_hasSuccessfulInference)
+                IconButton(
+                  tooltip: 'Delete image',
+                  icon: Icon(
+                    Icons.delete_outline_rounded,
+                    size: 18,
+                    color: colors.error.withValues(alpha: 0.8),
+                  ),
+                  onPressed: () => _deleteMedicalImage(image),
                 ),
-                onPressed: () => _deleteMedicalImage(image),
-              ),
             ],
           ),
         ),
@@ -2411,6 +2420,44 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
   // ── 6. Run More Test & Execution Controls ─────────────────────────────────
 
   Widget _buildRunTestControls(WisteriaColorPalette colors) {
+    if (_isFinalized) {
+      return const SizedBox.shrink();
+    }
+
+    if (_hasSuccessfulInference) {
+      return SizedBox(
+        width: double.infinity,
+        child: FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: colors.primary,
+            foregroundColor: colors.textOnPrimary,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(WisteriaRadius.sm),
+            ),
+          ),
+          onPressed: _isSavingResult ? null : _saveResult,
+          icon: _isSavingResult
+              ? SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    color: colors.textOnPrimary,
+                  ),
+                )
+              : const Icon(Icons.bookmark_added_rounded, size: 18),
+          label: Text(
+            _isSavingResult ? 'Saving...' : 'Save Result',
+            style: const TextStyle(
+              fontSize: 13.5,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+      );
+    }
+
     final hasImages = _medicalImages.isNotEmpty;
     final xray = _targetImage?.modality.trim().toUpperCase() == 'X-RAY';
     final choice = _selectedChoice;
@@ -2762,6 +2809,33 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
   }
 
   // ── Status Pill Component ─────────────────────────────────────────────────
+
+  Widget _buildReadOnlyPill(WisteriaColorPalette colors) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainer,
+        borderRadius: BorderRadius.zero,
+        border: Border.all(color: colors.border),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.lock_outline_rounded, size: 12, color: colors.textSecondary),
+          const SizedBox(width: 5),
+          Text(
+            'READ-ONLY',
+            style: TextStyle(
+              fontSize: 10.5,
+              fontWeight: FontWeight.w700,
+              color: colors.textSecondary,
+              letterSpacing: 0.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildStatusPill(String status, WisteriaColorPalette colors) {
     final s = status.toUpperCase();

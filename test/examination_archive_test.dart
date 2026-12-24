@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wisteria/core/database/database.dart';
 import 'package:wisteria/core/database/repositories/examination_archive_repository.dart';
+import 'package:wisteria/core/database/repositories/examination_repository.dart';
 import 'package:wisteria/core/database/repositories/medical_image_repository.dart';
 import 'package:wisteria/core/database/repositories/medical_model_repository.dart';
 import 'package:wisteria/core/database/repositories/model_run_repository.dart';
@@ -37,7 +38,7 @@ Future<WisteriaDatabase> archive({
           ][n % 5],
           examinationDate: day.subtract(Duration(days: n)),
           previousDataRange: '',
-          status: n % 3 == 1 ? 'DRAFT' : 'COMPLETED',
+          status: n == 0 || n % 3 == 1 ? 'DRAFT' : 'COMPLETED',
         ),
       );
     }
@@ -68,6 +69,10 @@ Future<WisteriaDatabase> archive({
     confidence: .95,
     normalProbability: .95,
     pneumoniaProbability: .05,
+  );
+  await ExaminationRepository(db).updateExamination(
+    examinationId: 'exam-0',
+    status: 'COMPLETED',
   );
   await db
       .into(db.doctorReviews)

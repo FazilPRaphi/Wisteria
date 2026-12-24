@@ -186,10 +186,11 @@ class PatientAnalyticsRepository {
             row.readNullable<String>('result_confidence') ??
             '',
       );
+      final isMixed = type.toUpperCase() == 'MIXED';
       screenings.add(
         Screening(
           exam: exam,
-          category: category ?? model ?? type,
+          category: isMixed ? 'Mixed' : (category ?? model ?? type),
           muraScores: includeMuraScores
               ? _muraScores(row.readNullable<String>('mura_output'))
               : null,

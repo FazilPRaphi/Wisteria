@@ -73,6 +73,8 @@ class WisteriaDatabase extends _$WisteriaDatabase {
           'CREATE INDEX IF NOT EXISTS idx_prev_med_info_patient ON previous_medical_informations (patient_id)',
           'CREATE INDEX IF NOT EXISTS idx_prev_meds_patient ON previous_medications (patient_id)',
           'CREATE INDEX IF NOT EXISTS idx_prev_tests_patient ON previous_test_results (patient_id)',
+          'CREATE INDEX IF NOT EXISTS idx_evidence_analysis ON evidence (analysis_id)',
+          'CREATE INDEX IF NOT EXISTS idx_evidence_source ON evidence (source_id)',
         ];
         for (final sql in indexes) {
           await customStatement(sql);

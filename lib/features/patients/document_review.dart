@@ -918,9 +918,44 @@ class _ReviewPageState extends State<_DocumentReviewPage> {
   }
 }
 
+/// Opens Wisteria's offline full-page PDF/image viewer dialog for any local
+/// supporting medical document (PDF, PNG, JPG, JPEG).
+Future<void> showOriginalDocumentDialog(
+  BuildContext context, {
+  required String filePath,
+  required String title,
+  required String format,
+}) {
+  return showDialog<void>(
+    context: context,
+    builder: (ctx) => Dialog(
+      insetPadding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(title),
+            trailing: IconButton(
+              tooltip: 'Close',
+              onPressed: () => Navigator.pop(ctx),
+              icon: const Icon(Icons.close),
+            ),
+          ),
+          Expanded(
+            child: _Source.raw(filePath: filePath, format: format),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
 class _Source extends StatefulWidget {
-  final MedicalDocument doc;
-  const _Source(this.doc);
+  final String filePath;
+  final String format;
+  _Source(MedicalDocument doc)
+    : filePath = doc.filePath,
+      format = doc.format;
+  const _Source.raw({required this.filePath, required this.format});
   @override
   State<_Source> createState() => _SourceState();
 }
@@ -1007,12 +1042,11 @@ class _SourceState extends State<_Source> {
   @override
   Widget build(BuildContext context) {
     final c = WisteriaColors.of(context);
-    final d = widget.doc;
     final canvasColor = c.isDark
         ? const Color(0xFF1F1F1F)
         : const Color(0xFFE5EAEE);
 
-    if (d.format != 'pdf') {
+    if (widget.format != 'pdf') {
       return Column(
         children: [
           Container(
@@ -1074,7 +1108,7 @@ class _SourceState extends State<_Source> {
                   child: Padding(
                     padding: const EdgeInsets.all(12),
                     child: Image.file(
-                      File(d.filePath),
+                      File(widget.filePath),
                       fit: BoxFit.contain,
                       errorBuilder: (_, _, _) =>
                           const Center(child: Text('Image unavailable')),
@@ -1190,7 +1224,7 @@ class _SourceState extends State<_Source> {
         ),
         Expanded(
           child: PdfViewer.file(
-            d.filePath,
+            widget.filePath,
             controller: pdf,
             params: PdfViewerParams(
               margin: 16,

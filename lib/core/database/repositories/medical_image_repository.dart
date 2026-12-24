@@ -1,11 +1,24 @@
 import 'package:drift/drift.dart';
 
 import '../database.dart';
+import 'examination_repository.dart';
 
 class MedicalImageRepository {
   final WisteriaDatabase database;
 
   MedicalImageRepository(this.database);
+
+  Future<void> _ensureNotFinalized(String examinationId) async {
+    final exam =
+        await (database.select(
+          database.examinations,
+        )..where((e) => e.id.equals(examinationId))).getSingleOrNull();
+    if (exam != null && ExaminationRepository.isFinalizedStatus(exam.status)) {
+      throw StateError(
+        'Cannot modify medical images on a finalized examination.',
+      );
+    }
+  }
 
   Future<List<MedicalImage>> getImagesForExamination(String examinationId) {
     return (database.select(database.medicalImages)
@@ -29,6 +42,7 @@ class MedicalImageRepository {
     required String modality,
     required DateTime clinicalDate,
   }) async {
+    await _ensureNotFinalized(examinationId);
     await database
         .into(database.medicalImages)
         .insert(
@@ -45,6 +59,10 @@ class MedicalImageRepository {
   }
 
   Future<bool> deleteMedicalImage(String imageId) async {
+    final existing = await getImageById(imageId);
+    if (existing != null) {
+      await _ensureNotFinalized(existing.examinationId);
+    }
     final deletedRows = await (database.delete(
       database.medicalImages,
     )..where((image) => image.id.equals(imageId))).go();
