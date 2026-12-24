@@ -23,7 +23,7 @@ String _status(String value) =>
 extension _AnalyticsColors on WisteriaColorPalette {
   bool get dark => brightness == Brightness.dark;
   Color get panel => dark ? surfaceLow : surface;
-  Color get violet => dark ? const Color(0xffc1adff) : const Color(0xff6546ad);
+  Color get violet => dark ? tertiary : primaryMuted;
   Color get done => dark ? success : const Color(0xff087663);
   Color get waiting => dark ? warning : const Color(0xff915d14);
 
@@ -33,7 +33,6 @@ extension _AnalyticsColors on WisteriaColorPalette {
       TextStyle(color: textSecondary, fontSize: 12, height: 1.35);
   BoxDecoration get frame => BoxDecoration(
     color: panel,
-    borderRadius: BorderRadius.circular(5),
     border: Border.all(color: border),
   );
 }
@@ -53,33 +52,79 @@ class PatientAnalyticsPage extends StatefulWidget {
 class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
   Patient? _patient;
   List<Screening> _all = [];
+  List<String> _available = [];
+  List<String> _statuses = [];
+  List<Screening> _filtered = [];
+  Map<String, List<Screening>> _groups = {};
+  List<String> _categories = [];
+  int _completedCount = 0;
+  int _pendingCount = 0;
   bool _loading = true, _error = false;
   String? _category, _statusFilter, _focus, _model;
   DateTimeRange? _range;
+  Animation<double>? _routeAnimation;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _load(waitForTransition: true);
   }
 
-  Future<void> _load() async {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _routeAnimation ??= ModalRoute.of(context)?.animation;
+  }
+
+  void _recomputeFiltered() {
+    final data = _all.where(_matches).toList();
+    final groups = <String, List<Screening>>{};
+    var completed = 0;
+    var pending = 0;
+    for (final row in data) {
+      (groups[row.category] ??= []).add(row);
+      if (row.completed) {
+        completed++;
+      } else if (row.pending) {
+        pending++;
+      }
+    }
+    final categories = groups.keys.toList()
+      ..sort((a, b) => groups[b]!.length.compareTo(groups[a]!.length));
+    _filtered = data;
+    _groups = groups;
+    _categories = categories;
+    _completedCount = completed;
+    _pendingCount = pending;
+  }
+
+  Future<void> _load({bool waitForTransition = false}) async {
     try {
-      final patient = await PatientRepository(
-        widget.database,
-      ).getPatientById(widget.patientId);
-      final data = await PatientAnalyticsRepository(
-        widget.database,
-      ).load(widget.patientId);
+      final results = await Future.wait([
+        PatientRepository(widget.database).getPatientById(widget.patientId),
+        PatientAnalyticsRepository(
+          widget.database,
+        ).load(widget.patientId, includeMuraScores: false),
+      ]);
+      if (waitForTransition) {
+        await waitForRouteTransition(_routeAnimation);
+      }
       if (!mounted) return;
+      final patient = results[0] as Patient?;
+      final data = results[1] as List<Screening>;
+      final available = data.map((s) => s.category).toSet().toList()..sort();
+      final statuses = data.map((s) => s.status).toSet().toList()..sort();
       setState(() {
         _loading = false;
         _error = false;
         _patient = patient;
         _all = data;
-        if (!data.any((s) => s.category == _category)) _category = null;
-        if (!data.any((s) => s.status == _statusFilter)) _statusFilter = null;
+        _available = available;
+        _statuses = statuses;
+        if (!available.contains(_category)) _category = null;
+        if (!statuses.contains(_statusFilter)) _statusFilter = null;
         if (data.isEmpty) _range = null;
+        _recomputeFiltered();
       });
     } catch (error, stack) {
       debugPrint('Analytics load failed: ${error.runtimeType}\n$stack');
@@ -101,6 +146,7 @@ class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
     change();
     _focus = null;
     _model = null;
+    _recomputeFiltered();
   });
 
   Future<void> _dates() async {
@@ -138,6 +184,33 @@ class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
             (!day.isBefore(range.start) && !day.isAfter(range.end)));
   }
 
+  Future<void> _openHistorySubPage() async {
+    final filterParts = [
+      if (_category != null) _category!,
+      if (_statusFilter != null) _status(_statusFilter!),
+      if (_range != null) '${_date(_range!.start)} – ${_date(_range!.end)}',
+    ];
+    await Navigator.push(
+      context,
+      WisteriaPageRoute(
+        page: _PatientAnalyticsHistoryPage(
+          patientName: _patient?.name ?? 'Patient',
+          patientId: widget.patientId,
+          data: _filtered,
+          filterSummary: filterParts.isEmpty
+              ? 'All examinations'
+              : filterParts.join('  ·  '),
+          onView: (row) => _open(
+            ExaminationDetailsPage(
+              database: widget.database,
+              examinationId: row.exam.id,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = WisteriaColors.of(context);
@@ -151,28 +224,62 @@ class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
               Container(
                 color: c.panel,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 9,
+                  horizontal: 20,
+                  vertical: 10,
                 ),
-                child: Row(
-                  children: [
-                    const WisteriaBackButton(label: 'Patient Dashboard'),
-                    if (MediaQuery.sizeOf(context).width > 500) ...[
-                      Container(
-                        width: 1,
-                        height: 18,
-                        color: c.border,
-                        margin: const EdgeInsets.symmetric(horizontal: 16),
-                      ),
-                      Expanded(
-                        child: Text(
-                          'Patient Analytics & Clinical Insights',
-                          style: c.heading,
-                          overflow: TextOverflow.ellipsis,
+                child: LayoutBuilder(
+                  builder: (context, barBox) {
+                    final showTitle = barBox.maxWidth > 560;
+                    final fullButton = barBox.maxWidth > 640;
+                    return Row(
+                      children: [
+                        WisteriaBackButton(
+                          label: showTitle ? 'Patient Dashboard' : 'Back',
                         ),
-                      ),
-                    ],
-                  ],
+                        if (showTitle) ...[
+                          Container(
+                            width: 1,
+                            height: 20,
+                            color: c.border,
+                            margin: const EdgeInsets.symmetric(horizontal: 16),
+                          ),
+                          Expanded(
+                            child: Text(
+                              'Patient Analytics & Clinical Insights',
+                              style: c.heading,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ] else
+                          const Spacer(),
+                        if (!_loading && !_error && _all.isNotEmpty)
+                          Flexible(
+                            flex: 0,
+                            child: OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                foregroundColor: c.violet,
+                                side: BorderSide(color: c.border),
+                                shape: const RoundedRectangleBorder(),
+                                minimumSize: const Size(0, 36),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
+                              ),
+                              onPressed: _openHistorySubPage,
+                              icon: const Icon(
+                                Icons.list_alt_outlined,
+                                size: 16,
+                              ),
+                              label: Text(
+                                fullButton ? 'Examination History' : 'History',
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(fontSize: 12.5),
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
               ),
               Divider(height: 1, color: c.border),
@@ -207,13 +314,9 @@ class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
   }
 
   Widget _dashboard(WisteriaColorPalette c) {
-    final data = _all.where(_matches).toList();
-    final groups = <String, List<Screening>>{};
-    for (final row in data) {
-      (groups[row.category] ??= []).add(row);
-    }
-    final categories = groups.keys.toList()
-      ..sort((a, b) => groups[b]!.length.compareTo(groups[a]!.length));
+    final data = _filtered;
+    final groups = _groups;
+    final categories = _categories;
     final focus = groups.containsKey(_focus)
         ? _focus
         : categories
@@ -229,14 +332,14 @@ class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
         ? _model
         : series.where((s) => s.confidence != null).firstOrNull?.modelId ??
               models.keys.firstOrNull;
-    final available = _all.map((s) => s.category).toSet().toList()..sort();
-    final statuses = _all.map((s) => s.status).toSet().toList()..sort();
-    final pending = data.where((s) => s.pending).length;
+    final available = _available;
+    final statuses = _statuses;
+    final pending = _pendingCount;
     final metrics = [
       ('Total examinations', data.length, Icons.assignment_outlined, c.violet),
       (
         'Completed examinations',
-        data.where((s) => s.completed).length,
+        _completedCount,
         Icons.task_alt,
         c.done,
       ),
@@ -474,17 +577,180 @@ class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
             ),
             const SizedBox(height: 12),
           ],
-          _History(
-            data: data,
-            onView: (row) => _open(
-              ExaminationDetailsPage(
-                database: widget.database,
-                examinationId: row.exam.id,
-              ),
-            ),
-          ),
+          _historyPreviewCard(c, data),
         ],
       ],
+    );
+  }
+
+  Widget _historyPreviewCard(WisteriaColorPalette c, List<Screening> data) {
+    final preview = data.take(3).toList();
+    return Container(
+      decoration: c.frame,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 8,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Examination history', style: c.heading),
+                    Text(
+                      data.isEmpty
+                          ? 'No examinations match these filters.'
+                          : 'Showing ${preview.length} of ${data.length} recent examinations',
+                      style: c.label,
+                    ),
+                  ],
+                ),
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: c.primaryMuted,
+                    foregroundColor: c.textOnPrimary,
+                    shape: const RoundedRectangleBorder(),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 10,
+                    ),
+                  ),
+                  onPressed: _openHistorySubPage,
+                  icon: const Icon(Icons.open_in_new, size: 15),
+                  label: const Text(
+                    'View full history',
+                    style: TextStyle(fontSize: 12.5),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (preview.isNotEmpty) ...[
+            Divider(height: 1, color: c.border),
+            for (final (i, row) in preview.indexed) ...[
+              if (i > 0) Divider(height: 1, color: c.borderSubtle),
+              InkWell(
+                onTap: () => _open(
+                  ExaminationDetailsPage(
+                    database: widget.database,
+                    examinationId: row.exam.id,
+                  ),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 11,
+                  ),
+                  child: LayoutBuilder(
+                    builder: (context, rowBox) {
+                      final compact = rowBox.maxWidth < 520;
+                      if (compact) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    row.category,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: c.textPrimary,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.chevron_right,
+                                  size: 17,
+                                  color: c.violet,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 3),
+                            Wrap(
+                              spacing: 12,
+                              runSpacing: 2,
+                              children: [
+                                Text(
+                                  '${_date(row.exam.examinationDate)}  ${_time(row.exam.examinationDate)}',
+                                  style: c.label,
+                                ),
+                                Text(
+                                  row.classification,
+                                  style: c.label.copyWith(
+                                    color: row.prediction != null
+                                        ? c.violet
+                                        : c.textSecondary,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Text(
+                                  row.confidenceLabel,
+                                  style: c.label.copyWith(color: c.textPrimary),
+                                ),
+                              ],
+                            ),
+                          ],
+                        );
+                      }
+                      return Row(
+                        children: [
+                          SizedBox(
+                            width: 128,
+                            child: Text(
+                              '${_date(row.exam.examinationDate)}  ${_time(row.exam.examinationDate)}',
+                              style: c.label.copyWith(color: c.textPrimary),
+                            ),
+                          ),
+                          Expanded(
+                            child: Text(
+                              row.category,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: c.textPrimary,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text(
+                            row.classification,
+                            style: c.label.copyWith(
+                              color: row.prediction != null
+                                  ? c.violet
+                                  : c.textSecondary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          SizedBox(
+                            width: 56,
+                            child: Text(
+                              row.confidenceLabel,
+                              textAlign: TextAlign.end,
+                              style: c.label.copyWith(color: c.textPrimary),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Icon(Icons.chevron_right, size: 17, color: c.violet),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ],
+      ),
     );
   }
 
@@ -512,41 +778,45 @@ class _PatientAnalyticsPageState extends State<PatientAnalyticsPage> {
         ),
       ],
     );
-    return Wrap(
-      spacing: 32,
-      runSpacing: 12,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              p?.name ?? 'Patient',
-              style: TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.w700,
-                color: c.textPrimary,
+    return Container(
+      decoration: c.frame,
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      child: Wrap(
+        spacing: 32,
+        runSpacing: 12,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                p?.name ?? 'Patient',
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  color: c.textPrimary,
+                ),
               ),
-            ),
-            SelectableText('ID  ${widget.patientId}', style: c.label),
-          ],
-        ),
-        if (age != null) field('Age', '$age years'),
-        if (p?.bloodGroup?.trim().isNotEmpty == true)
-          field('Blood group', p!.bloodGroup!),
-        if (latest != null) ...[
-          field('Latest examination', _date(latest.exam.examinationDate)),
-          field(
-            'Latest status',
-            _status(latest.status),
-            color: latest.completed
-                ? c.done
-                : latest.pending
-                ? c.waiting
-                : null,
+              SelectableText('ID  ${widget.patientId}', style: c.label),
+            ],
           ),
+          if (age != null) field('Age', '$age years'),
+          if (p?.bloodGroup?.trim().isNotEmpty == true)
+            field('Blood group', p!.bloodGroup!),
+          if (latest != null) ...[
+            field('Latest examination', _date(latest.exam.examinationDate)),
+            field(
+              'Latest status',
+              _status(latest.status),
+              color: latest.completed
+                  ? c.done
+                  : latest.pending
+                  ? c.waiting
+                  : null,
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

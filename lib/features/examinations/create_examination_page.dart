@@ -19,7 +19,7 @@ import 'history_insight_panel.dart';
 /// AI-first New Examination workflow.
 ///
 /// Stages:
-///   0 — Specialty Selection (Cardiology / Neurology / Ophthalmology / Dermatology)
+///   0 — Specialty Selection (Cardiology / Neurology / Ophthalmology / Dermatology / Orthopedics)
 ///   A — Examination Setup (type, image selection)
 ///   B — Run AI Analysis
 ///   C — Review AI Results
@@ -52,7 +52,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   late final MedicalImageStorage _imageStorage;
 
   // ── Specialty selection ──
-  String? _selectedSpecialty; // 'Cardiology', 'Neurology', 'Ophthalmology', 'Dermatology'
+  String? _selectedSpecialty; // Selected from _specialtyToModelId.
   List<_InstalledModelChoice> _installedModels = [];
 
   // Mapping specialty → model IDs
@@ -61,6 +61,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     'Neurology': MedicalModelRepository.brainTumorModelId,
     'Ophthalmology': MedicalModelRepository.diabeticRetinopathyModelId,
     'Dermatology': MedicalModelRepository.skinLesionModelId,
+    'Orthopedics': MedicalModelRepository.muraModelId,
   };
 
   // ── Stage tracking ──
@@ -68,7 +69,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   bool _examinationSaved = false;
 
   // ── Examination metadata ──
-  String get _examinationType => _isBrainTumorActive
+  String get _examinationType => _isMuraActive
+      ? 'Musculoskeletal X-Ray'
+      : _isBrainTumorActive
       ? 'MRI'
       : (_isDiabeticRetinopathyActive
           ? 'Retinal Fundus'
@@ -83,9 +86,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   bool _isPickingImage = false;
 
   // ── Model ──
-  String? _bundledModelId;
-  String? _bundledVersionId;
-  bool _modelAvailable = false;
+  _InstalledModelChoice? get _activeChoice =>
+      _installedModels.where((c) => c.model.id == _activeModelId).firstOrNull;
+  DateTime? _imageDate;
   bool _loadingModel = true;
   String? _modelError;
 
@@ -96,6 +99,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   BrainTumorInferenceResult? _brainTumorResult;
   DiabeticRetinopathyInferenceResult? _drResult;
   SkinLesionInferenceResult? _skinLesionResult;
+  MuraInferenceResult? _muraResult;
 
   // ── Doctor notes ──
   final _notesController = TextEditingController();
@@ -127,51 +131,31 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     super.dispose();
   }
 
-  /// Ensure bundled pneumonia model exists in DB.
+  // Startup and the model management screen synchronize the catalog.
+  // Read the registered versions here without reloading every ONNX asset.
   Future<void> _ensureModel() async {
     try {
-      final ids = await _modelRepo.ensureBundledPneumoniaModel();
-      await _loadInstalledModels();
-      if (!mounted) return;
-      setState(() {
-        _bundledModelId = ids.modelId;
-        _bundledVersionId = ids.versionId;
-        _modelAvailable = true;
-        _loadingModel = false;
-      });
-    } catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _modelError = 'Could not load AI model: $e';
-        _loadingModel = false;
-      });
-    }
-  }
-
-  /// Load all installed models.
-  Future<void> _loadInstalledModels() async {
-    try {
-      final models = await _modelRepo.getAllModels();
       final choices = <_InstalledModelChoice>[];
-      for (final model in models) {
+      for (final model in await _modelRepo.getAllModels()) {
+        final catalog = SystemModelCatalog.getById(model.id);
+        if (catalog == null || !catalog.isSupported) continue;
         final version = await _modelRepo.getInstalledVersion(model.id);
         if (version == null) continue;
-        final catalogEntry = SystemModelCatalog.getById(model.id);
-        if (catalogEntry == null || !catalogEntry.isSupported) continue;
-        choices.add(
-          _InstalledModelChoice(
-            model: model,
-            version: version,
-            catalog: catalogEntry,
-          ),
-        );
+        choices.add(_InstalledModelChoice(
+          model: model, version: version, catalog: catalog,
+        ));
       }
       if (!mounted) return;
       setState(() {
         _installedModels = choices;
+        _loadingModel = false;
       });
     } catch (e) {
-      // Silent; UI will show loading error if needed.
+      if (!mounted) return;
+      setState(() {
+        _modelError = 'Could not load AI models: $e';
+        _loadingModel = false;
+      });
     }
   }
 
@@ -216,11 +200,16 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
       setState(() {
         _selectedImageFile = file;
         _selectedImageOriginalName = picked.name;
+        // A replacement must not reuse the previous draft's managed file.
+        _savedImageId = null;
+        _savedImagePath = null;
+        _imageDate = null;
         // Reset inference if image changes
         _inferenceResult = null;
         _brainTumorResult = null;
         _drResult = null;
         _skinLesionResult = null;
+        _muraResult = null;
         _inferenceCompleted = false;
         _inferenceError = null;
       });
@@ -256,6 +245,8 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   bool get _isSkinLesionActive =>
       _activeModelId == MedicalModelRepository.skinLesionModelId;
 
+  bool get _isMuraActive => _activeModelId == MedicalModelRepository.muraModelId;
+
   /// The image modality label for the active specialty.
   String get _activeModality => _isBrainTumorActive
       ? 'MRI'
@@ -275,7 +266,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   Future<void> _runAIAnalysis() async {
     final imageFile = _selectedImageFile;
     if (imageFile == null) return;
-    if (!_modelAvailable || _bundledModelId == null) return;
+    if (_activeChoice == null || _runningInference) return;
 
     setState(() {
       _runningInference = true;
@@ -284,6 +275,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
       _brainTumorResult = null;
       _drResult = null;
       _skinLesionResult = null;
+      _muraResult = null;
     });
 
     try {
@@ -315,6 +307,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
 
         final imageId = _uuid.v4();
 
+        _imageDate = DateTime.now();
         await _imageRepo.createMedicalImage(
           id: imageId,
           examinationId: _draftExaminationId!,
@@ -322,7 +315,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
           originalFileName: _selectedImageOriginalName ?? 'unknown',
           fileFormat: extension,
           modality: _activeModality,
-          clinicalDate: DateTime.now(),
+          clinicalDate: _imageDate!,
         );
 
         _savedImageId = imageId;
@@ -349,6 +342,14 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
         if (!mounted) return;
         setState(() {
           _drResult = result;
+          _inferenceCompleted = true;
+          _runningInference = false;
+        });
+      } else if (_isMuraActive) {
+        final result = await MuraInferenceService.instance.analyzeImage(inferenceFile);
+        if (!mounted) return;
+        setState(() {
+          _muraResult = result;
           _inferenceCompleted = true;
           _runningInference = false;
         });
@@ -389,6 +390,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     if (_inferenceResult == null &&
         _brainTumorResult == null &&
         _drResult == null &&
+        _muraResult == null &&
         _skinLesionResult == null) {
       return;
     }
@@ -400,21 +402,27 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
 
     try {
       // Determine which model produced the result and persist accordingly.
-      final modelId = _activeModelId ?? _bundledModelId!;
-      final versionId =
-          _installedModels
-              .where((m) => m.model.id == modelId)
-              .map((m) => m.version.id)
-              .firstOrNull ??
-          (_isBrainTumorActive
-              ? MedicalModelRepository.brainTumorVersionId
-              : (_isDiabeticRetinopathyActive
-                  ? MedicalModelRepository.diabeticRetinopathyVersionId
-                  : (_isSkinLesionActive
-                      ? MedicalModelRepository.skinLesionVersionId
-                      : _bundledVersionId!)));
+      final choice = _activeChoice;
+      if (choice == null) throw StateError('The selected model is unavailable.');
+      final modelId = choice.model.id;
+      final versionId = choice.version.id;
 
-      if (_brainTumorResult != null) {
+      if (_muraResult case final result?) {
+        await _runRepo.saveSuccessfulMuraRun(
+          runId: _uuid.v4(),
+          resultId: _uuid.v4(),
+          findingId: _uuid.v4(),
+          examinationId: _draftExaminationId!,
+          modelId: modelId,
+          modelVersionId: versionId,
+          inputImageId: _savedImageId!,
+          inputImageDate: _imageDate!,
+          executionTimestamp: result.executedAt,
+          prediction: result.prediction,
+          confidence: result.confidence,
+          scores: result.scores,
+        );
+      } else if (_brainTumorResult != null) {
         final result = _brainTumorResult!;
         await _runRepo.saveSuccessfulBrainTumorRun(
           runId: _uuid.v4(),
@@ -565,13 +573,17 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
 
   /// Handles back navigation safely without popping the parent route.
   Future<void> _handleBackNavigation() async {
-    if (_isNavigatingBack) return;
+    if (_isNavigatingBack || _runningInference || _saving) return;
 
     if (_selectedSpecialty != null) {
       final shouldDiscard = await _confirmDiscard();
       if (shouldDiscard && mounted) {
         setState(() {
           _selectedSpecialty = null;
+          _draftExaminationId = null;
+          _imageDate = null;
+          _inferenceError = null;
+          _saveError = null;
           _selectedImageFile = null;
           _selectedImageOriginalName = null;
           _savedImageId = null;
@@ -580,6 +592,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
           _brainTumorResult = null;
           _drResult = null;
           _skinLesionResult = null;
+          _muraResult = null;
           _inferenceCompleted = false;
           _notesController.clear();
         });
@@ -787,6 +800,17 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
           });
         },
       ),
+      _SpecialtyCard(
+        name: 'Orthopedics',
+        subtitle: 'MURA · Musculoskeletal Abnormality Detection',
+        description: 'Binary X-ray classification with DenseNet121. '
+            '${SystemModelCatalog.muraRegions}. Experimental · Doctor review required.',
+        imagePath: null,
+        icon: Icons.accessibility_new_rounded,
+        accentColor: const Color(0xFF00796B),
+        isComingSoon: false,
+        onTap: () => setState(() => _selectedSpecialty = 'Orthopedics'),
+      ),
     ];
 
     return Column(
@@ -841,13 +865,10 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
         const SizedBox(height: 24),
 
         // Spacious horizontal specialty cards stacked vertically
-        cards[0],
-        const SizedBox(height: 20),
-        cards[1],
-        const SizedBox(height: 20),
-        cards[2],
-        const SizedBox(height: 20),
-        cards[3],
+        for (final (index, card) in cards.indexed) ...[
+          if (index > 0) const SizedBox(height: 20),
+          card,
+        ],
       ],
     );
   }
@@ -898,6 +919,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                             (_inferenceResult != null ||
                                 _brainTumorResult != null ||
                                 _drResult != null ||
+                                _muraResult != null ||
                                 _skinLesionResult != null)) ...[
                           const SizedBox(height: 20),
                           _buildStageC(colors),
@@ -926,6 +948,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                     (_inferenceResult != null ||
                         _brainTumorResult != null ||
                         _drResult != null ||
+                        _muraResult != null ||
                         _skinLesionResult != null)) ...[
                   const SizedBox(height: 20),
                   _buildStageC(colors),
@@ -977,7 +1000,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  _selectedSpecialty == 'Cardiology'
+                  _isMuraActive
+                      ? 'MURA · Musculoskeletal X-ray'
+                      : _selectedSpecialty == 'Cardiology'
                       ? 'Pneumonia Detection · Chest X-Ray Workflow'
                       : (_selectedSpecialty == 'Ophthalmology'
                           ? 'Diabetic Retinopathy · Retinal Fundus Workflow'
@@ -1004,14 +1029,20 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                 : () {
                     setState(() {
                       _selectedSpecialty = null;
+                      _draftExaminationId = null;
+                      _imageDate = null;
+                      _inferenceError = null;
+                      _saveError = null;
                       _selectedImageFile = null;
                       _selectedImageOriginalName = null;
+                      _savedImageId = null;
+                      _savedImagePath = null;
                       _inferenceResult = null;
                       _brainTumorResult = null;
                       _drResult = null;
                       _skinLesionResult = null;
+                      _muraResult = null;
                       _inferenceCompleted = false;
-                      _inferenceError = null;
                     });
                   },
             icon: const Icon(Icons.swap_horiz_rounded, size: 16),
@@ -1139,7 +1170,9 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
             ),
             const SizedBox(height: 14),
             Text(
-              _isBrainTumorActive
+              _isMuraActive
+                  ? 'Click to select a musculoskeletal X-ray'
+                  : _isBrainTumorActive
                   ? 'Click to select a brain MRI image'
                   : (_isDiabeticRetinopathyActive
                       ? 'Click to select a retinal fundus image'
@@ -1369,7 +1402,13 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
           )
         else if (_modelError != null)
           _buildErrorCard(_modelError!, colors)
+        else if (_activeChoice == null)
+          _buildErrorCard('$_activeModelDisplayName is missing or damaged. Restore the bundled model and relaunch Wisteria.', colors)
         else ...[
+          if (_isMuraActive) ...[
+            Text(SystemModelCatalog.muraRegions, style: TextStyle(color: colors.textSecondary)),
+            const SizedBox(height: 10),
+          ],
           // Model card
           Builder(
             builder: (_) {
@@ -1487,7 +1526,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
                 onPressed:
                     _runningInference ||
                         _selectedImageFile == null ||
-                        !_modelAvailable
+                        _activeChoice == null
                     ? null
                     : _runAIAnalysis,
                 icon: _runningInference
@@ -1579,6 +1618,31 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     }
     if (_drResult != null) {
       return _buildStageCDiabeticRetinopathy(_drResult!, colors);
+    }
+    if (_muraResult case final result?) {
+      return _buildSection(
+        number: '3',
+        title: 'AI Classification Findings',
+        icon: Icons.analytics_outlined,
+        colors: colors,
+        children: [
+          Text('MURA · ${result.prediction}', style: TextStyle(
+            fontSize: 20, fontWeight: FontWeight.bold,
+            color: result.prediction == 'Abnormal' ? colors.warning : colors.success,
+          )),
+          for (final score in result.scores.entries) ...[
+            const SizedBox(height: 12),
+            _buildProbabilityBar(label: score.key, percentage: score.value,
+              color: score.key == 'Normal' ? colors.success : colors.warning, colors: colors),
+          ],
+          const SizedBox(height: 16),
+          _buildResultRow('Model Identifier', 'MURA DenseNet121 (v1.0)', colors),
+          _buildResultRow('Execution Timestamp', _formatDateTime(result.executedAt), colors),
+          const SizedBox(height: 10),
+          Text(SystemModelCatalog.muraDisclaimer, style: TextStyle(color: colors.textSecondary)),
+          _buildAILabel(colors),
+        ],
+      );
     }
     if (_skinLesionResult != null) {
       return _buildStageCSkinLesion(_skinLesionResult!, colors);
@@ -2195,10 +2259,11 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
             notes: _notesController,
             prediction: {
               'model': _activeModelDisplayName,
+              if (_muraResult != null) 'probabilities': _muraResult!.scores,
               'prediction': _brainTumorResult?.prediction ?? _drResult?.prediction ??
-                  _skinLesionResult?.prediction ?? _inferenceResult?.prediction,
+                  _muraResult?.prediction ?? _skinLesionResult?.prediction ?? _inferenceResult?.prediction,
               'confidence': _brainTumorResult?.confidence ?? _drResult?.confidence ??
-                  _skinLesionResult?.confidence ?? _inferenceResult?.confidence,
+                  _muraResult?.confidence ?? _skinLesionResult?.confidence ?? _inferenceResult?.confidence,
             },
           ),
       ],

@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../models/system_model_catalog.dart';
 import '../../services/model_registry_service.dart';
 import '../database.dart';
 
@@ -103,6 +104,9 @@ class MedicalModelRepository {
       'wisteria-diabetic-retinopathy-resnet18';
   static const String diabeticRetinopathyVersionId =
       'wisteria-diabetic-retinopathy-resnet18-v1';
+
+  static const String muraModelId = SystemModelCatalog.muraId;
+  static const String muraVersionId = '$muraModelId-v1';
 
   static const String skinLesionModelId = 'wisteria-skin-lesion-resnet18';
   static const String skinLesionVersionId = 'wisteria-skin-lesion-resnet18-v1';

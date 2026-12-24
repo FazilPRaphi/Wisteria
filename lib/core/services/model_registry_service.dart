@@ -1,4 +1,6 @@
+import 'dart:isolate';
 
+import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -72,7 +74,7 @@ class ModelRegistryService {
                 modelId: catalogModel.id,
                 version: catalogModel.version,
                 filePath: catalogModel.assetPath,
-                checksum: 'bundled',
+                checksum: catalogModel.sha256 ?? 'bundled',
                 compatibility: Value(catalogModel.compatibility),
                 installationStatus: status,
               ),
@@ -83,6 +85,9 @@ class ModelRegistryService {
         )..where((v) => v.id.equals(existingVersion.id))).write(
           ModelVersionsCompanion(
             filePath: Value(catalogModel.assetPath),
+            checksum: catalogModel.sha256 == null
+                ? const Value.absent()
+                : Value(catalogModel.sha256!),
             compatibility: Value(catalogModel.compatibility),
             installationStatus: Value(status),
           ),
@@ -98,6 +103,20 @@ class ModelRegistryService {
 
     try {
       final byteData = await rootBundle.load(catalogModel.assetPath);
+      if (catalogModel.fileSize != null &&
+          byteData.lengthInBytes != catalogModel.fileSize) {
+        return 'NOT_INSTALLED';
+      }
+      if (catalogModel.sha256 != null) {
+        final bytes = byteData.buffer.asUint8List(
+          byteData.offsetInBytes,
+          byteData.lengthInBytes,
+        );
+        final actual = await Isolate.run(
+          () => sha256.convert(bytes).toString(),
+        );
+        if (actual != catalogModel.sha256) return 'NOT_INSTALLED';
+      }
       if (byteData.lengthInBytes > 0) {
         return 'INSTALLED';
       } else {

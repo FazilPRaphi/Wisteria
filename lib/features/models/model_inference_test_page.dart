@@ -4,11 +4,12 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/database/repositories/medical_model_repository.dart';
+import '../../core/models/system_model_catalog.dart';
 import '../../core/services/onnx_inference_service.dart';
 import '../../core/theme/wisteria_theme.dart';
 
 /// Discriminator for which model is active in this test session.
-enum _ActiveModel { pneumonia, brainTumor, diabeticRetinopathy, skinLesion }
+enum _ActiveModel { pneumonia, brainTumor, diabeticRetinopathy, skinLesion, mura }
 
 /// Model-aware ONNX inference test page.
 ///
@@ -45,6 +46,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
   BrainTumorInferenceResult? _brainTumorResult;
   DiabeticRetinopathyInferenceResult? _drResult;
   SkinLesionInferenceResult? _skinLesionResult;
+  MuraInferenceResult? _muraResult;
 
   @override
   void initState() {
@@ -57,6 +59,8 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
       _model = _ActiveModel.diabeticRetinopathy;
     } else if (widget.modelId == MedicalModelRepository.skinLesionModelId) {
       _model = _ActiveModel.skinLesion;
+    } else if (widget.modelId == MedicalModelRepository.muraModelId) {
+      _model = _ActiveModel.mura;
     } else {
       // Default + explicit pneumonia model ID.
       _model = _ActiveModel.pneumonia;
@@ -70,6 +74,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
         _ActiveModel.brainTumor => 'Brain Tumor ResNet18',
         _ActiveModel.diabeticRetinopathy => 'Diabetic Retinopathy — ResNet18',
         _ActiveModel.skinLesion => 'Skin Lesion ResNet18 V5',
+        _ActiveModel.mura => 'MURA · DenseNet121',
       };
 
   String get _modalityLabel => switch (_model) {
@@ -77,6 +82,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
         _ActiveModel.brainTumor => 'Brain MRI',
         _ActiveModel.diabeticRetinopathy => 'Retinal Fundus',
         _ActiveModel.skinLesion => 'Dermoscopy',
+        _ActiveModel.mura => 'Musculoskeletal X-ray',
       };
 
   String get _pickImageLabel => switch (_model) {
@@ -84,6 +90,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
         _ActiveModel.brainTumor => 'Choose MRI image',
         _ActiveModel.diabeticRetinopathy => 'Choose Fundus image',
         _ActiveModel.skinLesion => 'Choose Dermoscopy image',
+        _ActiveModel.mura => 'Choose musculoskeletal X-ray',
       };
 
   String get _modelDescription => switch (_model) {
@@ -99,6 +106,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
           'Five-class diabetic retinopathy severity classification from retinal fundus images.\n'
               'Classes: Mild, Moderate, No DR, Proliferative DR, Severe\n'
               'Architecture: ResNet-18 · Runtime: ONNX · v1.0.0',
+        _ActiveModel.mura => SystemModelCatalog.muraDenseNet121.description,
         _ActiveModel.skinLesion =>
           'Experimental seven-class skin lesion classification from dermoscopy images.\n'
               'Classes: akiec, bcc, bkl, df, mel, nv, vasc\n'
@@ -110,7 +118,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
       _pneumoniaResult != null ||
       _brainTumorResult != null ||
       _drResult != null ||
-      _skinLesionResult != null;
+      _muraResult != null || _skinLesionResult != null;
 
   // ── Actions ──
 
@@ -124,6 +132,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
       _brainTumorResult = null;
       _drResult = null;
       _skinLesionResult = null;
+      _muraResult = null;
       _error = null;
     });
   }
@@ -140,6 +149,7 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
       _brainTumorResult = null;
       _drResult = null;
       _skinLesionResult = null;
+      _muraResult = null;
     });
 
     try {
@@ -150,6 +160,10 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
           await _runBrainTumorInference(image);
         case _ActiveModel.diabeticRetinopathy:
           await _runDiabeticRetinopathyInference(image);
+        case _ActiveModel.mura:
+          setState(() => _loadingModel = false);
+          final result = await MuraInferenceService.instance.analyzeImage(image);
+          if (mounted) setState(() => _muraResult = result);
         case _ActiveModel.skinLesion:
           await _runSkinLesionInference(image);
       }
@@ -343,6 +357,13 @@ class _ModelInferenceTestPageState extends State<ModelInferenceTestPage> {
                   _buildBrainTumorResults(colors, _brainTumorResult!),
                 if (_drResult != null)
                   _buildDiabeticRetinopathyResults(colors, _drResult!),
+                if (_muraResult case final result?) ...[
+                  _resultRow(colors, 'MURA prediction', result.prediction),
+                  for (final score in result.scores.entries)
+                    _resultRow(colors, '${score.key} probability',
+                        '${(score.value * 100).toStringAsFixed(2)}%'),
+                  const Text(SystemModelCatalog.muraDisclaimer),
+                ],
                 if (_skinLesionResult != null)
                   _buildSkinLesionResults(colors, _skinLesionResult!),
                 const SizedBox(height: 16),

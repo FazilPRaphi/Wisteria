@@ -43,11 +43,8 @@ void main() {
         'assets/images/patient analytics.jpg',
         'assets/images/medical history.jpg',
         'assets/images/examination record.jpg',
-        'assets/logo/bglogo.png',
         'assets/logo/logo.png',
-        'assets/logo/Frame 1.png',
-        'assets/logo/logo.svg',
-        'assets/logo/Frame 1.svg',
+        'assets/models/wisteria_mura_densenet121_v1.onnx',
       ];
 
       for (final asset in assets) {
@@ -612,12 +609,12 @@ void main() {
   });
 
   test(
-    'ModelRegistryService auto-registers catalog models and safely purges john entry idempotently',
+    'ModelRegistryService registers bundled models without replacing custom entries',
     () async {
       final db = WisteriaDatabase(NativeDatabase.memory());
       final repo = MedicalModelRepository(db);
 
-      // Manually insert an unwanted 'john' test model record to simulate obsolete data
+      // Catalog synchronization must preserve separately installed entries.
       await repo.createModel(
         id: 'john',
         name: 'john',
@@ -635,7 +632,8 @@ void main() {
       await service.synchronizeCatalog();
 
       models = await repo.getAllModels();
-      expect(models.any((m) => m.name.toLowerCase() == 'john'), isFalse);
+      expect(models.where((m) => m.id == 'john'), hasLength(1));
+      expect(models.where((m) => m.id == MedicalModelRepository.muraModelId), hasLength(1));
       expect(models.any((m) => m.name == 'Pneumonia ResNet18'), isTrue);
       expect(models.any((m) => m.name == 'Brain Tumor ResNet18'), isTrue);
 
@@ -657,8 +655,8 @@ void main() {
 
   // ── Brain Tumor catalog tests ──────────────────────────────────────────────
 
-  test('SystemModelCatalog contains exactly 2 catalog models', () {
-    expect(SystemModelCatalog.allModels.length, equals(2));
+  test('SystemModelCatalog includes five distinct models', () {
+    expect(SystemModelCatalog.allModels.map((m) => m.id).toSet(), hasLength(5));
   });
 
   test('Brain Tumor catalog entry has correct metadata', () {
@@ -730,7 +728,7 @@ void main() {
 
       final db = WisteriaDatabase(NativeDatabase.memory());
       final service = ModelRegistryService(db);
-      await service.synchronizeCatalog();
+      await tester.runAsync(service.synchronizeCatalog);
 
       await tester.pumpWidget(
         MaterialApp(
@@ -747,8 +745,8 @@ void main() {
         ),
         findsOneWidget,
       );
-      // 2 models are now registered: Pneumonia + Brain Tumor
-      expect(find.text('2 recognized models'), findsOneWidget);
+      expect(find.text('5 recognized models'), findsOneWidget);
+      expect(find.text('Musculoskeletal Abnormality Detection'), findsOneWidget);
       expect(find.text('Pneumonia ResNet18'), findsOneWidget);
       expect(find.text('Brain Tumor ResNet18'), findsOneWidget);
       expect(find.widgetWithText(FilledButton, 'Register model'), findsNothing);
@@ -766,7 +764,7 @@ void main() {
 
       final db = WisteriaDatabase(NativeDatabase.memory());
       final service = ModelRegistryService(db);
-      await service.synchronizeCatalog();
+      await tester.runAsync(service.synchronizeCatalog);
 
       await tester.pumpWidget(
         MaterialApp(
@@ -841,7 +839,7 @@ void main() {
 
       final db = WisteriaDatabase(NativeDatabase.memory());
       final service = ModelRegistryService(db);
-      await service.synchronizeCatalog();
+      await tester.runAsync(service.synchronizeCatalog);
 
       // Create test patient
       await db
@@ -970,7 +968,7 @@ void main() {
 
       final db = WisteriaDatabase(NativeDatabase.memory());
       final service = ModelRegistryService(db);
-      await service.synchronizeCatalog();
+      await tester.runAsync(service.synchronizeCatalog);
 
       final patientRepo = PatientRepository(db);
       await patientRepo.createPatient(
@@ -1022,7 +1020,7 @@ void main() {
   );
 
   testWidgets(
-    'CreateExaminationPage Option B displays 3 stacked horizontal specialty cards with availability badges',
+    'CreateExaminationPage displays five active specialties including MURA',
     (tester) async {
       tester.view.physicalSize = const Size(1280, 800);
       tester.view.devicePixelRatio = 1.0;
@@ -1030,7 +1028,7 @@ void main() {
 
       final db = WisteriaDatabase(NativeDatabase.memory());
       final service = ModelRegistryService(db);
-      await service.synchronizeCatalog();
+      await tester.runAsync(service.synchronizeCatalog);
 
       await tester.pumpWidget(
         MaterialApp(
@@ -1058,12 +1056,17 @@ void main() {
 
       expect(find.text('Ophthalmology'), findsOneWidget);
       expect(find.text('RETINAL / OCT'), findsNothing);
-      expect(find.text('Eye & Vision · Coming Soon'), findsOneWidget);
-      expect(find.text('Unavailable'), findsOneWidget);
-
-      // Badges
-      expect(find.text('ACTIVE AI'), findsNWidgets(2));
-      expect(find.text('COMING SOON'), findsOneWidget);
+      expect(find.text('Diabetic Retinopathy · Retinal Fundus'), findsOneWidget);
+      expect(find.text('Dermatology'), findsOneWidget);
+      expect(find.text('Orthopedics'), findsOneWidget);
+      expect(find.text('ACTIVE AI'), findsNWidgets(5));
+      expect(find.text('COMING SOON'), findsNothing);
+      await tester.ensureVisible(find.text('Orthopedics'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Orthopedics'));
+      await tester.pumpAndSettle();
+      expect(find.text('Click to select a musculoskeletal X-ray'), findsOneWidget);
+      expect(find.text('Musculoskeletal Abnormality Detection'), findsOneWidget);
 
       await db.close();
     },
@@ -1232,6 +1235,7 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final db = WisteriaDatabase(NativeDatabase.memory());
+      await tester.runAsync(ModelRegistryService(db).synchronizeCatalog);
 
       await tester.pumpWidget(
         MaterialApp(

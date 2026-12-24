@@ -1,9 +1,56 @@
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_onnxruntime/flutter_onnxruntime.dart';
 import 'package:image/image.dart' as img;
+import 'package:path/path.dart' as p;
+
+import '../models/system_model_catalog.dart';
+
+part 'mura_inference.dart';
+
+img.Image _decodeMedicalImage(Uint8List bytes) {
+  if (bytes.isEmpty) throw const FormatException('The selected image is empty.');
+  try {
+    final image = img.decodeImage(bytes);
+    if (image != null && image.width > 0 && image.height > 0) return image;
+  } catch (_) {
+    // Some decoders throw RangeError while probing truncated files.
+  }
+  throw const FormatException('Could not decode the selected image.');
+}
+
+List<double> _stableSoftmax(List<double> logits) {
+    if (logits.isEmpty) {
+      throw ArgumentError('Cannot apply softmax to empty logits.');
+    }
+
+    for (final v in logits) {
+      if (v.isNaN || v.isInfinite) {
+        throw StateError(
+          'model produced invalid output values (NaN or Infinity). '
+          'The model output is rejected.',
+        );
+      }
+    }
+
+    final maxLogit = logits.reduce(math.max);
+    final exponentials = logits.map((v) => math.exp(v - maxLogit)).toList();
+    final sum = exponentials.reduce((a, b) => a + b);
+
+    if (sum == 0 || sum.isNaN || sum.isInfinite) {
+      throw StateError(
+        'softmax normalization failed due to invalid sum: $sum.',
+      );
+    }
+
+    return exponentials.map((v) => v / sum).toList();
+  }
+
 
 class PneumoniaInferenceResult {
   final String prediction;
@@ -976,16 +1023,7 @@ class SkinLesionInferenceService {
   /// matching the training notebook's `val_transform` exactly:
   /// RGB conversion → resize 224×224 (bilinear) → scale [0, 1] → normalize → NCHW.
   static Float32List preprocessImageBytes(Uint8List bytes) {
-    if (bytes.isEmpty) {
-      throw const FormatException('The selected image file is empty.');
-    }
-
-    final decoded = img.decodeImage(bytes);
-    if (decoded == null || decoded.width <= 0 || decoded.height <= 0) {
-      throw const FormatException('Could not decode the selected image file.');
-    }
-
-    return preprocessImage(decoded);
+    return preprocessImage(_decodeMedicalImage(bytes));
   }
 
   /// Preprocesses an already-decoded [img.Image] into a Float32 NCHW buffer
@@ -1116,32 +1154,7 @@ class SkinLesionInferenceService {
 
   /// Numerically stable softmax converting raw [logits] to probabilities.
   /// Rejects empty, NaN, or infinite logits.
-  static List<double> softmax(List<double> logits) {
-    if (logits.isEmpty) {
-      throw ArgumentError('Cannot apply softmax to empty logits.');
-    }
-
-    for (final v in logits) {
-      if (v.isNaN || v.isInfinite) {
-        throw StateError(
-          'Skin Lesion model produced invalid output values (NaN or Infinity). '
-          'The model output is rejected.',
-        );
-      }
-    }
-
-    final maxLogit = logits.reduce(math.max);
-    final exponentials = logits.map((v) => math.exp(v - maxLogit)).toList();
-    final sum = exponentials.reduce((a, b) => a + b);
-
-    if (sum == 0 || sum.isNaN || sum.isInfinite) {
-      throw StateError(
-        'Skin Lesion softmax normalization failed due to invalid sum: $sum.',
-      );
-    }
-
-    return exponentials.map((v) => v / sum).toList();
-  }
+  static List<double> softmax(List<double> logits) => _stableSoftmax(logits);
 
   /// Builds a [SkinLesionInferenceResult] from a validated 7-element
   /// probability list in exact training class order.

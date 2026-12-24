@@ -34,9 +34,9 @@ String? _validateModality({
   // Exact match is always valid.
   if (img == mod) return null;
 
-  // Pneumonia model accepts X-Ray only.
+  // Both the chest and MURA models accept X-rays.
   if (mod == 'x-ray' && img != 'x-ray') {
-    return 'The $modelDisplayName model requires a chest X-Ray image, '
+    return 'The $modelDisplayName model requires an X-Ray image, '
         'but the selected image has modality "$imageModality". '
         'Please select an X-Ray image.';
   }
@@ -206,43 +206,6 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
           _selectedImageId = _medicalImages.first.id;
         }
 
-        if ((_selectedModelVersionId == null ||
-                !choices.any(
-                  (choice) => choice.version.id == _selectedModelVersionId,
-                )) &&
-            choices.isNotEmpty) {
-          final isMri = (_medicalImages.isNotEmpty &&
-                  _medicalImages.first.modality.toUpperCase() == 'MRI') ||
-              _examination?.examinationType.toUpperCase() == 'MRI';
-          final isFundus = (_medicalImages.isNotEmpty &&
-                  (_medicalImages.first.modality.toUpperCase() ==
-                          'RETINAL FUNDUS' ||
-                      _medicalImages.first.modality.toUpperCase() ==
-                          'FUNDUS')) ||
-              _examination?.examinationType.toUpperCase() == 'RETINAL FUNDUS' ||
-              _examination?.examinationType.toUpperCase() == 'OPHTHALMOLOGY';
-          final isDermoscopy = (_medicalImages.isNotEmpty &&
-                  _medicalImages.first.modality.toUpperCase() ==
-                      'DERMOSCOPY') ||
-              _examination?.examinationType.toUpperCase() == 'DERMOSCOPY' ||
-              _examination?.examinationType.toUpperCase() == 'DERMATOLOGY' ||
-              (_examination?.examinationType.toUpperCase().contains('SKIN') ??
-                  false);
-          final preferredModelId = isMri
-              ? MedicalModelRepository.brainTumorModelId
-              : (isFundus
-                  ? MedicalModelRepository.diabeticRetinopathyModelId
-                  : (isDermoscopy
-                      ? MedicalModelRepository.skinLesionModelId
-                      : MedicalModelRepository.bundledModelId));
-
-          final matchedChoice = choices
-              .where((c) => c.model.id == preferredModelId)
-              .firstOrNull;
-          _selectedModelVersionId =
-              (matchedChoice ?? choices.first).version.id;
-        }
-
         _isLoadingInferenceData = false;
       });
     } catch (e) {
@@ -255,12 +218,34 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
     }
   }
 
+  MedicalImage? get _targetImage =>
+      _medicalImages.where((img) => img.id == _selectedImageId).firstOrNull ??
+      _medicalImages.firstOrNull;
+
   _InstalledModelChoice? get _selectedChoice {
-    if (_selectedModelVersionId == null) return null;
-    for (final c in _installedModels) {
-      if (c.version.id == _selectedModelVersionId) return c;
+    final modality = (_targetImage?.modality ?? _examination?.examinationType ?? '')
+        .trim().toUpperCase();
+    if (modality == 'X-RAY' && _selectedModelVersionId != null) {
+      return _installedModels.where((c) =>
+          c.version.id == _selectedModelVersionId && c.catalog.modality == 'X-Ray').firstOrNull;
     }
-    return null;
+    final type = _examination?.examinationType.toUpperCase();
+    final preferred = switch (modality) {
+      'MRI' => MedicalModelRepository.brainTumorModelId,
+      'RETINAL FUNDUS' || 'FUNDUS' || 'OPHTHALMOLOGY' =>
+          MedicalModelRepository.diabeticRetinopathyModelId,
+      'DERMOSCOPY' || 'DERMATOLOGY' => MedicalModelRepository.skinLesionModelId,
+      'MUSCULOSKELETAL X-RAY' => MedicalModelRepository.muraModelId,
+      'X-RAY' => _savedInferences.where((s) =>
+          s.run.inputImageId == _selectedImageId && s.result.status == 'SUCCESS')
+          .firstOrNull?.run.modelId ??
+          (type == 'MUSCULOSKELETAL X-RAY'
+              ? MedicalModelRepository.muraModelId
+              : MedicalModelRepository.bundledModelId),
+      'CHEST X-RAY' => MedicalModelRepository.bundledModelId,
+      _ => null,
+    };
+    return _installedModels.where((c) => c.model.id == preferred).firstOrNull;
   }
 
   // ── Inference Execution ───────────────────────────────────────────────────
@@ -314,6 +299,22 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
       } else if (modelId ==
           MedicalModelRepository.diabeticRetinopathyModelId) {
         await _runDiabeticRetinopathyInference(image, choice);
+      } else if (modelId == MedicalModelRepository.muraModelId) {
+        final result = await MuraInferenceService.instance.analyzeImage(File(image.filePath));
+        await _modelRunRepository.saveSuccessfulMuraRun(
+          runId: const Uuid().v4(),
+          resultId: const Uuid().v4(),
+          findingId: const Uuid().v4(),
+          examinationId: widget.examinationId,
+          modelId: modelId,
+          modelVersionId: choice.version.id,
+          inputImageId: image.id,
+          inputImageDate: image.clinicalDate,
+          executionTimestamp: result.executedAt,
+          prediction: result.prediction,
+          confidence: result.confidence,
+          scores: result.scores,
+        );
       } else if (modelId == MedicalModelRepository.skinLesionModelId) {
         await _runSkinLesionInference(image, choice);
       } else {
@@ -623,6 +624,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
 
     if (_selectedImageId == image.id) {
       _selectedImageId = null;
+      _selectedModelVersionId = null;
     }
 
     await _loadMedicalImages();
@@ -1572,6 +1574,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
         onTap: () {
           setState(() {
             _selectedImageId = image.id;
+            _selectedModelVersionId = null;
             _inferenceError = null;
           });
         },
@@ -1929,12 +1932,13 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
     final isSkinLesion = rawOutput?['modelType'] == 'skin_lesion' ||
         inference.modelName.toLowerCase().contains('skin');
 
+    final isMura = inference.run.modelId == MedicalModelRepository.muraModelId;
     final isPneumonia = prediction.toUpperCase() == 'PNEUMONIA';
     final isNoTumor = prediction.toLowerCase() == 'notumor';
     final isNoDr = prediction == 'No_DR';
     final isHighRiskSkinLesion =
         SkinLesionInferenceService.highRiskClasses.contains(prediction);
-    final isAlertCondition = isPneumonia ||
+    final isAlertCondition = (isMura && prediction == 'Abnormal') || isPneumonia ||
         (!isNoTumor && isBrainTumor) ||
         (!isNoDr && isDiabeticRetinopathy) ||
         (isSkinLesion && isHighRiskSkinLesion);
@@ -1949,7 +1953,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
         : null;
 
     // Fallback if raw JSON lacked explicit normalProbability
-    if (normalProb == null && pneumoniaProb == null && confidence != null) {
+    if (!isMura && normalProb == null && pneumoniaProb == null && confidence != null) {
       if (isPneumonia) {
         pneumoniaProb = confidence;
         normalProb = (1.0 - confidence).clamp(0.0, 1.0);
@@ -2070,9 +2074,24 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (isMura) ...[
+                  for (final label in SystemModelCatalog.muraClasses)
+                    if (rawOutput?[label] case final num probability) ...[
+                      _buildProbabilityBar(
+                        label: label,
+                        percentage: probability.toDouble(),
+                        color: label == 'Normal' ? colors.success : colors.warning,
+                        colors: colors,
+                      ),
+                      const SizedBox(height: 8),
+                    ],
+                  Text(SystemModelCatalog.muraDisclaimer,
+                      style: TextStyle(fontSize: 12, color: colors.textSecondary)),
+                ],
                 // Actual Pneumonia & Normal Progress Bars
                 if (!isBrainTumor &&
                     !isDiabeticRetinopathy &&
+                    !isMura &&
                     !isSkinLesion &&
                     (normalProb != null || pneumoniaProb != null)) ...[
                   Text(
@@ -2373,13 +2392,16 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
             color: colors.textMuted,
           ),
         ),
-        const Spacer(),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: colors.textPrimary,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: colors.textPrimary,
+            ),
           ),
         ),
       ],
@@ -2390,7 +2412,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
 
   Widget _buildRunTestControls(WisteriaColorPalette colors) {
     final hasImages = _medicalImages.isNotEmpty;
-    final hasModels = _installedModels.isNotEmpty;
+    final xray = _targetImage?.modality.trim().toUpperCase() == 'X-RAY';
     final choice = _selectedChoice;
 
     return Container(
@@ -2462,6 +2484,27 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
             const SizedBox(height: 10),
           ],
 
+          if (xray) ...[
+            Wrap(spacing: 8, runSpacing: 6, children: [
+              for (final option in _installedModels.where((m) => m.catalog.modality == 'X-Ray'))
+                ChoiceChip(
+                  label: Text(option.model.id == MedicalModelRepository.muraModelId
+                      ? 'MURA · Musculoskeletal' : 'Pneumonia · Chest'),
+                  selected: choice?.version.id == option.version.id,
+                  onSelected: _isRunningInference ? null : (_) => setState(() {
+                    _selectedModelVersionId = option.version.id;
+                    _inferenceError = null;
+                  }),
+                ),
+            ]),
+            if (choice?.model.id == MedicalModelRepository.muraModelId)
+              Text('MURA · ${SystemModelCatalog.muraRegions}. '
+                  '${SystemModelCatalog.muraDisclaimer}',
+                  style: TextStyle(color: colors.textSecondary, fontSize: 12)),
+            const SizedBox(height: 12),
+          ],
+          if (hasImages && choice == null)
+            const Text('No compatible model selected. Check the installed models and image modality.'),
           // Active model card
           if (choice != null) ...[
             Container(
@@ -2580,7 +2623,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                       borderRadius: BorderRadius.circular(WisteriaRadius.sm),
                     ),
                   ),
-                  onPressed: _isRunningInference || !hasImages || !hasModels
+                  onPressed: _isRunningInference || !hasImages || choice == null
                       ? null
                       : _runInference,
                   icon: _isRunningInference
@@ -2597,7 +2640,8 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
                     _isRunningInference
                         ? 'Running inference...'
                         : _selectedChoice != null
-                            ? 'Run ${_selectedChoice!.model.name}'
+                            ? (choice?.model.id == MedicalModelRepository.muraModelId
+                                ? 'Run MURA' : 'Run ${_selectedChoice!.model.name}')
                             : (_savedInferences.isEmpty
                                 ? 'Run Inference'
                                 : 'Run More Test'),

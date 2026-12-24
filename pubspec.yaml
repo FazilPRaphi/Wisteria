@@ -79,6 +79,7 @@ flutter:
     - assets/models/brain_tumor_resnet18.onnx
     - assets/models/dr_resnet18.onnx
     - assets/models/wisteria_skin_resnet18_v5.onnx
+    - assets/models/wisteria_mura_densenet121_v1.onnx
     - assets/images/
     - assets/images/patient info.jpg
     - assets/images/new examination.jpg

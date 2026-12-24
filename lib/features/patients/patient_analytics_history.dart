@@ -1,5 +1,88 @@
 part of 'patient_analytics_page.dart';
 
+class _PatientAnalyticsHistoryPage extends StatelessWidget {
+  final String patientName;
+  final String patientId;
+  final List<Screening> data;
+  final String filterSummary;
+  final ValueChanged<Screening> onView;
+
+  const _PatientAnalyticsHistoryPage({
+    required this.patientName,
+    required this.patientId,
+    required this.data,
+    required this.filterSummary,
+    required this.onView,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final c = WisteriaColors.of(context);
+    return Scaffold(
+      backgroundColor: c.background,
+      body: SafeArea(
+        child: DefaultTextStyle.merge(
+          style: TextStyle(fontSize: 13, color: c.textPrimary),
+          child: Column(
+            children: [
+              Container(
+                color: c.panel,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 10,
+                ),
+                child: Row(
+                  children: [
+                    const WisteriaBackButton(label: 'Patient Analytics'),
+                    Container(
+                      width: 1,
+                      height: 20,
+                      color: c.border,
+                      margin: const EdgeInsets.symmetric(horizontal: 16),
+                    ),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Examination History',
+                            style: c.heading,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            '$patientName  ·  ID $patientId  ·  $filterSummary',
+                            style: c.label.copyWith(fontSize: 11.5),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Divider(height: 1, color: c.border),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(22, 16, 22, 24),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 1320),
+                      child: _History(
+                        data: data,
+                        onView: onView,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Keep wide clinical tables and dense plots scrollable independently of
 /// the page's vertical scrollbar, including on a mouse-only workstation.
 class _HorizontalViewport extends StatefulWidget {
@@ -55,14 +138,30 @@ class _HistoryState extends State<_History> {
   ];
   int _sort = 0, _page = 0;
   bool _ascending = false;
+  late List<Screening> _sorted;
+
+  @override
+  void initState() {
+    super.initState();
+    _resort();
+  }
 
   @override
   void didUpdateWidget(_History oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.data.length != oldWidget.data.length ||
-        widget.data.indexed.any((item) => item.$2 != oldWidget.data[item.$1])) {
-      _page = 0;
+    if (!identical(widget.data, oldWidget.data)) {
+      final changed =
+          widget.data.length != oldWidget.data.length ||
+          widget.data.indexed.any((item) => item.$2 != oldWidget.data[item.$1]);
+      if (changed) {
+        _page = 0;
+        _resort();
+      }
     }
+  }
+
+  void _resort() {
+    _sorted = widget.data.toList()..sort(_compare);
   }
 
   int _compare(Screening a, Screening b) {
@@ -83,7 +182,7 @@ class _HistoryState extends State<_History> {
   @override
   Widget build(BuildContext context) {
     final c = WisteriaColors.of(context);
-    final rows = widget.data.toList()..sort(_compare);
+    final rows = _sorted;
     final start = _page * _limit;
     final end = math.min(rows.length, start + _limit);
     return Container(
@@ -142,6 +241,7 @@ class _HistoryState extends State<_History> {
                                               : true;
                                           _sort = i;
                                           _page = 0;
+                                          _resort();
                                         }),
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(

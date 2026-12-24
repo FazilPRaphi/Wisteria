@@ -63,37 +63,39 @@ class _Distribution extends StatelessWidget {
         ),
       );
     }
-    final donut = SizedBox.square(
-      dimension: 164,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          ...slices,
-          IgnorePointer(
-            child: Center(
-              child: SizedBox(
-                width: 82,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '$total',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.bold,
-                          color: c.textPrimary,
+    final donut = RepaintBoundary(
+      child: SizedBox.square(
+        dimension: 164,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            ...slices,
+            IgnorePointer(
+              child: Center(
+                child: SizedBox(
+                  width: 82,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '$total',
+                          style: TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.bold,
+                            color: c.textPrimary,
+                          ),
                         ),
-                      ),
-                      Text('Total exams', style: c.label),
-                    ],
+                        Text('Total exams', style: c.label),
+                      ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
     Widget cells(Widget name, String count, String share) => Row(
@@ -330,10 +332,12 @@ class _Confidence extends StatelessWidget {
             )
           else ...[
             Expanded(
-              child: _Plot(
-                key: ValueKey(model),
-                points: points,
-                classes: classes,
+              child: RepaintBoundary(
+                child: _Plot(
+                  key: ValueKey(model),
+                  points: points,
+                  classes: classes,
+                ),
               ),
             ),
             SizedBox(
@@ -441,22 +445,39 @@ class _Plot extends StatelessWidget {
               child: _HorizontalViewport(
                 child: SizedBox(
                   width: width,
-                  child: Stack(
-                    children: [
-                      for (int i = 0; i <= 4; i++)
+                    child: Stack(
+                      children: [
+                        for (int i = 0; i <= 4; i++)
+                          Positioned(
+                            top: top + height * i / 4,
+                            left: 0,
+                            right: 0,
+                            child: Container(height: 1, color: c.borderSubtle),
+                          ),
                         Positioned(
-                          top: top + height * i / 4,
+                          top: top,
                           left: 0,
-                          right: 0,
-                          child: Container(height: 1, color: c.border),
+                          height: height,
+                          child: Container(width: 1, color: c.border),
                         ),
-                      Positioned(
-                        top: top,
-                        left: 0,
-                        height: height,
-                        child: Container(width: 1, color: c.border),
-                      ),
-                      for (final (i, point) in points.indexed) ...[
+                        if (points.length >= 2)
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(
+                                painter: _ConfidenceLinePainter(
+                                  offsets: [
+                                    for (final (i, point) in points.indexed)
+                                      Offset(
+                                        x(i),
+                                        top + height * (1 - point.confidence!),
+                                      ),
+                                  ],
+                                  color: c.violet.withValues(alpha: .42),
+                                ),
+                              ),
+                            ),
+                          ),
+                        for (final (i, point) in points.indexed) ...[
                         Positioned(
                           left: x(i) - 13,
                           top: top + height * (1 - point.confidence!) - 13,
@@ -504,4 +525,32 @@ class _Plot extends StatelessWidget {
       },
     );
   }
+}
+
+class _ConfidenceLinePainter extends CustomPainter {
+  final List<Offset> offsets;
+  final Color color;
+  _ConfidenceLinePainter({required this.offsets, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (offsets.length < 2) return;
+    final path = Path()..moveTo(offsets.first.dx, offsets.first.dy);
+    for (final pt in offsets.skip(1)) {
+      path.lineTo(pt.dx, pt.dy);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.8
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ConfidenceLinePainter old) =>
+      old.offsets != offsets || old.color != color;
 }

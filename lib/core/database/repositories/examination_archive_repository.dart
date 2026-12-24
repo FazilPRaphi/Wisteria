@@ -33,6 +33,7 @@ class ArchiveEntry {
   String get modality {
     final label = image?.modality.trim() ?? '';
     final type = exam.examinationType.trim();
+    if (screening.muraScores != null) return 'Musculoskeletal X-Ray';
     if (label.toUpperCase() == 'X-RAY' && type.toUpperCase() == 'CHEST X-RAY') {
       return type;
     }
@@ -48,6 +49,7 @@ class ArchiveEntry {
     exam.examinationType,
     modality,
     screening.model,
+    if (screening.muraScores != null) 'MURA',
     screening.category,
     screening.prediction,
     exam.doctorNotes,
@@ -59,57 +61,80 @@ class ExaminationArchiveRepository {
   final WisteriaDatabase db;
   ExaminationArchiveRepository(this.db);
 
-  // Use separate patient-scoped joins to avoid multiplying exam rows when
-  // a single exam has multiple images, reports and model runs.
+  // Use separate parallel patient-scoped queries to avoid multiplying exam
+  // rows when a single exam has multiple images, reports and model runs.
   Future<List<ArchiveEntry>> load(String patientId) async {
     final e = db.examinations;
     final i = db.medicalImages;
     final r = db.doctorReviews;
     final f = db.finalReports;
-    final screenings = await PatientAnalyticsRepository(db).load(patientId);
+    final results = await Future.wait([
+      PatientAnalyticsRepository(db).load(patientId),
+      (db.select(i).join([
+              innerJoin(
+                e,
+                e.id.equalsExp(i.examinationId),
+                useColumns: false,
+              ),
+            ])
+            ..where(e.patientId.equals(patientId))
+            ..orderBy([
+              OrderingTerm.asc(i.clinicalDate),
+              OrderingTerm.asc(i.id),
+            ]))
+          .get(),
+      db
+          .customSelect(
+            '''
+            WITH ranked AS (
+              SELECT
+                r.id, r.examination_id, r.review_status, r.reviewed_at,
+                r.finalized_analysis,
+                ROW_NUMBER() OVER (
+                  PARTITION BY r.examination_id
+                  ORDER BY r.reviewed_at DESC, r.id DESC
+                ) AS rn
+              FROM doctor_reviews r
+              INNER JOIN examinations e ON e.id = r.examination_id
+              WHERE e.patient_id = ?
+            )
+            SELECT id, examination_id, review_status, reviewed_at, finalized_analysis
+            FROM ranked
+            WHERE rn = 1
+            ''',
+            variables: [Variable.withString(patientId)],
+            readsFrom: {r, e},
+          )
+          .get(),
+      db
+          .customSelect(
+            '''
+            WITH ranked AS (
+              SELECT
+                f.id, f.examination_id, f.generated_at, f.file_path,
+                f.finalized_analysis,
+                ROW_NUMBER() OVER (
+                  PARTITION BY f.examination_id
+                  ORDER BY f.generated_at DESC, f.id DESC
+                ) AS rn
+              FROM final_reports f
+              INNER JOIN examinations e ON e.id = f.examination_id
+              WHERE e.patient_id = ?
+            )
+            SELECT id, examination_id, generated_at, file_path, finalized_analysis
+            FROM ranked
+            WHERE rn = 1
+            ''',
+            variables: [Variable.withString(patientId)],
+            readsFrom: {f, e},
+          )
+          .get(),
+    ]);
+    final screenings = results[0] as List<Screening>;
     if (screenings.isEmpty) return [];
-    final images =
-        await (db.select(i).join([
-                innerJoin(
-                  e,
-                  e.id.equalsExp(i.examinationId),
-                  useColumns: false,
-                ),
-              ])
-              ..where(e.patientId.equals(patientId))
-              ..orderBy([
-                OrderingTerm.asc(i.clinicalDate),
-                OrderingTerm.asc(i.id),
-              ]))
-            .get();
-    final reviews =
-        await (db.select(r).join([
-                innerJoin(
-                  e,
-                  e.id.equalsExp(r.examinationId),
-                  useColumns: false,
-                ),
-              ])
-              ..where(e.patientId.equals(patientId))
-              ..orderBy([
-                OrderingTerm.asc(r.reviewedAt),
-                OrderingTerm.asc(r.id),
-              ]))
-            .get();
-    final reports =
-        await (db.select(f).join([
-                innerJoin(
-                  e,
-                  e.id.equalsExp(f.examinationId),
-                  useColumns: false,
-                ),
-              ])
-              ..where(e.patientId.equals(patientId))
-              ..orderBy([
-                OrderingTerm.asc(f.generatedAt),
-                OrderingTerm.asc(f.id),
-              ]))
-            .get();
+    final images = results[1] as List<TypedResult>;
+    final reviews = results[2] as List<QueryRow>;
+    final reports = results[3] as List<QueryRow>;
 
     final byImage = <String, MedicalImage>{};
     final latestImage = <String, MedicalImage>{};
@@ -118,13 +143,13 @@ class ExaminationArchiveRepository {
       byImage[image.id] = image;
       latestImage[image.examinationId] = image;
     }
-    final latestReview = {
+    final latestReview = <String, DoctorReview>{
       for (final row in reviews)
-        row.readTable(r).examinationId: row.readTable(r),
+        row.read<String>('examination_id'): r.map(row.data),
     };
-    final latestReport = {
+    final latestReport = <String, FinalReport>{
       for (final row in reports)
-        row.readTable(f).examinationId: row.readTable(f),
+        row.read<String>('examination_id'): f.map(row.data),
     };
     final pdfs = <String>{};
     final candidates = latestReport.values

@@ -56,6 +56,34 @@ class MedicalDocumentRepository {
               (d) => OrderingTerm.desc(d.importedAt),
             ]))
           .get();
+
+  /// Lightweight document listing that omits `pages_json` (raw OCR transcripts
+  /// and bounding boxes) so opening the history screen stays fast.
+  Future<List<MedicalDocument>> listSummaries() => db
+      .customSelect(
+        '''SELECT id, patient_id, original_name, file_path, format, byte_count,
+              checksum, imported_at, clinical_date, title, category, status,
+              extraction_json, reviewed_json, notes, failure, verified_at
+       FROM medical_documents
+       WHERE patient_id = ?
+       ORDER BY clinical_date DESC, imported_at DESC''',
+        variables: [Variable(patientId)],
+        readsFrom: {db.medicalDocuments},
+      )
+      .map((row) => db.medicalDocuments.map(row.data))
+      .get();
+
+  /// Loads raw OCR page data for a single document on demand.
+  Future<String?> getPagesJson(String id) async {
+    final row = await db
+        .customSelect(
+          'SELECT pages_json FROM medical_documents WHERE patient_id = ? AND id = ?',
+          variables: [Variable(patientId), Variable(id)],
+          readsFrom: {db.medicalDocuments},
+        )
+        .getSingleOrNull();
+    return row?.readNullable<String>('pages_json');
+  }
   // Omit the OCR transcript, boxes and raw model output when building exam
   // context. Only the reviewed fields are used by that workflow.
   Future<List<MedicalDocument>> verifiedHistory() => db
