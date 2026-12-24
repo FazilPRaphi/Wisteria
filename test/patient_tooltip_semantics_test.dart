@@ -136,14 +136,19 @@ void main() {
     'Analytics points and rows retain tooltip accessibility parents on hover',
     (tester) async {
       await analytics.showPage(tester, await analytics.records());
+      final mouse = await createMouse(tester);
       await hover(tester, [
         analytics.byKey('point-0'),
         analytics.byKey('point-1'),
+      ], pointer: mouse);
+      await tester.tap(find.text('View full history'));
+      await tester.pumpAndSettle();
+      await hover(tester, [
         find.descendant(
           of: analytics.byKey('exam-0'),
           matching: find.text('Class A'),
         ),
-      ]);
+      ], pointer: mouse);
     },
   );
 }

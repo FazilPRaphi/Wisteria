@@ -172,18 +172,26 @@ void main() {
     tester,
   ) async {
     await showPage(tester, await records());
+    await tester.tap(find.text('View full history'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Examination date'));
     await tester.pumpAndSettle();
     expect(
       tester.getTopLeft(byKey('exam-0')).dy,
       lessThan(tester.getTopLeft(byKey('exam-4')).dy),
     );
+    await tester.tap(find.text('Patient Analytics'));
+    await tester.pumpAndSettle();
     await tester.tap(byKey('Screening category'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Diabetic Retinopathy').last);
     await tester.pumpAndSettle();
+    await tester.tap(find.text('View full history'));
+    await tester.pumpAndSettle();
     expect(byKey('exam-0'), findsNothing);
     expect(byKey('exam-3'), findsOneWidget);
+    await tester.tap(find.text('Patient Analytics'));
+    await tester.pumpAndSettle();
     await tester.tap(byKey('Examination status'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Draft').last);
@@ -191,7 +199,11 @@ void main() {
     expect(find.textContaining('No examinations match'), findsOneWidget);
     await tester.tap(find.text('Reset filters'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('View full history'));
+    await tester.pumpAndSettle();
     expect(byKey('exam-0'), findsOneWidget);
+    await tester.tap(find.text('Patient Analytics'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('All dates'));
     await tester.pumpAndSettle();
     expect(find.byType(DateRangePickerDialog), findsOneWidget);
@@ -199,6 +211,8 @@ void main() {
       tester.element(find.byType(DateRangePickerDialog)),
       DateTimeRange(start: DateTime(2026, 1, 5), end: DateTime(2026, 1, 5)),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View full history'));
     await tester.pumpAndSettle();
     expect(byKey('exam-0'), findsOneWidget);
     expect(byKey('exam-1'), findsOneWidget);

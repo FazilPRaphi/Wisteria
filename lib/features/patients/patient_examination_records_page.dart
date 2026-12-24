@@ -57,6 +57,7 @@ enum _Action { preview, open, report }
 
 class _PatientExaminationRecordsPageState
     extends State<PatientExaminationRecordsPage> {
+  static final _whitespace = RegExp(r'\s+');
   final _search = TextEditingController();
   Patient? _patient;
   bool _loading = true,
@@ -65,14 +66,26 @@ class _PatientExaminationRecordsPageState
       _collapsed = false,
       _overlay = false;
   List<ArchiveEntry> _all = [];
+  List<ArchiveEntry> _filtered = [];
+  List<String> _modalities = [];
+  List<String> _statuses = [];
+  int _completedCount = 0;
+  int _pendingCount = 0;
   String? _selectedId, _modality, _status;
   DateTimeRange? _range;
   int _revision = 0;
+  Animation<double>? _routeAnimation;
 
   @override
   void initState() {
     super.initState();
-    _load();
+    _load(initial: true);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _routeAnimation ??= ModalRoute.of(context)?.animation;
   }
 
   @override
@@ -81,29 +94,67 @@ class _PatientExaminationRecordsPageState
     super.dispose();
   }
 
-  Future<void> _load() async {
-    setState(() {
-      // Keep the existing table mounted when returning from an exam so
-      // the doctor can continue at the same scroll position.
-      _loading = _all.isEmpty || _error;
-      _error = false;
-    });
+  void _recomputeMatches() {
+    final text = _search.text.trim().toLowerCase();
+    final tokens = text.isEmpty ? const <String>[] : text.split(_whitespace);
+    final range = _range;
+    final source = _ascending ? _all.reversed : _all;
+    _filtered = source.where((r) {
+      if (_modality != null && r.modality != _modality) return false;
+      if (_status != null && r.screening.status != _status) return false;
+      if (range != null) {
+        final day = DateUtils.dateOnly(r.exam.examinationDate);
+        if (day.isBefore(range.start) || day.isAfter(range.end)) return false;
+      }
+      return tokens.isEmpty || tokens.every(r.searchText.contains);
+    }).toList();
+  }
+
+  Future<void> _load({bool initial = false}) async {
+    if (!initial) {
+      setState(() {
+        // Keep the existing table mounted when returning from an exam so
+        // the doctor can continue at the same scroll position.
+        _loading = _all.isEmpty || _error;
+        _error = false;
+      });
+    }
     try {
-      final patient = await PatientRepository(
-        widget.database,
-      ).getPatientById(widget.patientId);
-      final entries = await ExaminationArchiveRepository(
-        widget.database,
-      ).load(widget.patientId);
+      final results = await Future.wait([
+        PatientRepository(widget.database).getPatientById(widget.patientId),
+        ExaminationArchiveRepository(widget.database).load(widget.patientId),
+      ]);
+      if (initial) {
+        await waitForRouteTransition(_routeAnimation);
+      }
       if (!mounted) return;
+      final patient = results[0] as Patient?;
+      final entries = results[1] as List<ArchiveEntry>;
+      final modalities = entries.map((r) => r.modality).toSet().toList()
+        ..sort();
+      final statuses =
+          entries.map((r) => r.screening.status).toSet().toList()..sort();
+      var completed = 0;
+      var pending = 0;
+      for (final r in entries) {
+        if (r.screening.completed) {
+          completed++;
+        } else if (r.screening.pending) {
+          pending++;
+        }
+      }
       setState(() {
         _patient = patient;
         _all = entries;
+        _modalities = modalities;
+        _statuses = statuses;
+        _completedCount = completed;
+        _pendingCount = pending;
         _loading = false;
-        if (!entries.any((row) => row.modality == _modality)) _modality = null;
-        if (!entries.any((row) => row.screening.status == _status)) {
-          _status = null;
-        }
+        _error = false;
+        if (!modalities.contains(_modality)) _modality = null;
+        if (!statuses.contains(_status)) _status = null;
+        _recomputeMatches();
       });
     } catch (error, trace) {
       debugPrint('Examination archive: ${error.runtimeType}\n$trace');
@@ -139,6 +190,7 @@ class _PatientExaminationRecordsPageState
     _revision++;
     _overlay = false;
     _selectedId = null;
+    _recomputeMatches();
   });
 
   void _clear() => _filter(() {
@@ -175,21 +227,6 @@ class _PatientExaminationRecordsPageState
     if (chosen != null && mounted) _filter(() => _range = chosen);
   }
 
-  List<ArchiveEntry> _matches() {
-    final tokens = _search.text.trim().toLowerCase().split(RegExp(r'\s+'));
-    final range = _range;
-    final source = _ascending ? _all.reversed : _all;
-    return source.where((r) {
-      if (_modality != null && r.modality != _modality) return false;
-      if (_status != null && r.screening.status != _status) return false;
-      if (range != null) {
-        final day = DateUtils.dateOnly(r.exam.examinationDate);
-        if (day.isBefore(range.start) || day.isAfter(range.end)) return false;
-      }
-      return tokens.first.isEmpty || tokens.every(r.searchText.contains);
-    }).toList();
-  }
-
   @override
   Widget build(BuildContext context) {
     final c = WisteriaColors.of(context);
@@ -200,11 +237,9 @@ class _PatientExaminationRecordsPageState
           builder: (context, box) {
             final compact = box.maxWidth < 700;
             final padding = compact ? 10.0 : 18.0;
-            final rows = _matches();
-            final modalities = _all.map((r) => r.modality).toSet().toList()
-              ..sort();
-            final statuses =
-                _all.map((r) => r.screening.status).toSet().toList()..sort();
+            final rows = _filtered;
+            final modalities = _modalities;
+            final statuses = _statuses;
             final tools = Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -351,11 +386,8 @@ class _PatientExaminationRecordsPageState
                 children: [
                   for (final (title, count) in [
                     ('Total', _all.length),
-                    (
-                      'Completed',
-                      _all.where((r) => r.screening.completed).length,
-                    ),
-                    ('Pending', _all.where((r) => r.screening.pending).length),
+                    ('Completed', _completedCount),
+                    ('Pending', _pendingCount),
                   ])
                     Text.rich(
                       TextSpan(
@@ -426,26 +458,30 @@ class _PatientExaminationRecordsPageState
           }
         }
 
-        final table = _Worklist(
-          key: ValueKey(_revision),
-          rows: rows,
-          selectedId: selected.exam.id,
-          previewOpen: visible,
-          onAction: action,
-          onToggle: visible ? close : () => action(selected, _Action.preview),
-          ascending: _ascending,
-          onSort: () => _filter(() => _ascending = !_ascending),
-        );
-        final preview = SizedBox(
-          width: math.min(
-            box.maxWidth,
-            (box.maxWidth * .26).clamp(324.0, 430.0),
+        final table = RepaintBoundary(
+          child: _Worklist(
+            key: ValueKey(_revision),
+            rows: rows,
+            selectedId: selected.exam.id,
+            previewOpen: visible,
+            onAction: action,
+            onToggle: visible ? close : () => action(selected, _Action.preview),
+            ascending: _ascending,
+            onSort: () => _filter(() => _ascending = !_ascending),
           ),
-          child: _Preview(
-            key: ValueKey(selected.exam.id),
-            entry: selected,
-            onClose: close,
-            onAction: (a) => action(selected, a),
+        );
+        final preview = RepaintBoundary(
+          child: SizedBox(
+            width: math.min(
+              box.maxWidth,
+              (box.maxWidth * .26).clamp(324.0, 430.0),
+            ),
+            child: _Preview(
+              key: ValueKey(selected.exam.id),
+              entry: selected,
+              onClose: close,
+              onAction: (a) => action(selected, a),
+            ),
           ),
         );
         if (wide) {

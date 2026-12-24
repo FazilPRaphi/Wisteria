@@ -396,6 +396,14 @@ class _ModelCardState extends State<_ModelCard> {
                           'Architecture',
                           catalogModel?.architecture ?? 'ResNet-18',
                         ),
+                        if (catalogModel == SystemModelCatalog.muraDenseNet121) ...[
+                          _specRow(colors, 'Dataset', 'Stanford MURA v1.1 · 10 epochs'),
+                          _specRow(colors, 'Training', '88.21% final image-level accuracy'),
+                          _specRow(colors, 'Validation', 'Study-level averages across views · 82.15% final accuracy · 0.8869 best AUROC · 0.6317 final Cohen’s κ'),
+                          _specRow(colors, 'Scope', 'Notebook metrics only. Single-image clinical accuracy has not been independently validated.'),
+                          _specRow(colors, 'Model size', '28,217,044 bytes'),
+                          _specRow(colors, 'SHA-256', SystemModelCatalog.muraDenseNet121.sha256!),
+                        ],
                         _specRow(
                           colors,
                           'Input Spec',

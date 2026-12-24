@@ -436,11 +436,15 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Import Medical Document'), findsOneWidget);
+      await tester.tap(find.text('Lab 0').first);
+      await tester.pumpAndSettle();
       expect(find.text('Save Verified Record'), findsOneWidget);
       await tester.enterText(
         find.widgetWithText(TextField, 'Document title'),
         'Unsaved title',
       );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Medical History'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Clinical Timeline'));
       await tester.pumpAndSettle();
@@ -459,10 +463,16 @@ void main() {
       }
       await tester.tap(find.text('Medical History'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Lab 0').first);
+      await tester.pumpAndSettle();
       expect(find.text('Unsaved title'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Lab 0').first);
+      await tester.pumpAndSettle();
       expect(find.text('Unsaved title'), findsNothing);
+      await tester.tap(find.text('Medical History'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Lab 3').first);
       await tester.pumpAndSettle();
       expect(find.text('Retry Extraction'), findsOneWidget);

@@ -11,6 +11,8 @@ class CatalogModel {
   final String assetPath;
   final String version;
   final String compatibility;
+  final String? sha256;
+  final int? fileSize;
   final bool isSupported;
 
   const CatalogModel({
@@ -26,6 +28,8 @@ class CatalogModel {
     required this.assetPath,
     required this.version,
     required this.compatibility,
+    this.sha256,
+    this.fileSize,
     this.isSupported = true,
   });
 }
@@ -130,12 +134,38 @@ class SystemModelCatalog {
     isSupported: true,
   );
 
+  static const muraId = 'wisteria-mura-densenet121';
+  static const muraAsset = 'assets/models/wisteria_mura_densenet121_v1.onnx';
+  static const muraClasses = ['Normal', 'Abnormal'];
+  static const muraRegions = 'Hand, wrist, shoulder, finger, elbow, forearm and humerus';
+  static const muraDisclaimer = 'Experimental single-image decision support. '
+      'Doctor review and independent clinical validation are required.';
+  static const muraDenseNet121 = CatalogModel(
+    id: muraId,
+    displayName: 'Musculoskeletal Abnormality Detection',
+    description: 'MURA · DenseNet121 · Stanford MURA v1.1. '
+        'One binary classifier for seven X-ray regions. $muraRegions. '
+        'The output does not specify the type or location of an abnormality. $muraDisclaimer',
+    task: 'MURA Classification',
+    modality: 'X-Ray',
+    architecture: 'DenseNet121',
+    runtime: 'ONNX Runtime',
+    inputRequirements: '224×224 RGB X-ray (Float32, NCHW)',
+    outputClasses: muraClasses,
+    assetPath: muraAsset,
+    version: '1.0',
+    fileSize: 28217044,
+    sha256: 'fe71a78c53ac2982e5d15c28665025814b75d86ab325f98a12fa529e7294fe7d',
+    compatibility: 'Wisteria 1.0',
+  );
+
   /// Predefined catalog of authoritative medical AI models supported by Wisteria.
   static List<CatalogModel> get allModels => [
         pneumoniaResNet18,
         brainTumorResNet18,
         diabeticRetinopathyResNet18,
         skinLesionResNet18,
+        muraDenseNet121,
       ];
 
   static CatalogModel? getById(String id) {

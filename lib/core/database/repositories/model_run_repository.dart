@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
+import '../../models/system_model_catalog.dart';
 import '../database.dart';
 
 class ModelRunRepository {
@@ -137,7 +138,6 @@ class ModelRunRepository {
     });
   }
 
-
   /// Saves a successful Diabetic Retinopathy Classification run.
   ///
   /// [scores] is a map of class label → probability, e.g.
@@ -221,6 +221,80 @@ class ModelRunRepository {
     required double confidence,
     required Map<String, double> scores,
   }) {
+    return _saveClassification(
+      modelType: 'skin_lesion',
+      runId: runId,
+      resultId: resultId,
+      findingId: findingId,
+      examinationId: examinationId,
+      modelId: modelId,
+      modelVersionId: modelVersionId,
+      inputImageId: inputImageId,
+      inputImageDate: inputImageDate,
+      executionTimestamp: executionTimestamp,
+      prediction: prediction,
+      confidence: confidence,
+      scores: scores,
+    );
+  }
+
+  Future<void> saveSuccessfulMuraRun({
+    required String runId,
+    required String resultId,
+    required String findingId,
+    required String examinationId,
+    required String modelId,
+    required String modelVersionId,
+    required String inputImageId,
+    required DateTime inputImageDate,
+    required DateTime executionTimestamp,
+    required String prediction,
+    required double confidence,
+    required Map<String, double> scores,
+  }) {
+    if (modelId != SystemModelCatalog.muraId ||
+        scores.length != 2 ||
+        !scores.keys.toSet().containsAll(SystemModelCatalog.muraClasses) ||
+        scores.values.any(
+          (value) => !value.isFinite || value < 0 || value > 1,
+        ) ||
+        (scores['Normal']! + scores['Abnormal']! - 1).abs() > 1e-6 ||
+        prediction != (scores['Abnormal']! >= .5 ? 'Abnormal' : 'Normal') ||
+        scores[prediction] != confidence) {
+      throw ArgumentError('Invalid MURA classification.');
+    }
+    return _saveClassification(
+      modelType: 'mura',
+      runId: runId,
+      resultId: resultId,
+      findingId: findingId,
+      examinationId: examinationId,
+      modelId: modelId,
+      modelVersionId: modelVersionId,
+      inputImageId: inputImageId,
+      inputImageDate: inputImageDate,
+      executionTimestamp: executionTimestamp,
+      prediction: prediction,
+      confidence: confidence,
+      scores: scores,
+    );
+  }
+
+  Future<void> _saveClassification({
+    required String modelType,
+    required String runId,
+    required String resultId,
+    required String findingId,
+    required String examinationId,
+    required String modelId,
+    required String modelVersionId,
+    required String inputImageId,
+    required DateTime inputImageDate,
+    required DateTime executionTimestamp,
+    required String prediction,
+    required double confidence,
+    required Map<String, double> scores,
+  }) {
     return database.transaction(() async {
       await database
           .into(database.modelRuns)
@@ -247,7 +321,7 @@ class ModelRunRepository {
               rawModelOutput: Value(
                 jsonEncode({
                   'prediction': prediction,
-                  'modelType': 'skin_lesion',
+                  'modelType': modelType,
                   ...scores,
                 }),
               ),

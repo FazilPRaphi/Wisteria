@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../../models/system_model_catalog.dart';
@@ -17,6 +19,7 @@ class Screening {
   final String? runStatus;
   final String? prediction;
   final double? confidence;
+  final Map<String, double>? muraScores;
 
   const Screening({
     required this.exam,
@@ -28,6 +31,7 @@ class Screening {
     this.runStatus,
     this.prediction,
     this.confidence,
+    this.muraScores,
   });
 
   String get status => _text(exam.status)?.toUpperCase() ?? 'UNKNOWN';
@@ -45,67 +49,120 @@ class Screening {
       confidence == null ? '—' : '${(confidence! * 100).toStringAsFixed(1)}%';
 }
 
+Map<String, double>? _muraScores(String? raw) {
+  if (raw == null) return null;
+  try {
+    final parsed = jsonDecode(raw);
+    if (parsed case {
+      'Normal': final num normal,
+      'Abnormal': final num abnormal,
+    }) {
+      if (normal >= 0 &&
+          abnormal >= 0 &&
+          (normal + abnormal - 1).abs() <= 1e-6) {
+        return {'Normal': normal.toDouble(), 'Abnormal': abnormal.toDouble()};
+      }
+    }
+  } on FormatException {
+    return null;
+  }
+  return null;
+}
+
 class PatientAnalyticsRepository {
   final WisteriaDatabase db;
   PatientAnalyticsRepository(this.db);
 
-  Future<List<Screening>> load(String patientId) async {
-    final e = db.examinations;
-    final r = db.modelRuns;
-    final m = db.medicalModels;
-    final v = db.modelVersions;
-    final s = db.modelRunResults;
-    final f = db.modelFindings;
-    // Keep drafts and incomplete runs. Skip raw model output.
-    final query =
-        db.select(e).join([
-            leftOuterJoin(
-              r,
-              r.examinationId.equalsExp(e.id),
-              useColumns: false,
-            ),
-            leftOuterJoin(m, m.id.equalsExp(r.modelId), useColumns: false),
-            leftOuterJoin(
-              v,
-              v.id.equalsExp(r.modelVersionId) & v.modelId.equalsExp(r.modelId),
-              useColumns: false,
-            ),
-            leftOuterJoin(s, s.modelRunId.equalsExp(r.id), useColumns: false),
-            leftOuterJoin(
-              f,
-              f.modelRunResultId.equalsExp(s.id) &
-                  f.label.equals('classification'),
-              useColumns: false,
-            ),
-          ])
-          ..addColumns([
-            r.modelId,
-            r.inputImageId,
-            m.name,
-            m.task,
-            v.version,
-            s.status,
-            s.confidence,
-            f.value,
-            f.confidence,
-          ])
-          ..where(e.patientId.equals(patientId))
-          ..orderBy([
-            OrderingTerm.desc(e.examinationDate),
-            OrderingTerm.desc(e.id),
-            OrderingTerm.desc(r.executionTimestamp),
-            OrderingTerm.desc(r.id),
-            OrderingTerm.asc(f.id),
-          ]);
-    final byExam = <String, Screening>{};
-    for (final row in await query.get()) {
-      final exam = row.readTable(e);
-      if (byExam.containsKey(exam.id)) continue;
-      final id = row.read(r.modelId);
+  Future<List<Screening>> load(
+    String patientId, {
+    bool includeMuraScores = true,
+  }) async {
+    final muraSelect = includeMuraScores
+        ? "CASE WHEN r.model_id = '${SystemModelCatalog.muraId}' AND s.status = 'SUCCESS' THEN s.raw_model_output ELSE NULL END"
+        : 'NULL';
+    final rows = await db
+        .customSelect(
+          '''
+          WITH ranked AS (
+            SELECT
+              e.id,
+              e.patient_id,
+              e.examination_type,
+              e.examination_date,
+              e.doctor_notes,
+              e.previous_data_range,
+              e.status,
+              $muraSelect AS mura_output,
+              r.model_id,
+              r.input_image_id,
+              m.name AS model_name,
+              m.task AS model_task,
+              v.version AS model_version,
+              s.status AS run_status,
+              s.confidence AS result_confidence,
+              f.value AS finding_value,
+              f.confidence AS finding_confidence,
+              ROW_NUMBER() OVER (
+                PARTITION BY e.id
+                ORDER BY
+                  r.execution_timestamp DESC,
+                  r.id DESC,
+                  f.id ASC
+              ) AS rn
+            FROM examinations e
+            LEFT JOIN model_runs r
+              ON r.examination_id = e.id
+            LEFT JOIN medical_models m
+              ON m.id = r.model_id
+            LEFT JOIN model_versions v
+              ON v.id = r.model_version_id AND v.model_id = r.model_id
+            LEFT JOIN model_run_results s
+              ON s.model_run_id = r.id
+            LEFT JOIN model_findings f
+              ON f.model_run_result_id = s.id AND f.label = 'classification'
+            WHERE e.patient_id = ?
+          )
+          SELECT
+            id,
+            patient_id,
+            examination_type,
+            examination_date,
+            doctor_notes,
+            previous_data_range,
+            status,
+            mura_output,
+            model_id,
+            input_image_id,
+            model_name,
+            model_task,
+            model_version,
+            run_status,
+            result_confidence,
+            finding_value,
+            finding_confidence
+          FROM ranked
+          WHERE rn = 1
+          ORDER BY examination_date DESC, id DESC
+          ''',
+          variables: [Variable.withString(patientId)],
+          readsFrom: {
+            db.examinations,
+            db.modelRuns,
+            db.medicalModels,
+            db.modelVersions,
+            db.modelRunResults,
+            db.modelFindings,
+          },
+        )
+        .get();
+    final screenings = <Screening>[];
+    for (final row in rows) {
+      final exam = db.examinations.map(row.data);
+      final id = row.readNullable<String>('model_id');
       final catalog = id == null ? null : SystemModelCatalog.getById(id);
-      final model = _text(row.read(m.name)) ?? catalog?.displayName;
+      final model = _text(row.readNullable<String>('model_name')) ?? catalog?.displayName;
       final type = _text(exam.examinationType) ?? 'Unspecified';
-      final task = _text(row.read(m.task)) ?? catalog?.task;
+      final task = _text(row.readNullable<String>('model_task')) ?? catalog?.task;
       // Prefer the full screening name to abbreviated tasks in the catalog.
       final category = catalog != null
           ? _text(
@@ -123,25 +180,34 @@ class PatientAnalyticsRepository {
                 '',
               ),
             );
-      final status = _text(row.read(s.status))?.toUpperCase();
+      final status = _text(row.readNullable<String>('run_status'))?.toUpperCase();
       final score = double.tryParse(
-        _text(row.read(f.confidence)) ?? row.read(s.confidence) ?? '',
+        _text(row.readNullable<String>('finding_confidence')) ??
+            row.readNullable<String>('result_confidence') ??
+            '',
       );
-      byExam[exam.id] = Screening(
-        exam: exam,
-        category: category ?? model ?? type,
-        modelId: id,
-        inputImageId: row.read(r.inputImageId),
-        model: model ?? id,
-        version: _text(row.read(v.version)),
-        runStatus: status,
-        prediction: status == 'SUCCESS' ? _text(row.read(f.value)) : null,
-        confidence:
-            status == 'SUCCESS' && score != null && score >= 0 && score <= 1
-            ? score
-            : null,
+      screenings.add(
+        Screening(
+          exam: exam,
+          category: category ?? model ?? type,
+          muraScores: includeMuraScores
+              ? _muraScores(row.readNullable<String>('mura_output'))
+              : null,
+          modelId: id,
+          inputImageId: row.readNullable<String>('input_image_id'),
+          model: model ?? id,
+          version: _text(row.readNullable<String>('model_version')),
+          runStatus: status,
+          prediction: status == 'SUCCESS'
+              ? _text(row.readNullable<String>('finding_value'))
+              : null,
+          confidence:
+              status == 'SUCCESS' && score != null && score >= 0 && score <= 1
+              ? score
+              : null,
+        ),
       );
     }
-    return byExam.values.toList();
+    return screenings;
   }
 }

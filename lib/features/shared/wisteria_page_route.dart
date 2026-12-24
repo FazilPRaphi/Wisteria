@@ -1,4 +1,27 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+
+/// Resolves once [animation] finishes (or immediately if null/settled),
+/// keeping heavy destination builds from janking page-route transitions.
+Future<void> waitForRouteTransition(Animation<double>? animation) {
+  if (animation == null ||
+      animation.status == AnimationStatus.completed ||
+      animation.status == AnimationStatus.dismissed) {
+    return Future.value();
+  }
+  final completer = Completer<void>();
+  void listener(AnimationStatus status) {
+    if (status == AnimationStatus.completed ||
+        status == AnimationStatus.dismissed) {
+      animation.removeStatusListener(listener);
+      if (!completer.isCompleted) completer.complete();
+    }
+  }
+
+  animation.addStatusListener(listener);
+  return completer.future;
+}
 
 /// Desktop-optimized smooth navigation page route transition.
 /// Fades in combined with a subtle horizontal slide for a polished desktop experience.
