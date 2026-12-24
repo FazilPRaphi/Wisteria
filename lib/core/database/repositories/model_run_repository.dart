@@ -4,11 +4,24 @@ import 'package:drift/drift.dart';
 
 import '../../models/system_model_catalog.dart';
 import '../database.dart';
+import 'examination_repository.dart';
 
 class ModelRunRepository {
   final WisteriaDatabase database;
 
   ModelRunRepository(this.database);
+
+  Future<void> _ensureNotFinalized(String examinationId) async {
+    final exam =
+        await (database.select(
+          database.examinations,
+        )..where((e) => e.id.equals(examinationId))).getSingleOrNull();
+    if (exam != null && ExaminationRepository.isFinalizedStatus(exam.status)) {
+      throw StateError(
+        'Cannot run or record inference on a finalized examination.',
+      );
+    }
+  }
 
   /// Saves a successful Pneumonia Classification run.
   Future<void> saveSuccessfulRun({
@@ -27,6 +40,7 @@ class ModelRunRepository {
     required double pneumoniaProbability,
   }) {
     return database.transaction(() async {
+      await _ensureNotFinalized(examinationId);
       await database
           .into(database.modelRuns)
           .insert(
@@ -92,6 +106,7 @@ class ModelRunRepository {
     required Map<String, double> scores,
   }) {
     return database.transaction(() async {
+      await _ensureNotFinalized(examinationId);
       await database
           .into(database.modelRuns)
           .insert(
@@ -157,6 +172,7 @@ class ModelRunRepository {
     required Map<String, double> scores,
   }) {
     return database.transaction(() async {
+      await _ensureNotFinalized(examinationId);
       await database
           .into(database.modelRuns)
           .insert(
@@ -296,6 +312,7 @@ class ModelRunRepository {
     required Map<String, double> scores,
   }) {
     return database.transaction(() async {
+      await _ensureNotFinalized(examinationId);
       await database
           .into(database.modelRuns)
           .insert(
@@ -337,6 +354,47 @@ class ModelRunRepository {
               label: 'classification',
               value: prediction,
               confidence: Value(confidence.toString()),
+            ),
+          );
+    });
+  }
+
+  /// Saves a failed inference run so partial failures remain auditable and retryable.
+  Future<void> saveFailedRun({
+    required String runId,
+    required String resultId,
+    required String examinationId,
+    required String modelId,
+    required String modelVersionId,
+    required String inputImageId,
+    required DateTime inputImageDate,
+    required DateTime executionTimestamp,
+    required String errorMessage,
+  }) {
+    return database.transaction(() async {
+      await _ensureNotFinalized(examinationId);
+      await database
+          .into(database.modelRuns)
+          .insert(
+            ModelRunsCompanion.insert(
+              id: runId,
+              examinationId: examinationId,
+              modelId: modelId,
+              modelVersionId: modelVersionId,
+              inputImageId: inputImageId,
+              inputImageDate: inputImageDate,
+              executionTimestamp: executionTimestamp,
+            ),
+          );
+
+      await database
+          .into(database.modelRunResults)
+          .insert(
+            ModelRunResultsCompanion.insert(
+              id: resultId,
+              modelRunId: runId,
+              status: 'FAILED',
+              uncertainty: Value(errorMessage),
             ),
           );
     });

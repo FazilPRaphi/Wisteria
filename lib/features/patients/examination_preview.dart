@@ -127,24 +127,45 @@ class _Preview extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Divider(height: 1, color: c.border),
-                  heading('AI findings · latest run'),
-                  if (s.modelId == null)
-                    Text('No model run recorded.', style: c.label)
-                  else ...[
+                  if (entry.isMixed) ...[
+                    heading('Combined models · Mixed'),
                     field(
-                      'Model',
-                      [s.model, s.version].whereType<String>().join(' · '),
+                      'Completed runs',
+                      '${entry.completedModels} / ${entry.totalModels}',
                     ),
-                    if (s.runStatus == 'SUCCESS') ...[
-                      field('Prediction', s.prediction),
-                      field('Confidence', s.confidenceLabel),
-                      if (s.confidence != null)
-                        Text(
-                          'Model confidence applies only to this prediction.',
-                          style: c.label,
-                        ),
-                    ] else
-                      field('Run status', s.runStatus ?? 'No result'),
+                    if (entry.failedModels > 0)
+                      field('Failed runs', '${entry.failedModels}'),
+                    field(
+                      'Included models',
+                      entry.includedModels.isEmpty
+                          ? 'Multiple models'
+                          : entry.includedModels.join(', '),
+                    ),
+                    field('Acknowledgement', entry.acknowledgementLabel),
+                    Text(
+                      'Individual model predictions and confidence scores are kept separate. Open exam to review all results.',
+                      style: c.label,
+                    ),
+                  ] else ...[
+                    heading('AI findings · latest run'),
+                    if (s.modelId == null)
+                      Text('No model run recorded.', style: c.label)
+                    else ...[
+                      field(
+                        'Model',
+                        [s.model, s.version].whereType<String>().join(' · '),
+                      ),
+                      if (s.runStatus == 'SUCCESS') ...[
+                        field('Prediction', s.prediction),
+                        field('Confidence', s.confidenceLabel),
+                        if (s.confidence != null)
+                          Text(
+                            'Model confidence applies only to this prediction.',
+                            style: c.label,
+                          ),
+                      ] else
+                        field('Run status', s.runStatus ?? 'No result'),
+                    ],
                   ],
                   const SizedBox(height: 14),
                   Divider(height: 1, color: c.border),

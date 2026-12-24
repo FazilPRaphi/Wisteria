@@ -11,16 +11,32 @@ class ArchiveEntry {
   final DoctorReview? review;
   final FinalReport? report;
   final bool hasPdf;
+  final List<String> includedModels;
+  final int totalModels;
+  final int completedModels;
+  final int failedModels;
 
   ArchiveEntry(
     this.screening,
     this.image,
     this.review,
     this.report,
-    this.hasPdf,
-  );
+    this.hasPdf, {
+    this.includedModels = const [],
+    this.totalModels = 0,
+    this.completedModels = 0,
+    this.failedModels = 0,
+  });
 
   Examination get exam => screening.exam;
+  bool get isMixed => exam.examinationType.trim().toUpperCase() == 'MIXED';
+  String get acknowledgementLabel {
+    final s = review?.reviewStatus.toUpperCase();
+    if (s == null || s.isEmpty) return 'Pending review';
+    if (s == 'ACKNOWLEDGED') return 'Acknowledged';
+    if (s == 'PARTIALLY_ACKNOWLEDGED') return 'Partial review';
+    return review!.reviewStatus;
+  }
   bool get hasReport =>
       hasPdf || (report?.finalizedAnalysis.trim().isNotEmpty ?? false);
   String get reportLabel => hasPdf
@@ -31,6 +47,7 @@ class ArchiveEntry {
       ? 'None'
       : 'Missing';
   String get modality {
+    if (isMixed) return 'Mixed';
     final label = image?.modality.trim() ?? '';
     final type = exam.examinationType.trim();
     if (screening.muraScores != null) return 'Musculoskeletal X-Ray';
@@ -49,11 +66,13 @@ class ArchiveEntry {
     exam.examinationType,
     modality,
     screening.model,
+    ...includedModels,
     if (screening.muraScores != null) 'MURA',
     screening.category,
     screening.prediction,
     exam.doctorNotes,
     screening.status,
+    if (isMixed) acknowledgementLabel,
   ].whereType<String>().join(' ').toLowerCase();
 }
 
@@ -167,6 +186,67 @@ class ExaminationArchiveRepository {
         }),
       );
     }
+    final mixedIds = screenings
+        .where((s) => s.exam.examinationType.trim().toUpperCase() == 'MIXED')
+        .map((s) => s.exam.id)
+        .toList();
+    final mixedSummaryByExam = <String, ({List<String> models, int total, int completed, int failed})>{};
+    if (mixedIds.isNotEmpty) {
+      final placeholders = List.filled(mixedIds.length, '?').join(',');
+      final mixedRows = await db
+          .customSelect(
+            '''
+            WITH ranked AS (
+              SELECT
+                r.examination_id,
+                r.model_id,
+                COALESCE(m.name, r.model_id) AS model_name,
+                s.status AS run_status,
+                ROW_NUMBER() OVER (
+                  PARTITION BY r.examination_id, r.model_id
+                  ORDER BY r.execution_timestamp DESC, r.rowid DESC
+                ) AS rn
+              FROM model_runs r
+              LEFT JOIN medical_models m ON m.id = r.model_id
+              LEFT JOIN model_run_results s ON s.model_run_id = r.id
+              WHERE r.examination_id IN ($placeholders)
+            )
+            SELECT examination_id, model_name, run_status
+            FROM ranked
+            WHERE rn = 1
+            ORDER BY examination_id, model_name
+            ''',
+            variables: [for (final id in mixedIds) Variable.withString(id)],
+            readsFrom: {db.modelRuns, db.medicalModels, db.modelRunResults},
+          )
+          .get();
+      final grouped = <String, List<QueryRow>>{};
+      for (final row in mixedRows) {
+        final eid = row.read<String>('examination_id');
+        (grouped[eid] ??= []).add(row);
+      }
+      for (final entry in grouped.entries) {
+        final models = <String>[];
+        var completed = 0;
+        var failed = 0;
+        for (final row in entry.value) {
+          models.add(row.read<String>('model_name'));
+          final st = (row.readNullable<String>('run_status') ?? '').toUpperCase();
+          if (st == 'SUCCESS') {
+            completed++;
+          } else if (st == 'FAILED') {
+            failed++;
+          }
+        }
+        mixedSummaryByExam[entry.key] = (
+          models: models,
+          total: entry.value.length,
+          completed: completed,
+          failed: failed,
+        );
+      }
+    }
+
     return screenings.map((screening) {
       final id = screening.exam.id;
       final report = latestReport[id];
@@ -174,12 +254,17 @@ class ExaminationArchiveRepository {
       final image = screening.inputImageId == null
           ? latestImage[id]
           : byImage[screening.inputImageId];
+      final summary = mixedSummaryByExam[id];
       return ArchiveEntry(
         screening,
         image?.examinationId == id ? image : null,
         latestReview[id],
         report,
         pdfs.contains(report?.id),
+        includedModels: summary?.models ?? const [],
+        totalModels: summary?.total ?? 0,
+        completedModels: summary?.completed ?? 0,
+        failedModels: summary?.failed ?? 0,
       );
     }).toList();
   }

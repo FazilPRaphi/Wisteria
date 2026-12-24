@@ -13,8 +13,11 @@ import '../../core/models/system_model_catalog.dart';
 import '../../core/services/onnx_inference_service.dart';
 import '../../core/storage/medical_image_storage.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../patients/patient_examination_records_page.dart';
 import '../shared/wisteria_back_button.dart';
+import '../shared/wisteria_page_route.dart';
 import 'history_insight_panel.dart';
+import 'multi_model_selection_page.dart';
 
 /// AI-first New Examination workflow.
 ///
@@ -510,11 +513,19 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Examination saved successfully')),
+        const SnackBar(content: Text('Examination finalized and saved')),
       );
 
-      // Navigate back, signaling success.
-      Navigator.pop(context, true);
+      // Replace the completed examination workflow with Examination Records
+      // so pressing Back cannot reopen an editable workflow.
+      await Navigator.of(context).pushReplacement(
+        WisteriaPageRoute(
+          page: PatientExaminationRecordsPage(
+            database: widget.database,
+            patientId: widget.patientId,
+          ),
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -810,6 +821,40 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
         accentColor: const Color(0xFF00796B),
         isComingSoon: false,
         onTap: () => setState(() => _selectedSpecialty = 'Orthopedics'),
+      ),
+      _SpecialtyCard(
+        name: 'Multi-Model Examination',
+        subtitle: 'Combined Analysis · 2 or More Installed Models',
+        description:
+            'Run multiple medical AI models within a single examination.',
+        imagePath: null,
+        icon: Icons.layers_rounded,
+        accentColor: colors.primary,
+        isComingSoon: false,
+        badgeLabel: 'MULTI-MODEL',
+        actionLabel: 'Select Models',
+        onTap: () async {
+          final saved = await Navigator.push<bool>(
+            context,
+            WisteriaPageRoute(
+              page: MultiModelSelectionPage(
+                database: widget.database,
+                patientId: widget.patientId,
+                patientName: widget.patientName,
+              ),
+            ),
+          );
+          if (saved == true && mounted) {
+            await Navigator.of(context).pushReplacement(
+              WisteriaPageRoute(
+                page: PatientExaminationRecordsPage(
+                  database: widget.database,
+                  patientId: widget.patientId,
+                ),
+              ),
+            );
+          }
+        },
       ),
     ];
 
@@ -2493,6 +2538,8 @@ class _SpecialtyCard extends StatefulWidget {
   final IconData icon;
   final Color accentColor;
   final bool isComingSoon;
+  final String badgeLabel;
+  final String actionLabel;
   final VoidCallback? onTap;
 
   const _SpecialtyCard({
@@ -2503,6 +2550,8 @@ class _SpecialtyCard extends StatefulWidget {
     required this.icon,
     required this.accentColor,
     required this.isComingSoon,
+    this.badgeLabel = 'ACTIVE AI',
+    this.actionLabel = 'Select Specialty',
     required this.onTap,
   });
 
@@ -2674,7 +2723,7 @@ class _SpecialtyCardState extends State<_SpecialtyCard> {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            'ACTIVE AI',
+                            widget.badgeLabel,
                             style: TextStyle(
                               fontSize: 9,
                               fontWeight: FontWeight.w700,
@@ -2769,7 +2818,7 @@ class _SpecialtyCardState extends State<_SpecialtyCard> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Select Specialty',
+                        widget.actionLabel,
                         style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w600,

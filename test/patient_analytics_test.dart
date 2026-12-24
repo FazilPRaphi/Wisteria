@@ -51,7 +51,6 @@ Future<WisteriaDatabase> records({bool empty = false}) async {
       previousDataRange: '',
     );
     if (id == null) continue;
-    await exams.updateExamination(examinationId: '$i', status: 'COMPLETED');
     await ModelRunRepository(db).saveSuccessfulRun(
       runId: 'r$i',
       resultId: 's$i',
@@ -71,6 +70,7 @@ Future<WisteriaDatabase> records({bool empty = false}) async {
       normalProbability: .91,
       pneumoniaProbability: .09,
     );
+    await exams.updateExamination(examinationId: '$i', status: 'COMPLETED');
   }
   return db;
 }

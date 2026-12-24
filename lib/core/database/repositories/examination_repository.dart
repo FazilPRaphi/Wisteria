@@ -7,6 +7,22 @@ class ExaminationRepository {
 
   ExaminationRepository(this.database);
 
+  static bool isFinalizedStatus(String? status) =>
+      status?.trim().toUpperCase() == 'COMPLETED';
+
+  Future<bool> isFinalized(String examinationId) async {
+    final exam = await getExaminationById(examinationId);
+    return exam != null && isFinalizedStatus(exam.status);
+  }
+
+  Future<void> _ensureNotFinalized(String examinationId) async {
+    if (await isFinalized(examinationId)) {
+      throw StateError(
+        'This examination is finalized and read-only. Further edits are blocked.',
+      );
+    }
+  }
+
   Future<List<Examination>> getExaminationsForPatient(String patientId) {
     return (database.select(database.examinations)
           ..where((examination) => examination.patientId.equals(patientId))
@@ -49,6 +65,7 @@ class ExaminationRepository {
     required String examinationId,
     required String doctorNotes,
   }) async {
+    await _ensureNotFinalized(examinationId);
     final updatedRows =
         await (database.update(database.examinations)
               ..where((examination) => examination.id.equals(examinationId)))
@@ -62,6 +79,7 @@ class ExaminationRepository {
     String? doctorNotes,
     String? status,
   }) async {
+    await _ensureNotFinalized(examinationId);
     final companion = ExaminationsCompanion(
       doctorNotes: doctorNotes != null ? Value(doctorNotes) : const Value.absent(),
       status: status != null ? Value(status) : const Value.absent(),

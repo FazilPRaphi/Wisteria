@@ -457,12 +457,44 @@ class _WorklistState extends State<_Worklist> {
               Row(
                 children: [
                   Icon(
-                    _modalityIcon(entry.modality),
+                    entry.isMixed
+                        ? Icons.layers_rounded
+                        : _modalityIcon(entry.modality),
                     size: 16,
-                    color: c.textSecondary,
+                    color: entry.isMixed ? c.accent : c.textSecondary,
                   ),
                   const SizedBox(width: 6),
-                  Expanded(child: cell(entry.modality)),
+                  Expanded(
+                    child: entry.isMixed
+                        ? WisteriaTooltip(
+                            message: entry.includedModels.isEmpty
+                                ? 'Mixed examination'
+                                : 'Mixed: ${entry.includedModels.join(', ')}',
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: c.accent.withValues(alpha: .10),
+                                border: Border.all(
+                                  color: c.accent.withValues(alpha: .35),
+                                ),
+                              ),
+                              child: Text(
+                                'Mixed',
+                                style: c.label.copyWith(
+                                  color: c.accent,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 11.5,
+                                ),
+                                overflow: TextOverflow.ellipsis,
+                                maxLines: 1,
+                              ),
+                            ),
+                          )
+                        : cell(entry.modality),
+                  ),
                 ],
               ),
               Column(
@@ -473,10 +505,20 @@ class _WorklistState extends State<_Worklist> {
                   Text(_time(date), style: c.label),
                 ],
               ),
-              cell(s.model ?? '—'),
               cell(
-                s.classification,
-                color: s.prediction == null ? c.textSecondary : c.textPrimary,
+                entry.isMixed
+                    ? (entry.includedModels.isEmpty
+                          ? 'Multiple models'
+                          : entry.includedModels.join(', '))
+                    : (s.model ?? '—'),
+              ),
+              cell(
+                entry.isMixed
+                    ? '${entry.completedModels}/${entry.totalModels} runs · ${entry.acknowledgementLabel}'
+                    : s.classification,
+                color: entry.isMixed
+                    ? c.accent
+                    : (s.prediction == null ? c.textSecondary : c.textPrimary),
               ),
               _Status(entry),
               if (entry.hasReport)

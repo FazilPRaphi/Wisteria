@@ -415,12 +415,38 @@ class _HistoryState extends State<PatientMedicalHistoryPage> {
                                 ),
                               ),
                             ),
+                            _bottomImportBar(c),
                           ],
                         ),
                 ),
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _bottomImportBar(WisteriaColorPalette c) {
+    return Container(
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: c.paper,
+        border: Border(top: BorderSide(color: c.border)),
+      ),
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 18),
+      child: Center(
+        child: FilledButton.icon(
+          key: const ValueKey('import-medical-document-btn'),
+          style: FilledButton.styleFrom(
+            backgroundColor: c.primaryMuted,
+            foregroundColor: c.textOnPrimary,
+            shape: const RoundedRectangleBorder(),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 13),
+          ),
+          onPressed: job == null && patient != null ? () => _import() : null,
+          icon: const Icon(Icons.upload_file_outlined, size: 18),
+          label: const Text('Import Medical Document'),
         ),
       ),
     );
@@ -436,16 +462,6 @@ class _HistoryState extends State<PatientMedicalHistoryPage> {
       child: LayoutBuilder(
         builder: (context, box) {
           final compact = box.maxWidth < 680;
-          final importButton = FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: c.primaryMuted,
-              foregroundColor: c.textOnPrimary,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-            ),
-            onPressed: job == null && patient != null ? () => _import() : null,
-            icon: const Icon(Icons.upload_file_outlined, size: 17),
-            label: Text(compact ? 'Import' : 'Import Medical Document'),
-          );
           return Row(
             children: [
               WisteriaBackButton(label: 'Patient Dashboard', onTap: _leave),
@@ -474,9 +490,7 @@ class _HistoryState extends State<PatientMedicalHistoryPage> {
                     ],
                   ),
                 ),
-              ] else
-                const Spacer(),
-              importButton,
+              ],
             ],
           );
         },
@@ -807,20 +821,13 @@ class _HistoryState extends State<PatientMedicalHistoryPage> {
                   style: c.small,
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 16),
-                if (docs.isEmpty)
-                  FilledButton.icon(
-                    onPressed: job == null && patient != null
-                        ? () => _import()
-                        : null,
-                    icon: const Icon(Icons.upload_file_outlined, size: 17),
-                    label: const Text('Import first document'),
-                  )
-                else
+                if (docs.isNotEmpty) ...[
+                  const SizedBox(height: 16),
                   OutlinedButton(
                     onPressed: () => setState(_reset),
                     child: const Text('Reset filters'),
                   ),
+                ],
               ],
             ),
           ),
