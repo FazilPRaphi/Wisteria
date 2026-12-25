@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/database/database.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../../core/workspace/workspace_scope.dart';
 import '../offline_model/offline_model_page.dart';
 import 'main_workspace_panel.dart';
 import 'system_workspace_panel.dart';
@@ -90,7 +91,9 @@ class _WorkspaceShellState extends State<WorkspaceShell> {
               children: [
                 MainWorkspacePanel(database: widget.database),
                 SystemWorkspacePanel(database: widget.database),
-                const WisChatPage(),
+                WisChatPage(
+                  storageRoot: WorkspaceScope.maybeOf(context)?.storageRoot,
+                ),
               ],
             ),
 

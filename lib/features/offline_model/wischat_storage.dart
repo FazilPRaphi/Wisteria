@@ -90,8 +90,15 @@ class WisChatStorage {
   static const String _draftFileName = 'wischat_draft.txt';
   static const String _sidebarStateFileName = 'wischat_sidebar_state.txt';
 
+  final Directory? root;
+
+  WisChatStorage({this.root});
+
   Future<File> _getFile(String fileName) async {
-    final dir = await getApplicationSupportDirectory();
+    final dir = root ?? await getApplicationSupportDirectory();
+    if (!await dir.exists()) {
+      await dir.create(recursive: true);
+    }
     return File(p.join(dir.path, fileName));
   }
 

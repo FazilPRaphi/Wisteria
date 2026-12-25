@@ -12,6 +12,7 @@ import '../../core/services/clinical_extraction.dart';
 import '../../core/services/document_extraction.dart';
 import '../../core/services/examination_context.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../../core/workspace/workspace_scope.dart';
 import '../examinations/examination_details_page.dart';
 import '../shared/wisteria_back_button.dart';
 import '../shared/wisteria_page_route.dart';
@@ -60,10 +61,8 @@ class PatientMedicalHistoryPage extends StatefulWidget {
 typedef _DocMeta = ({String insight, String search});
 
 class _HistoryState extends State<PatientMedicalHistoryPage> {
-  late final repo = MedicalDocumentRepository(
-    widget.database,
-    widget.patientId,
-  );
+  late MedicalDocumentRepository repo;
+  bool _depsInitialized = false;
   final search = TextEditingController();
   final pending = <String, _ReviewEdits>{};
   Patient? patient;
@@ -86,13 +85,21 @@ class _HistoryState extends State<PatientMedicalHistoryPage> {
   @override
   void initState() {
     super.initState();
-    _load(waitForTransition: true);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _routeAnimation ??= ModalRoute.of(context)?.animation;
+    if (!_depsInitialized) {
+      _depsInitialized = true;
+      repo = MedicalDocumentRepository(
+        widget.database,
+        widget.patientId,
+        root: WorkspaceScope.maybeOf(context)?.storageRoot,
+      );
+      _load(waitForTransition: true);
+    }
   }
 
   @override

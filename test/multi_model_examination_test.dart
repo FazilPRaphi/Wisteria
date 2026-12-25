@@ -22,8 +22,7 @@ import 'package:wisteria/features/examinations/multi_model_selection_page.dart';
 import 'package:wisteria/features/patients/patient_examination_records_page.dart';
 
 class _TestImageStorage extends MedicalImageStorage {
-  final Directory root;
-  _TestImageStorage(this.root);
+  _TestImageStorage(Directory root) : super(root: root);
 
   @override
   Future<String> saveImage({
@@ -32,7 +31,7 @@ class _TestImageStorage extends MedicalImageStorage {
     required String originalFilePath,
   }) async {
     final targetDir = Directory(
-      '${root.path}/patients/$patientId/examinations/$examinationId/images',
+      '${root!.path}/patients/$patientId/examinations/$examinationId/images',
     );
     await targetDir.create(recursive: true);
     final name = File(originalFilePath).uri.pathSegments.last;

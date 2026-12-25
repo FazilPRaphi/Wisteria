@@ -14,6 +14,7 @@ import '../../core/models/system_model_catalog.dart';
 import '../../core/services/onnx_inference_service.dart';
 import '../../core/storage/medical_image_storage.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../../core/workspace/workspace_scope.dart';
 import '../patients/patient_examination_records_page.dart';
 import '../shared/wisteria_back_button.dart';
 import '../shared/wisteria_page_route.dart';
@@ -91,7 +92,8 @@ class ExaminationDetailsPage extends StatefulWidget {
 class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
   late final ExaminationRepository _repository;
   late final MedicalImageRepository _imageRepository;
-  late final MedicalImageStorage _imageStorage;
+  late MedicalImageStorage _imageStorage;
+  bool _storageReady = false;
   late final MedicalModelRepository _modelRepository;
   late final ModelRunRepository _modelRunRepository;
 
@@ -115,13 +117,23 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
     super.initState();
     _repository = ExaminationRepository(widget.database);
     _imageRepository = MedicalImageRepository(widget.database);
-    _imageStorage = MedicalImageStorage();
     _modelRepository = MedicalModelRepository(widget.database);
     _modelRunRepository = ModelRunRepository(widget.database);
 
     _loadExamination();
     _loadMedicalImages();
     _loadInferenceData();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_storageReady) {
+      _storageReady = true;
+      _imageStorage = MedicalImageStorage(
+        root: WorkspaceScope.maybeOf(context)?.storageRoot,
+      );
+    }
   }
 
   Future<void> _loadExamination() async {
@@ -560,7 +572,7 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
         return;
       }
 
-      final savedPath = await _imageStorage.saveImage(
+      final savedImage = await _imageStorage.saveImageWithMetadata(
         patientId: examination.patientId,
         examinationId: examination.id,
         originalFilePath: selectedFile.path!,
@@ -571,11 +583,14 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
       await _imageRepository.createMedicalImage(
         id: const Uuid().v4(),
         examinationId: examination.id,
-        filePath: savedPath,
+        filePath: savedImage.absolutePath,
         originalFileName: selectedFile.name,
         fileFormat: extension,
         modality: modality,
         clinicalDate: clinicalDate,
+        relativePath: savedImage.relativePath,
+        checksum: savedImage.checksum,
+        byteCount: savedImage.byteCount,
       );
 
       await _loadMedicalImages();
@@ -639,8 +654,16 @@ class _ExaminationDetailsPageState extends State<ExaminationDetailsPage> {
 
     if (confirmed != true) return;
 
-    await _imageStorage.deleteImage(image.filePath);
-    await _imageRepository.deleteMedicalImage(image.id);
+    try {
+      await _imageRepository.deleteMedicalImage(image.id);
+      await _imageStorage.deleteImage(image.filePath);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to delete image: $e')),
+      );
+      return;
+    }
 
     if (_selectedImageId == image.id) {
       _selectedImageId = null;

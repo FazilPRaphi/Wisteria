@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:wisteria/core/database/database.dart';
 import 'package:wisteria/core/database/repositories/examination_archive_repository.dart';
+import 'package:wisteria/core/database/repositories/examination_repository.dart';
 import 'package:wisteria/core/database/repositories/medical_model_repository.dart';
 import 'package:wisteria/core/database/repositories/model_run_repository.dart';
 import 'package:wisteria/core/models/system_model_catalog.dart';
@@ -18,7 +19,11 @@ import 'package:wisteria/core/services/onnx_inference_service.dart';
 import 'package:wisteria/core/theme/wisteria_theme.dart';
 import 'package:wisteria/features/examinations/examination_details_page.dart';
 
-Future<void> fixture(WisteriaDatabase db) async {
+Future<void> fixture(
+  WisteriaDatabase db, {
+  bool saveRun = true,
+  bool finalize = true,
+}) async {
   await db
       .into(db.patients)
       .insert(PatientsCompanion.insert(id: 'p', name: 'Example'));
@@ -31,7 +36,7 @@ Future<void> fixture(WisteriaDatabase db) async {
           examinationType: 'Musculoskeletal X-Ray',
           examinationDate: DateTime(2026, 1, 3),
           previousDataRange: '6 Months',
-          status: 'COMPLETED',
+          status: 'DRAFT',
         ),
       );
   await db
@@ -47,21 +52,29 @@ Future<void> fixture(WisteriaDatabase db) async {
           clinicalDate: DateTime(2026, 1, 2),
         ),
       );
-  final result = MuraInferenceService.fromLogits([-1.0, 1.0]);
-  await ModelRunRepository(db).saveSuccessfulMuraRun(
-    runId: 'run',
-    resultId: 'result',
-    findingId: 'finding',
-    examinationId: 'exam',
-    modelId: MedicalModelRepository.muraModelId,
-    modelVersionId: MedicalModelRepository.muraVersionId,
-    inputImageId: 'scan',
-    inputImageDate: DateTime(2026, 1, 2),
-    executionTimestamp: DateTime(2026, 1, 4),
-    prediction: result.prediction,
-    confidence: result.confidence,
-    scores: result.scores,
-  );
+  if (saveRun) {
+    final result = MuraInferenceService.fromLogits([-1.0, 1.0]);
+    await ModelRunRepository(db).saveSuccessfulMuraRun(
+      runId: 'run',
+      resultId: 'result',
+      findingId: 'finding',
+      examinationId: 'exam',
+      modelId: MedicalModelRepository.muraModelId,
+      modelVersionId: MedicalModelRepository.muraVersionId,
+      inputImageId: 'scan',
+      inputImageDate: DateTime(2026, 1, 2),
+      executionTimestamp: DateTime(2026, 1, 4),
+      prediction: result.prediction,
+      confidence: result.confidence,
+      scores: result.scores,
+    );
+    if (finalize) {
+      await ExaminationRepository(db).updateExamination(
+        examinationId: 'exam',
+        status: 'COMPLETED',
+      );
+    }
+  }
 }
 
 void main() {
@@ -199,13 +212,36 @@ void main() {
       expect(await ExaminationContext(db).history('unrelated'), isEmpty);
     },
   );
-  testWidgets('Saved MURA exam shows both scores and explicit X-ray choices', (
+  testWidgets('Saved MURA exam shows both scores and stays read-only', (
     tester,
   ) async {
     final db = WisteriaDatabase(NativeDatabase.memory());
     addTearDown(db.close);
     await tester.runAsync(() => ModelRegistryService(db).synchronizeCatalog());
-    await fixture(db);
+    await fixture(db, saveRun: true, finalize: true);
+    await tester.binding.setSurfaceSize(const Size(1430, 980));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildWisteriaTheme(brightness: Brightness.dark),
+        home: ExaminationDetailsPage(database: db, examinationId: 'exam'),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Normal'), findsOneWidget);
+    expect(find.text('Abnormal'), findsOneWidget);
+    expect(find.text('PNEUMONIA'), findsNothing);
+    // Finalized examination hides inference runner controls (immutable).
+    expect(find.text('Run MURA'), findsNothing);
+  });
+
+  testWidgets('Draft X-ray exam shows explicit MURA and Pneumonia choices', (
+    tester,
+  ) async {
+    final db = WisteriaDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    await tester.runAsync(() => ModelRegistryService(db).synchronizeCatalog());
+    await fixture(db, saveRun: false, finalize: false);
     await tester.binding.setSurfaceSize(const Size(1430, 980));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
@@ -216,9 +252,6 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Run MURA'), findsOneWidget);
-    expect(find.text('Normal'), findsOneWidget);
-    expect(find.text('Abnormal'), findsOneWidget);
-    expect(find.text('PNEUMONIA'), findsNothing);
     final chest = find.text('Pneumonia · Chest');
     await tester.ensureVisible(chest);
     await tester.pumpAndSettle();

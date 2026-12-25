@@ -55,6 +55,21 @@ Future<WisteriaDatabase> archive({
       clinicalDate: day.add(Duration(hours: n)),
     );
   }
+  await MedicalModelRepository(db).createModel(
+    id: MedicalModelRepository.bundledModelId,
+    name: 'Pneumonia ResNet18',
+    task: 'Pneumonia Classification',
+    modality: 'X-Ray',
+    runtime: 'ONNX Runtime',
+  );
+  await MedicalModelRepository(db).registerVersion(
+    id: 'v1',
+    modelId: MedicalModelRepository.bundledModelId,
+    version: '1.0',
+    filePath: '',
+    checksum: '',
+    installationStatus: 'INSTALLED',
+  );
   await ModelRunRepository(db).saveSuccessfulRun(
     runId: 'run',
     resultId: 'result',

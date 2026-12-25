@@ -6,6 +6,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:wisteria/core/database/database.dart';
+import 'package:wisteria/core/database/repositories/examination_repository.dart';
 import 'package:wisteria/core/database/repositories/medical_model_repository.dart';
 import 'package:wisteria/core/database/repositories/model_run_repository.dart';
 import 'package:wisteria/core/models/system_model_catalog.dart';
@@ -119,7 +120,7 @@ void main() {
           examinationType: 'Dermoscopy',
           examinationDate: DateTime.now(),
           previousDataRange: '6 Months',
-          status: 'COMPLETED',
+          status: 'DRAFT',
         ),
       );
 
@@ -158,6 +159,12 @@ void main() {
         prediction: 'mel',
         confidence: 0.65,
         scores: scores,
+      );
+
+      // Finalize examination after saving inference results.
+      await ExaminationRepository(db).updateExamination(
+        examinationId: 'test-exam-skin',
+        status: 'COMPLETED',
       );
 
       final runs = await runRepo.getRunsForExamination('test-exam-skin');

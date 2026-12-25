@@ -9,6 +9,120 @@ class $DoctorProfilesTable extends DoctorProfiles
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $DoctorProfilesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -116,8 +230,74 @@ class $DoctorProfilesTable extends DoctorProfiles
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _documentRelativePathMeta =
+      const VerificationMeta('documentRelativePath');
+  @override
+  late final GeneratedColumn<String> documentRelativePath =
+      GeneratedColumn<String>(
+        'document_relative_path',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _documentChecksumMeta = const VerificationMeta(
+    'documentChecksum',
+  );
+  @override
+  late final GeneratedColumn<String> documentChecksum = GeneratedColumn<String>(
+    'document_checksum',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _documentByteCountMeta = const VerificationMeta(
+    'documentByteCount',
+  );
+  @override
+  late final GeneratedColumn<int> documentByteCount = GeneratedColumn<int>(
+    'document_byte_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _documentStoragePathMeta =
+      const VerificationMeta('documentStoragePath');
+  @override
+  late final GeneratedColumn<String> documentStoragePath =
+      GeneratedColumn<String>(
+        'document_storage_path',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _documentFileSyncStatusMeta =
+      const VerificationMeta('documentFileSyncStatus');
+  @override
+  late final GeneratedColumn<String> documentFileSyncStatus =
+      GeneratedColumn<String>(
+        'document_file_sync_status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+        defaultValue: const Constant('LOCAL_ONLY'),
+      );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     doctorName,
     specialization,
@@ -128,6 +308,11 @@ class $DoctorProfilesTable extends DoctorProfiles
     signature,
     documentPath,
     documentFileName,
+    documentRelativePath,
+    documentChecksum,
+    documentByteCount,
+    documentStoragePath,
+    documentFileSyncStatus,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -141,6 +326,78 @@ class $DoctorProfilesTable extends DoctorProfiles
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -217,6 +474,51 @@ class $DoctorProfilesTable extends DoctorProfiles
         ),
       );
     }
+    if (data.containsKey('document_relative_path')) {
+      context.handle(
+        _documentRelativePathMeta,
+        documentRelativePath.isAcceptableOrUnknown(
+          data['document_relative_path']!,
+          _documentRelativePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('document_checksum')) {
+      context.handle(
+        _documentChecksumMeta,
+        documentChecksum.isAcceptableOrUnknown(
+          data['document_checksum']!,
+          _documentChecksumMeta,
+        ),
+      );
+    }
+    if (data.containsKey('document_byte_count')) {
+      context.handle(
+        _documentByteCountMeta,
+        documentByteCount.isAcceptableOrUnknown(
+          data['document_byte_count']!,
+          _documentByteCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('document_storage_path')) {
+      context.handle(
+        _documentStoragePathMeta,
+        documentStoragePath.isAcceptableOrUnknown(
+          data['document_storage_path']!,
+          _documentStoragePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('document_file_sync_status')) {
+      context.handle(
+        _documentFileSyncStatusMeta,
+        documentFileSyncStatus.isAcceptableOrUnknown(
+          data['document_file_sync_status']!,
+          _documentFileSyncStatusMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -226,6 +528,46 @@ class $DoctorProfilesTable extends DoctorProfiles
   DoctorProfile map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return DoctorProfile(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -266,6 +608,26 @@ class $DoctorProfilesTable extends DoctorProfiles
         DriftSqlType.string,
         data['${effectivePrefix}document_file_name'],
       ),
+      documentRelativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_relative_path'],
+      ),
+      documentChecksum: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_checksum'],
+      ),
+      documentByteCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}document_byte_count'],
+      ),
+      documentStoragePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_storage_path'],
+      ),
+      documentFileSyncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}document_file_sync_status'],
+      )!,
     );
   }
 
@@ -276,6 +638,38 @@ class $DoctorProfilesTable extends DoctorProfiles
 }
 
 class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String doctorName;
   final String? specialization;
@@ -286,7 +680,22 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
   final String? signature;
   final String? documentPath;
   final String? documentFileName;
+  final String? documentRelativePath;
+  final String? documentChecksum;
+  final int? documentByteCount;
+  final String? documentStoragePath;
+  final String documentFileSyncStatus;
   const DoctorProfile({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.doctorName,
     this.specialization,
@@ -297,10 +706,37 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
     this.signature,
     this.documentPath,
     this.documentFileName,
+    this.documentRelativePath,
+    this.documentChecksum,
+    this.documentByteCount,
+    this.documentStoragePath,
+    required this.documentFileSyncStatus,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['doctor_name'] = Variable<String>(doctorName);
     if (!nullToAbsent || specialization != null) {
@@ -327,11 +763,46 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
     if (!nullToAbsent || documentFileName != null) {
       map['document_file_name'] = Variable<String>(documentFileName);
     }
+    if (!nullToAbsent || documentRelativePath != null) {
+      map['document_relative_path'] = Variable<String>(documentRelativePath);
+    }
+    if (!nullToAbsent || documentChecksum != null) {
+      map['document_checksum'] = Variable<String>(documentChecksum);
+    }
+    if (!nullToAbsent || documentByteCount != null) {
+      map['document_byte_count'] = Variable<int>(documentByteCount);
+    }
+    if (!nullToAbsent || documentStoragePath != null) {
+      map['document_storage_path'] = Variable<String>(documentStoragePath);
+    }
+    map['document_file_sync_status'] = Variable<String>(documentFileSyncStatus);
     return map;
   }
 
   DoctorProfilesCompanion toCompanion(bool nullToAbsent) {
     return DoctorProfilesCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       doctorName: Value(doctorName),
       specialization: specialization == null && nullToAbsent
@@ -358,6 +829,19 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
       documentFileName: documentFileName == null && nullToAbsent
           ? const Value.absent()
           : Value(documentFileName),
+      documentRelativePath: documentRelativePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(documentRelativePath),
+      documentChecksum: documentChecksum == null && nullToAbsent
+          ? const Value.absent()
+          : Value(documentChecksum),
+      documentByteCount: documentByteCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(documentByteCount),
+      documentStoragePath: documentStoragePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(documentStoragePath),
+      documentFileSyncStatus: Value(documentFileSyncStatus),
     );
   }
 
@@ -367,6 +851,16 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return DoctorProfile(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       doctorName: serializer.fromJson<String>(json['doctorName']),
       specialization: serializer.fromJson<String?>(json['specialization']),
@@ -379,12 +873,33 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
       signature: serializer.fromJson<String?>(json['signature']),
       documentPath: serializer.fromJson<String?>(json['documentPath']),
       documentFileName: serializer.fromJson<String?>(json['documentFileName']),
+      documentRelativePath: serializer.fromJson<String?>(
+        json['documentRelativePath'],
+      ),
+      documentChecksum: serializer.fromJson<String?>(json['documentChecksum']),
+      documentByteCount: serializer.fromJson<int?>(json['documentByteCount']),
+      documentStoragePath: serializer.fromJson<String?>(
+        json['documentStoragePath'],
+      ),
+      documentFileSyncStatus: serializer.fromJson<String>(
+        json['documentFileSyncStatus'],
+      ),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'doctorName': serializer.toJson<String>(doctorName),
       'specialization': serializer.toJson<String?>(specialization),
@@ -395,10 +910,27 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
       'signature': serializer.toJson<String?>(signature),
       'documentPath': serializer.toJson<String?>(documentPath),
       'documentFileName': serializer.toJson<String?>(documentFileName),
+      'documentRelativePath': serializer.toJson<String?>(documentRelativePath),
+      'documentChecksum': serializer.toJson<String?>(documentChecksum),
+      'documentByteCount': serializer.toJson<int?>(documentByteCount),
+      'documentStoragePath': serializer.toJson<String?>(documentStoragePath),
+      'documentFileSyncStatus': serializer.toJson<String>(
+        documentFileSyncStatus,
+      ),
     };
   }
 
   DoctorProfile copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? doctorName,
     Value<String?> specialization = const Value.absent(),
@@ -409,7 +941,24 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
     Value<String?> signature = const Value.absent(),
     Value<String?> documentPath = const Value.absent(),
     Value<String?> documentFileName = const Value.absent(),
+    Value<String?> documentRelativePath = const Value.absent(),
+    Value<String?> documentChecksum = const Value.absent(),
+    Value<int?> documentByteCount = const Value.absent(),
+    Value<String?> documentStoragePath = const Value.absent(),
+    String? documentFileSyncStatus,
   }) => DoctorProfile(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     doctorName: doctorName ?? this.doctorName,
     specialization: specialization.present
@@ -428,9 +977,45 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
     documentFileName: documentFileName.present
         ? documentFileName.value
         : this.documentFileName,
+    documentRelativePath: documentRelativePath.present
+        ? documentRelativePath.value
+        : this.documentRelativePath,
+    documentChecksum: documentChecksum.present
+        ? documentChecksum.value
+        : this.documentChecksum,
+    documentByteCount: documentByteCount.present
+        ? documentByteCount.value
+        : this.documentByteCount,
+    documentStoragePath: documentStoragePath.present
+        ? documentStoragePath.value
+        : this.documentStoragePath,
+    documentFileSyncStatus:
+        documentFileSyncStatus ?? this.documentFileSyncStatus,
   );
   DoctorProfile copyWithCompanion(DoctorProfilesCompanion data) {
     return DoctorProfile(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       doctorName: data.doctorName.present
           ? data.doctorName.value
@@ -455,12 +1040,37 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
       documentFileName: data.documentFileName.present
           ? data.documentFileName.value
           : this.documentFileName,
+      documentRelativePath: data.documentRelativePath.present
+          ? data.documentRelativePath.value
+          : this.documentRelativePath,
+      documentChecksum: data.documentChecksum.present
+          ? data.documentChecksum.value
+          : this.documentChecksum,
+      documentByteCount: data.documentByteCount.present
+          ? data.documentByteCount.value
+          : this.documentByteCount,
+      documentStoragePath: data.documentStoragePath.present
+          ? data.documentStoragePath.value
+          : this.documentStoragePath,
+      documentFileSyncStatus: data.documentFileSyncStatus.present
+          ? data.documentFileSyncStatus.value
+          : this.documentFileSyncStatus,
     );
   }
 
   @override
   String toString() {
     return (StringBuffer('DoctorProfile(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('doctorName: $doctorName, ')
           ..write('specialization: $specialization, ')
@@ -470,13 +1080,28 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
           ..write('email: $email, ')
           ..write('signature: $signature, ')
           ..write('documentPath: $documentPath, ')
-          ..write('documentFileName: $documentFileName')
+          ..write('documentFileName: $documentFileName, ')
+          ..write('documentRelativePath: $documentRelativePath, ')
+          ..write('documentChecksum: $documentChecksum, ')
+          ..write('documentByteCount: $documentByteCount, ')
+          ..write('documentStoragePath: $documentStoragePath, ')
+          ..write('documentFileSyncStatus: $documentFileSyncStatus')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     doctorName,
     specialization,
@@ -487,11 +1112,26 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
     signature,
     documentPath,
     documentFileName,
-  );
+    documentRelativePath,
+    documentChecksum,
+    documentByteCount,
+    documentStoragePath,
+    documentFileSyncStatus,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is DoctorProfile &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.doctorName == this.doctorName &&
           other.specialization == this.specialization &&
@@ -501,10 +1141,25 @@ class DoctorProfile extends DataClass implements Insertable<DoctorProfile> {
           other.email == this.email &&
           other.signature == this.signature &&
           other.documentPath == this.documentPath &&
-          other.documentFileName == this.documentFileName);
+          other.documentFileName == this.documentFileName &&
+          other.documentRelativePath == this.documentRelativePath &&
+          other.documentChecksum == this.documentChecksum &&
+          other.documentByteCount == this.documentByteCount &&
+          other.documentStoragePath == this.documentStoragePath &&
+          other.documentFileSyncStatus == this.documentFileSyncStatus);
 }
 
 class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> doctorName;
   final Value<String?> specialization;
@@ -515,8 +1170,23 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
   final Value<String?> signature;
   final Value<String?> documentPath;
   final Value<String?> documentFileName;
+  final Value<String?> documentRelativePath;
+  final Value<String?> documentChecksum;
+  final Value<int?> documentByteCount;
+  final Value<String?> documentStoragePath;
+  final Value<String> documentFileSyncStatus;
   final Value<int> rowid;
   const DoctorProfilesCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.doctorName = const Value.absent(),
     this.specialization = const Value.absent(),
@@ -527,9 +1197,24 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
     this.signature = const Value.absent(),
     this.documentPath = const Value.absent(),
     this.documentFileName = const Value.absent(),
+    this.documentRelativePath = const Value.absent(),
+    this.documentChecksum = const Value.absent(),
+    this.documentByteCount = const Value.absent(),
+    this.documentStoragePath = const Value.absent(),
+    this.documentFileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   DoctorProfilesCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String doctorName,
     this.specialization = const Value.absent(),
@@ -540,10 +1225,25 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
     this.signature = const Value.absent(),
     this.documentPath = const Value.absent(),
     this.documentFileName = const Value.absent(),
+    this.documentRelativePath = const Value.absent(),
+    this.documentChecksum = const Value.absent(),
+    this.documentByteCount = const Value.absent(),
+    this.documentStoragePath = const Value.absent(),
+    this.documentFileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        doctorName = Value(doctorName);
   static Insertable<DoctorProfile> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? doctorName,
     Expression<String>? specialization,
@@ -554,9 +1254,24 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
     Expression<String>? signature,
     Expression<String>? documentPath,
     Expression<String>? documentFileName,
+    Expression<String>? documentRelativePath,
+    Expression<String>? documentChecksum,
+    Expression<int>? documentByteCount,
+    Expression<String>? documentStoragePath,
+    Expression<String>? documentFileSyncStatus,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (doctorName != null) 'doctor_name': doctorName,
       if (specialization != null) 'specialization': specialization,
@@ -567,11 +1282,29 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
       if (signature != null) 'signature': signature,
       if (documentPath != null) 'document_path': documentPath,
       if (documentFileName != null) 'document_file_name': documentFileName,
+      if (documentRelativePath != null)
+        'document_relative_path': documentRelativePath,
+      if (documentChecksum != null) 'document_checksum': documentChecksum,
+      if (documentByteCount != null) 'document_byte_count': documentByteCount,
+      if (documentStoragePath != null)
+        'document_storage_path': documentStoragePath,
+      if (documentFileSyncStatus != null)
+        'document_file_sync_status': documentFileSyncStatus,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   DoctorProfilesCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? doctorName,
     Value<String?>? specialization,
@@ -582,9 +1315,24 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
     Value<String?>? signature,
     Value<String?>? documentPath,
     Value<String?>? documentFileName,
+    Value<String?>? documentRelativePath,
+    Value<String?>? documentChecksum,
+    Value<int?>? documentByteCount,
+    Value<String?>? documentStoragePath,
+    Value<String>? documentFileSyncStatus,
     Value<int>? rowid,
   }) {
     return DoctorProfilesCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       doctorName: doctorName ?? this.doctorName,
       specialization: specialization ?? this.specialization,
@@ -595,6 +1343,12 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
       signature: signature ?? this.signature,
       documentPath: documentPath ?? this.documentPath,
       documentFileName: documentFileName ?? this.documentFileName,
+      documentRelativePath: documentRelativePath ?? this.documentRelativePath,
+      documentChecksum: documentChecksum ?? this.documentChecksum,
+      documentByteCount: documentByteCount ?? this.documentByteCount,
+      documentStoragePath: documentStoragePath ?? this.documentStoragePath,
+      documentFileSyncStatus:
+          documentFileSyncStatus ?? this.documentFileSyncStatus,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -602,6 +1356,36 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -632,6 +1416,27 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
     if (documentFileName.present) {
       map['document_file_name'] = Variable<String>(documentFileName.value);
     }
+    if (documentRelativePath.present) {
+      map['document_relative_path'] = Variable<String>(
+        documentRelativePath.value,
+      );
+    }
+    if (documentChecksum.present) {
+      map['document_checksum'] = Variable<String>(documentChecksum.value);
+    }
+    if (documentByteCount.present) {
+      map['document_byte_count'] = Variable<int>(documentByteCount.value);
+    }
+    if (documentStoragePath.present) {
+      map['document_storage_path'] = Variable<String>(
+        documentStoragePath.value,
+      );
+    }
+    if (documentFileSyncStatus.present) {
+      map['document_file_sync_status'] = Variable<String>(
+        documentFileSyncStatus.value,
+      );
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -641,6 +1446,16 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
   @override
   String toString() {
     return (StringBuffer('DoctorProfilesCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('doctorName: $doctorName, ')
           ..write('specialization: $specialization, ')
@@ -651,6 +1466,11 @@ class DoctorProfilesCompanion extends UpdateCompanion<DoctorProfile> {
           ..write('signature: $signature, ')
           ..write('documentPath: $documentPath, ')
           ..write('documentFileName: $documentFileName, ')
+          ..write('documentRelativePath: $documentRelativePath, ')
+          ..write('documentChecksum: $documentChecksum, ')
+          ..write('documentByteCount: $documentByteCount, ')
+          ..write('documentStoragePath: $documentStoragePath, ')
+          ..write('documentFileSyncStatus: $documentFileSyncStatus, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -662,6 +1482,120 @@ class $PatientsTable extends Patients with TableInfo<$PatientsTable, Patient> {
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $PatientsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -755,6 +1689,16 @@ class $PatientsTable extends Patients with TableInfo<$PatientsTable, Patient> {
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     name,
     phoneNumber,
@@ -777,6 +1721,78 @@ class $PatientsTable extends Patients with TableInfo<$PatientsTable, Patient> {
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -850,6 +1866,46 @@ class $PatientsTable extends Patients with TableInfo<$PatientsTable, Patient> {
   Patient map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Patient(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -896,6 +1952,38 @@ class $PatientsTable extends Patients with TableInfo<$PatientsTable, Patient> {
 }
 
 class Patient extends DataClass implements Insertable<Patient> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String name;
   final String? phoneNumber;
@@ -906,6 +1994,16 @@ class Patient extends DataClass implements Insertable<Patient> {
   final String? otherContact;
   final String? address;
   const Patient({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.name,
     this.phoneNumber,
@@ -919,6 +2017,28 @@ class Patient extends DataClass implements Insertable<Patient> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     if (!nullToAbsent || phoneNumber != null) {
@@ -947,6 +2067,28 @@ class Patient extends DataClass implements Insertable<Patient> {
 
   PatientsCompanion toCompanion(bool nullToAbsent) {
     return PatientsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       name: Value(name),
       phoneNumber: phoneNumber == null && nullToAbsent
@@ -977,6 +2119,16 @@ class Patient extends DataClass implements Insertable<Patient> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Patient(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       phoneNumber: serializer.fromJson<String?>(json['phoneNumber']),
@@ -992,6 +2144,16 @@ class Patient extends DataClass implements Insertable<Patient> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'phoneNumber': serializer.toJson<String?>(phoneNumber),
@@ -1005,6 +2167,16 @@ class Patient extends DataClass implements Insertable<Patient> {
   }
 
   Patient copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? name,
     Value<String?> phoneNumber = const Value.absent(),
@@ -1015,6 +2187,18 @@ class Patient extends DataClass implements Insertable<Patient> {
     Value<String?> otherContact = const Value.absent(),
     Value<String?> address = const Value.absent(),
   }) => Patient(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     name: name ?? this.name,
     phoneNumber: phoneNumber.present ? phoneNumber.value : this.phoneNumber,
@@ -1027,6 +2211,28 @@ class Patient extends DataClass implements Insertable<Patient> {
   );
   Patient copyWithCompanion(PatientsCompanion data) {
     return Patient(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       phoneNumber: data.phoneNumber.present
@@ -1050,6 +2256,16 @@ class Patient extends DataClass implements Insertable<Patient> {
   @override
   String toString() {
     return (StringBuffer('Patient(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('phoneNumber: $phoneNumber, ')
@@ -1065,6 +2281,16 @@ class Patient extends DataClass implements Insertable<Patient> {
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     name,
     phoneNumber,
@@ -1079,6 +2305,16 @@ class Patient extends DataClass implements Insertable<Patient> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Patient &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.name == this.name &&
           other.phoneNumber == this.phoneNumber &&
@@ -1091,6 +2327,16 @@ class Patient extends DataClass implements Insertable<Patient> {
 }
 
 class PatientsCompanion extends UpdateCompanion<Patient> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> name;
   final Value<String?> phoneNumber;
@@ -1102,6 +2348,16 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
   final Value<String?> address;
   final Value<int> rowid;
   const PatientsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.phoneNumber = const Value.absent(),
@@ -1114,6 +2370,16 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
     this.rowid = const Value.absent(),
   });
   PatientsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String name,
     this.phoneNumber = const Value.absent(),
@@ -1127,6 +2393,16 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
   }) : id = Value(id),
        name = Value(name);
   static Insertable<Patient> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? phoneNumber,
@@ -1139,6 +2415,16 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (phoneNumber != null) 'phone_number': phoneNumber,
@@ -1153,6 +2439,16 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
   }
 
   PatientsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? name,
     Value<String?>? phoneNumber,
@@ -1165,6 +2461,16 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
     Value<int>? rowid,
   }) {
     return PatientsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       name: name ?? this.name,
       phoneNumber: phoneNumber ?? this.phoneNumber,
@@ -1181,6 +2487,36 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -1217,6 +2553,16 @@ class PatientsCompanion extends UpdateCompanion<Patient> {
   @override
   String toString() {
     return (StringBuffer('PatientsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('phoneNumber: $phoneNumber, ')
@@ -1242,6 +2588,120 @@ class $PreviousMedicalInformationsTable extends PreviousMedicalInformations
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $PreviousMedicalInformationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -1307,6 +2767,16 @@ class $PreviousMedicalInformationsTable extends PreviousMedicalInformations
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     title,
@@ -1326,6 +2796,78 @@ class $PreviousMedicalInformationsTable extends PreviousMedicalInformations
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -1385,6 +2927,46 @@ class $PreviousMedicalInformationsTable extends PreviousMedicalInformations
   }) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PreviousMedicalInformation(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -1420,6 +3002,38 @@ class $PreviousMedicalInformationsTable extends PreviousMedicalInformations
 
 class PreviousMedicalInformation extends DataClass
     implements Insertable<PreviousMedicalInformation> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String patientId;
   final String title;
@@ -1427,6 +3041,16 @@ class PreviousMedicalInformation extends DataClass
   final String? source;
   final DateTime? dateOrPeriod;
   const PreviousMedicalInformation({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.patientId,
     required this.title,
@@ -1437,6 +3061,28 @@ class PreviousMedicalInformation extends DataClass
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['patient_id'] = Variable<String>(patientId);
     map['title'] = Variable<String>(title);
@@ -1452,6 +3098,28 @@ class PreviousMedicalInformation extends DataClass
 
   PreviousMedicalInformationsCompanion toCompanion(bool nullToAbsent) {
     return PreviousMedicalInformationsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       patientId: Value(patientId),
       title: Value(title),
@@ -1471,6 +3139,16 @@ class PreviousMedicalInformation extends DataClass
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PreviousMedicalInformation(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       patientId: serializer.fromJson<String>(json['patientId']),
       title: serializer.fromJson<String>(json['title']),
@@ -1483,6 +3161,16 @@ class PreviousMedicalInformation extends DataClass
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'patientId': serializer.toJson<String>(patientId),
       'title': serializer.toJson<String>(title),
@@ -1493,6 +3181,16 @@ class PreviousMedicalInformation extends DataClass
   }
 
   PreviousMedicalInformation copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? patientId,
     String? title,
@@ -1500,6 +3198,18 @@ class PreviousMedicalInformation extends DataClass
     Value<String?> source = const Value.absent(),
     Value<DateTime?> dateOrPeriod = const Value.absent(),
   }) => PreviousMedicalInformation(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
     title: title ?? this.title,
@@ -1511,6 +3221,28 @@ class PreviousMedicalInformation extends DataClass
     PreviousMedicalInformationsCompanion data,
   ) {
     return PreviousMedicalInformation(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       patientId: data.patientId.present ? data.patientId.value : this.patientId,
       title: data.title.present ? data.title.value : this.title,
@@ -1527,6 +3259,16 @@ class PreviousMedicalInformation extends DataClass
   @override
   String toString() {
     return (StringBuffer('PreviousMedicalInformation(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('title: $title, ')
@@ -1538,12 +3280,38 @@ class PreviousMedicalInformation extends DataClass
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, patientId, title, description, source, dateOrPeriod);
+  int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
+    id,
+    patientId,
+    title,
+    description,
+    source,
+    dateOrPeriod,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is PreviousMedicalInformation &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.patientId == this.patientId &&
           other.title == this.title &&
@@ -1554,6 +3322,16 @@ class PreviousMedicalInformation extends DataClass
 
 class PreviousMedicalInformationsCompanion
     extends UpdateCompanion<PreviousMedicalInformation> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> patientId;
   final Value<String> title;
@@ -1562,6 +3340,16 @@ class PreviousMedicalInformationsCompanion
   final Value<DateTime?> dateOrPeriod;
   final Value<int> rowid;
   const PreviousMedicalInformationsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.patientId = const Value.absent(),
     this.title = const Value.absent(),
@@ -1571,6 +3359,16 @@ class PreviousMedicalInformationsCompanion
     this.rowid = const Value.absent(),
   });
   PreviousMedicalInformationsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String patientId,
     required String title,
@@ -1583,6 +3381,16 @@ class PreviousMedicalInformationsCompanion
        title = Value(title),
        description = Value(description);
   static Insertable<PreviousMedicalInformation> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? patientId,
     Expression<String>? title,
@@ -1592,6 +3400,16 @@ class PreviousMedicalInformationsCompanion
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (patientId != null) 'patient_id': patientId,
       if (title != null) 'title': title,
@@ -1603,6 +3421,16 @@ class PreviousMedicalInformationsCompanion
   }
 
   PreviousMedicalInformationsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? patientId,
     Value<String>? title,
@@ -1612,6 +3440,16 @@ class PreviousMedicalInformationsCompanion
     Value<int>? rowid,
   }) {
     return PreviousMedicalInformationsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       patientId: patientId ?? this.patientId,
       title: title ?? this.title,
@@ -1625,6 +3463,36 @@ class PreviousMedicalInformationsCompanion
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -1652,6 +3520,16 @@ class PreviousMedicalInformationsCompanion
   @override
   String toString() {
     return (StringBuffer('PreviousMedicalInformationsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('title: $title, ')
@@ -1670,6 +3548,120 @@ class $PreviousMedicationsTable extends PreviousMedications
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $PreviousMedicationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -1758,6 +3750,16 @@ class $PreviousMedicationsTable extends PreviousMedications
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     medicineName,
@@ -1779,6 +3781,78 @@ class $PreviousMedicationsTable extends PreviousMedications
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -1848,6 +3922,46 @@ class $PreviousMedicationsTable extends PreviousMedications
   PreviousMedication map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PreviousMedication(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -1891,6 +4005,38 @@ class $PreviousMedicationsTable extends PreviousMedications
 
 class PreviousMedication extends DataClass
     implements Insertable<PreviousMedication> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String patientId;
   final String medicineName;
@@ -1900,6 +4046,16 @@ class PreviousMedication extends DataClass
   final String? source;
   final DateTime? dateOrPeriod;
   const PreviousMedication({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.patientId,
     required this.medicineName,
@@ -1912,6 +4068,28 @@ class PreviousMedication extends DataClass
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['patient_id'] = Variable<String>(patientId);
     map['medicine_name'] = Variable<String>(medicineName);
@@ -1935,6 +4113,28 @@ class PreviousMedication extends DataClass
 
   PreviousMedicationsCompanion toCompanion(bool nullToAbsent) {
     return PreviousMedicationsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       patientId: Value(patientId),
       medicineName: Value(medicineName),
@@ -1962,6 +4162,16 @@ class PreviousMedication extends DataClass
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PreviousMedication(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       patientId: serializer.fromJson<String>(json['patientId']),
       medicineName: serializer.fromJson<String>(json['medicineName']),
@@ -1978,6 +4188,16 @@ class PreviousMedication extends DataClass
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'patientId': serializer.toJson<String>(patientId),
       'medicineName': serializer.toJson<String>(medicineName),
@@ -1990,6 +4210,16 @@ class PreviousMedication extends DataClass
   }
 
   PreviousMedication copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? patientId,
     String? medicineName,
@@ -1999,6 +4229,18 @@ class PreviousMedication extends DataClass
     Value<String?> source = const Value.absent(),
     Value<DateTime?> dateOrPeriod = const Value.absent(),
   }) => PreviousMedication(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
     medicineName: medicineName ?? this.medicineName,
@@ -2012,6 +4254,28 @@ class PreviousMedication extends DataClass
   );
   PreviousMedication copyWithCompanion(PreviousMedicationsCompanion data) {
     return PreviousMedication(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       patientId: data.patientId.present ? data.patientId.value : this.patientId,
       medicineName: data.medicineName.present
@@ -2032,6 +4296,16 @@ class PreviousMedication extends DataClass
   @override
   String toString() {
     return (StringBuffer('PreviousMedication(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('medicineName: $medicineName, ')
@@ -2046,6 +4320,16 @@ class PreviousMedication extends DataClass
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     medicineName,
@@ -2059,6 +4343,16 @@ class PreviousMedication extends DataClass
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is PreviousMedication &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.patientId == this.patientId &&
           other.medicineName == this.medicineName &&
@@ -2070,6 +4364,16 @@ class PreviousMedication extends DataClass
 }
 
 class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> patientId;
   final Value<String> medicineName;
@@ -2080,6 +4384,16 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
   final Value<DateTime?> dateOrPeriod;
   final Value<int> rowid;
   const PreviousMedicationsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.patientId = const Value.absent(),
     this.medicineName = const Value.absent(),
@@ -2091,6 +4405,16 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
     this.rowid = const Value.absent(),
   });
   PreviousMedicationsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String patientId,
     required String medicineName,
@@ -2104,6 +4428,16 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
        patientId = Value(patientId),
        medicineName = Value(medicineName);
   static Insertable<PreviousMedication> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? patientId,
     Expression<String>? medicineName,
@@ -2115,6 +4449,16 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (patientId != null) 'patient_id': patientId,
       if (medicineName != null) 'medicine_name': medicineName,
@@ -2128,6 +4472,16 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
   }
 
   PreviousMedicationsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? patientId,
     Value<String>? medicineName,
@@ -2139,6 +4493,16 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
     Value<int>? rowid,
   }) {
     return PreviousMedicationsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       patientId: patientId ?? this.patientId,
       medicineName: medicineName ?? this.medicineName,
@@ -2154,6 +4518,36 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -2187,6 +4581,16 @@ class PreviousMedicationsCompanion extends UpdateCompanion<PreviousMedication> {
   @override
   String toString() {
     return (StringBuffer('PreviousMedicationsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('medicineName: $medicineName, ')
@@ -2207,6 +4611,120 @@ class $PreviousTestResultsTable extends PreviousTestResults
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $PreviousTestResultsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -2298,6 +4816,16 @@ class $PreviousTestResultsTable extends PreviousTestResults
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     testName,
@@ -2319,6 +4847,78 @@ class $PreviousTestResultsTable extends PreviousTestResults
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -2385,6 +4985,46 @@ class $PreviousTestResultsTable extends PreviousTestResults
   PreviousTestResult map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return PreviousTestResult(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -2428,6 +5068,38 @@ class $PreviousTestResultsTable extends PreviousTestResults
 
 class PreviousTestResult extends DataClass
     implements Insertable<PreviousTestResult> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String patientId;
   final String testName;
@@ -2437,6 +5109,16 @@ class PreviousTestResult extends DataClass
   final String? summary;
   final String? keyFindings;
   const PreviousTestResult({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.patientId,
     required this.testName,
@@ -2449,6 +5131,28 @@ class PreviousTestResult extends DataClass
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['patient_id'] = Variable<String>(patientId);
     map['test_name'] = Variable<String>(testName);
@@ -2472,6 +5176,28 @@ class PreviousTestResult extends DataClass
 
   PreviousTestResultsCompanion toCompanion(bool nullToAbsent) {
     return PreviousTestResultsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       patientId: Value(patientId),
       testName: Value(testName),
@@ -2499,6 +5225,16 @@ class PreviousTestResult extends DataClass
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return PreviousTestResult(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       patientId: serializer.fromJson<String>(json['patientId']),
       testName: serializer.fromJson<String>(json['testName']),
@@ -2513,6 +5249,16 @@ class PreviousTestResult extends DataClass
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'patientId': serializer.toJson<String>(patientId),
       'testName': serializer.toJson<String>(testName),
@@ -2525,6 +5271,16 @@ class PreviousTestResult extends DataClass
   }
 
   PreviousTestResult copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? patientId,
     String? testName,
@@ -2534,6 +5290,18 @@ class PreviousTestResult extends DataClass
     Value<String?> summary = const Value.absent(),
     Value<String?> keyFindings = const Value.absent(),
   }) => PreviousTestResult(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
     testName: testName ?? this.testName,
@@ -2547,6 +5315,28 @@ class PreviousTestResult extends DataClass
   );
   PreviousTestResult copyWithCompanion(PreviousTestResultsCompanion data) {
     return PreviousTestResult(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       patientId: data.patientId.present ? data.patientId.value : this.patientId,
       testName: data.testName.present ? data.testName.value : this.testName,
@@ -2565,6 +5355,16 @@ class PreviousTestResult extends DataClass
   @override
   String toString() {
     return (StringBuffer('PreviousTestResult(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('testName: $testName, ')
@@ -2579,6 +5379,16 @@ class PreviousTestResult extends DataClass
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     testName,
@@ -2592,6 +5402,16 @@ class PreviousTestResult extends DataClass
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is PreviousTestResult &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.patientId == this.patientId &&
           other.testName == this.testName &&
@@ -2603,6 +5423,16 @@ class PreviousTestResult extends DataClass
 }
 
 class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> patientId;
   final Value<String> testName;
@@ -2613,6 +5443,16 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
   final Value<String?> keyFindings;
   final Value<int> rowid;
   const PreviousTestResultsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.patientId = const Value.absent(),
     this.testName = const Value.absent(),
@@ -2624,6 +5464,16 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
     this.rowid = const Value.absent(),
   });
   PreviousTestResultsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String patientId,
     required String testName,
@@ -2637,6 +5487,16 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
        patientId = Value(patientId),
        testName = Value(testName);
   static Insertable<PreviousTestResult> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? patientId,
     Expression<String>? testName,
@@ -2648,6 +5508,16 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (patientId != null) 'patient_id': patientId,
       if (testName != null) 'test_name': testName,
@@ -2661,6 +5531,16 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
   }
 
   PreviousTestResultsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? patientId,
     Value<String>? testName,
@@ -2672,6 +5552,16 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
     Value<int>? rowid,
   }) {
     return PreviousTestResultsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       patientId: patientId ?? this.patientId,
       testName: testName ?? this.testName,
@@ -2687,6 +5577,36 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -2720,6 +5640,16 @@ class PreviousTestResultsCompanion extends UpdateCompanion<PreviousTestResult> {
   @override
   String toString() {
     return (StringBuffer('PreviousTestResultsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('testName: $testName, ')
@@ -2740,6 +5670,120 @@ class $MedicalDocumentsTable extends MedicalDocuments
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $MedicalDocumentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -2931,8 +5975,53 @@ class $MedicalDocumentsTable extends MedicalDocuments
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _relativePathMeta = const VerificationMeta(
+    'relativePath',
+  );
+  @override
+  late final GeneratedColumn<String> relativePath = GeneratedColumn<String>(
+    'relative_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _storageObjectPathMeta = const VerificationMeta(
+    'storageObjectPath',
+  );
+  @override
+  late final GeneratedColumn<String> storageObjectPath =
+      GeneratedColumn<String>(
+        'storage_object_path',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _fileSyncStatusMeta = const VerificationMeta(
+    'fileSyncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> fileSyncStatus = GeneratedColumn<String>(
+    'file_sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('LOCAL_ONLY'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     originalName,
@@ -2951,6 +6040,9 @@ class $MedicalDocumentsTable extends MedicalDocuments
     notes,
     failure,
     verifiedAt,
+    relativePath,
+    storageObjectPath,
+    fileSyncStatus,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -2964,6 +6056,78 @@ class $MedicalDocumentsTable extends MedicalDocuments
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -3103,6 +6267,33 @@ class $MedicalDocumentsTable extends MedicalDocuments
         verifiedAt.isAcceptableOrUnknown(data['verified_at']!, _verifiedAtMeta),
       );
     }
+    if (data.containsKey('relative_path')) {
+      context.handle(
+        _relativePathMeta,
+        relativePath.isAcceptableOrUnknown(
+          data['relative_path']!,
+          _relativePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('storage_object_path')) {
+      context.handle(
+        _storageObjectPathMeta,
+        storageObjectPath.isAcceptableOrUnknown(
+          data['storage_object_path']!,
+          _storageObjectPathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('file_sync_status')) {
+      context.handle(
+        _fileSyncStatusMeta,
+        fileSyncStatus.isAcceptableOrUnknown(
+          data['file_sync_status']!,
+          _fileSyncStatusMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -3116,6 +6307,46 @@ class $MedicalDocumentsTable extends MedicalDocuments
   MedicalDocument map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MedicalDocument(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3188,6 +6419,18 @@ class $MedicalDocumentsTable extends MedicalDocuments
         DriftSqlType.dateTime,
         data['${effectivePrefix}verified_at'],
       ),
+      relativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}relative_path'],
+      ),
+      storageObjectPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}storage_object_path'],
+      ),
+      fileSyncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_sync_status'],
+      )!,
     );
   }
 
@@ -3198,6 +6441,38 @@ class $MedicalDocumentsTable extends MedicalDocuments
 }
 
 class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String patientId;
   final String originalName;
@@ -3216,7 +6491,20 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
   final String? notes;
   final String? failure;
   final DateTime? verifiedAt;
+  final String? relativePath;
+  final String? storageObjectPath;
+  final String fileSyncStatus;
   const MedicalDocument({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.patientId,
     required this.originalName,
@@ -3235,10 +6523,35 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
     this.notes,
     this.failure,
     this.verifiedAt,
+    this.relativePath,
+    this.storageObjectPath,
+    required this.fileSyncStatus,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['patient_id'] = Variable<String>(patientId);
     map['original_name'] = Variable<String>(originalName);
@@ -3271,11 +6584,40 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
     if (!nullToAbsent || verifiedAt != null) {
       map['verified_at'] = Variable<DateTime>(verifiedAt);
     }
+    if (!nullToAbsent || relativePath != null) {
+      map['relative_path'] = Variable<String>(relativePath);
+    }
+    if (!nullToAbsent || storageObjectPath != null) {
+      map['storage_object_path'] = Variable<String>(storageObjectPath);
+    }
+    map['file_sync_status'] = Variable<String>(fileSyncStatus);
     return map;
   }
 
   MedicalDocumentsCompanion toCompanion(bool nullToAbsent) {
     return MedicalDocumentsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       patientId: Value(patientId),
       originalName: Value(originalName),
@@ -3308,6 +6650,13 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
       verifiedAt: verifiedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(verifiedAt),
+      relativePath: relativePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(relativePath),
+      storageObjectPath: storageObjectPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storageObjectPath),
+      fileSyncStatus: Value(fileSyncStatus),
     );
   }
 
@@ -3317,6 +6666,16 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MedicalDocument(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       patientId: serializer.fromJson<String>(json['patientId']),
       originalName: serializer.fromJson<String>(json['originalName']),
@@ -3335,12 +6694,27 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
       notes: serializer.fromJson<String?>(json['notes']),
       failure: serializer.fromJson<String?>(json['failure']),
       verifiedAt: serializer.fromJson<DateTime?>(json['verifiedAt']),
+      relativePath: serializer.fromJson<String?>(json['relativePath']),
+      storageObjectPath: serializer.fromJson<String?>(
+        json['storageObjectPath'],
+      ),
+      fileSyncStatus: serializer.fromJson<String>(json['fileSyncStatus']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'patientId': serializer.toJson<String>(patientId),
       'originalName': serializer.toJson<String>(originalName),
@@ -3359,10 +6733,23 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
       'notes': serializer.toJson<String?>(notes),
       'failure': serializer.toJson<String?>(failure),
       'verifiedAt': serializer.toJson<DateTime?>(verifiedAt),
+      'relativePath': serializer.toJson<String?>(relativePath),
+      'storageObjectPath': serializer.toJson<String?>(storageObjectPath),
+      'fileSyncStatus': serializer.toJson<String>(fileSyncStatus),
     };
   }
 
   MedicalDocument copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? patientId,
     String? originalName,
@@ -3381,7 +6768,22 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
     Value<String?> notes = const Value.absent(),
     Value<String?> failure = const Value.absent(),
     Value<DateTime?> verifiedAt = const Value.absent(),
+    Value<String?> relativePath = const Value.absent(),
+    Value<String?> storageObjectPath = const Value.absent(),
+    String? fileSyncStatus,
   }) => MedicalDocument(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
     originalName: originalName ?? this.originalName,
@@ -3402,9 +6804,36 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
     notes: notes.present ? notes.value : this.notes,
     failure: failure.present ? failure.value : this.failure,
     verifiedAt: verifiedAt.present ? verifiedAt.value : this.verifiedAt,
+    relativePath: relativePath.present ? relativePath.value : this.relativePath,
+    storageObjectPath: storageObjectPath.present
+        ? storageObjectPath.value
+        : this.storageObjectPath,
+    fileSyncStatus: fileSyncStatus ?? this.fileSyncStatus,
   );
   MedicalDocument copyWithCompanion(MedicalDocumentsCompanion data) {
     return MedicalDocument(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       patientId: data.patientId.present ? data.patientId.value : this.patientId,
       originalName: data.originalName.present
@@ -3435,12 +6864,31 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
       verifiedAt: data.verifiedAt.present
           ? data.verifiedAt.value
           : this.verifiedAt,
+      relativePath: data.relativePath.present
+          ? data.relativePath.value
+          : this.relativePath,
+      storageObjectPath: data.storageObjectPath.present
+          ? data.storageObjectPath.value
+          : this.storageObjectPath,
+      fileSyncStatus: data.fileSyncStatus.present
+          ? data.fileSyncStatus.value
+          : this.fileSyncStatus,
     );
   }
 
   @override
   String toString() {
     return (StringBuffer('MedicalDocument(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('originalName: $originalName, ')
@@ -3458,13 +6906,26 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
           ..write('reviewedJson: $reviewedJson, ')
           ..write('notes: $notes, ')
           ..write('failure: $failure, ')
-          ..write('verifiedAt: $verifiedAt')
+          ..write('verifiedAt: $verifiedAt, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('storageObjectPath: $storageObjectPath, ')
+          ..write('fileSyncStatus: $fileSyncStatus')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     originalName,
@@ -3483,11 +6944,24 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
     notes,
     failure,
     verifiedAt,
-  );
+    relativePath,
+    storageObjectPath,
+    fileSyncStatus,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is MedicalDocument &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.patientId == this.patientId &&
           other.originalName == this.originalName &&
@@ -3505,10 +6979,23 @@ class MedicalDocument extends DataClass implements Insertable<MedicalDocument> {
           other.reviewedJson == this.reviewedJson &&
           other.notes == this.notes &&
           other.failure == this.failure &&
-          other.verifiedAt == this.verifiedAt);
+          other.verifiedAt == this.verifiedAt &&
+          other.relativePath == this.relativePath &&
+          other.storageObjectPath == this.storageObjectPath &&
+          other.fileSyncStatus == this.fileSyncStatus);
 }
 
 class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> patientId;
   final Value<String> originalName;
@@ -3527,8 +7014,21 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
   final Value<String?> notes;
   final Value<String?> failure;
   final Value<DateTime?> verifiedAt;
+  final Value<String?> relativePath;
+  final Value<String?> storageObjectPath;
+  final Value<String> fileSyncStatus;
   final Value<int> rowid;
   const MedicalDocumentsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.patientId = const Value.absent(),
     this.originalName = const Value.absent(),
@@ -3547,9 +7047,22 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
     this.notes = const Value.absent(),
     this.failure = const Value.absent(),
     this.verifiedAt = const Value.absent(),
+    this.relativePath = const Value.absent(),
+    this.storageObjectPath = const Value.absent(),
+    this.fileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MedicalDocumentsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String patientId,
     required String originalName,
@@ -3568,6 +7081,9 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
     this.notes = const Value.absent(),
     this.failure = const Value.absent(),
     this.verifiedAt = const Value.absent(),
+    this.relativePath = const Value.absent(),
+    this.storageObjectPath = const Value.absent(),
+    this.fileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        patientId = Value(patientId),
@@ -3581,6 +7097,16 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
        category = Value(category),
        status = Value(status);
   static Insertable<MedicalDocument> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? patientId,
     Expression<String>? originalName,
@@ -3599,9 +7125,22 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
     Expression<String>? notes,
     Expression<String>? failure,
     Expression<DateTime>? verifiedAt,
+    Expression<String>? relativePath,
+    Expression<String>? storageObjectPath,
+    Expression<String>? fileSyncStatus,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (patientId != null) 'patient_id': patientId,
       if (originalName != null) 'original_name': originalName,
@@ -3620,11 +7159,24 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
       if (notes != null) 'notes': notes,
       if (failure != null) 'failure': failure,
       if (verifiedAt != null) 'verified_at': verifiedAt,
+      if (relativePath != null) 'relative_path': relativePath,
+      if (storageObjectPath != null) 'storage_object_path': storageObjectPath,
+      if (fileSyncStatus != null) 'file_sync_status': fileSyncStatus,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   MedicalDocumentsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? patientId,
     Value<String>? originalName,
@@ -3643,9 +7195,22 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
     Value<String?>? notes,
     Value<String?>? failure,
     Value<DateTime?>? verifiedAt,
+    Value<String?>? relativePath,
+    Value<String?>? storageObjectPath,
+    Value<String>? fileSyncStatus,
     Value<int>? rowid,
   }) {
     return MedicalDocumentsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       patientId: patientId ?? this.patientId,
       originalName: originalName ?? this.originalName,
@@ -3664,6 +7229,9 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
       notes: notes ?? this.notes,
       failure: failure ?? this.failure,
       verifiedAt: verifiedAt ?? this.verifiedAt,
+      relativePath: relativePath ?? this.relativePath,
+      storageObjectPath: storageObjectPath ?? this.storageObjectPath,
+      fileSyncStatus: fileSyncStatus ?? this.fileSyncStatus,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -3671,6 +7239,36 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -3725,6 +7323,15 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
     if (verifiedAt.present) {
       map['verified_at'] = Variable<DateTime>(verifiedAt.value);
     }
+    if (relativePath.present) {
+      map['relative_path'] = Variable<String>(relativePath.value);
+    }
+    if (storageObjectPath.present) {
+      map['storage_object_path'] = Variable<String>(storageObjectPath.value);
+    }
+    if (fileSyncStatus.present) {
+      map['file_sync_status'] = Variable<String>(fileSyncStatus.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -3734,6 +7341,16 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
   @override
   String toString() {
     return (StringBuffer('MedicalDocumentsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('originalName: $originalName, ')
@@ -3752,6 +7369,9 @@ class MedicalDocumentsCompanion extends UpdateCompanion<MedicalDocument> {
           ..write('notes: $notes, ')
           ..write('failure: $failure, ')
           ..write('verifiedAt: $verifiedAt, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('storageObjectPath: $storageObjectPath, ')
+          ..write('fileSyncStatus: $fileSyncStatus, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -3764,6 +7384,120 @@ class $ExaminationsTable extends Examinations
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $ExaminationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -3844,6 +7578,16 @@ class $ExaminationsTable extends Examinations
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     examinationType,
@@ -3864,6 +7608,78 @@ class $ExaminationsTable extends Examinations
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -3936,6 +7752,46 @@ class $ExaminationsTable extends Examinations
   Examination map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return Examination(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3974,6 +7830,38 @@ class $ExaminationsTable extends Examinations
 }
 
 class Examination extends DataClass implements Insertable<Examination> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String patientId;
   final String examinationType;
@@ -3982,6 +7870,16 @@ class Examination extends DataClass implements Insertable<Examination> {
   final String previousDataRange;
   final String status;
   const Examination({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.patientId,
     required this.examinationType,
@@ -3993,6 +7891,28 @@ class Examination extends DataClass implements Insertable<Examination> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['patient_id'] = Variable<String>(patientId);
     map['examination_type'] = Variable<String>(examinationType);
@@ -4007,6 +7927,28 @@ class Examination extends DataClass implements Insertable<Examination> {
 
   ExaminationsCompanion toCompanion(bool nullToAbsent) {
     return ExaminationsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       patientId: Value(patientId),
       examinationType: Value(examinationType),
@@ -4025,6 +7967,16 @@ class Examination extends DataClass implements Insertable<Examination> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return Examination(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       patientId: serializer.fromJson<String>(json['patientId']),
       examinationType: serializer.fromJson<String>(json['examinationType']),
@@ -4038,6 +7990,16 @@ class Examination extends DataClass implements Insertable<Examination> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'patientId': serializer.toJson<String>(patientId),
       'examinationType': serializer.toJson<String>(examinationType),
@@ -4049,6 +8011,16 @@ class Examination extends DataClass implements Insertable<Examination> {
   }
 
   Examination copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? patientId,
     String? examinationType,
@@ -4057,6 +8029,18 @@ class Examination extends DataClass implements Insertable<Examination> {
     String? previousDataRange,
     String? status,
   }) => Examination(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     patientId: patientId ?? this.patientId,
     examinationType: examinationType ?? this.examinationType,
@@ -4067,6 +8051,28 @@ class Examination extends DataClass implements Insertable<Examination> {
   );
   Examination copyWithCompanion(ExaminationsCompanion data) {
     return Examination(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       patientId: data.patientId.present ? data.patientId.value : this.patientId,
       examinationType: data.examinationType.present
@@ -4088,6 +8094,16 @@ class Examination extends DataClass implements Insertable<Examination> {
   @override
   String toString() {
     return (StringBuffer('Examination(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('examinationType: $examinationType, ')
@@ -4101,6 +8117,16 @@ class Examination extends DataClass implements Insertable<Examination> {
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     patientId,
     examinationType,
@@ -4113,6 +8139,16 @@ class Examination extends DataClass implements Insertable<Examination> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is Examination &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.patientId == this.patientId &&
           other.examinationType == this.examinationType &&
@@ -4123,6 +8159,16 @@ class Examination extends DataClass implements Insertable<Examination> {
 }
 
 class ExaminationsCompanion extends UpdateCompanion<Examination> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> patientId;
   final Value<String> examinationType;
@@ -4132,6 +8178,16 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
   final Value<String> status;
   final Value<int> rowid;
   const ExaminationsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.patientId = const Value.absent(),
     this.examinationType = const Value.absent(),
@@ -4142,6 +8198,16 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
     this.rowid = const Value.absent(),
   });
   ExaminationsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String patientId,
     required String examinationType,
@@ -4157,6 +8223,16 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
        previousDataRange = Value(previousDataRange),
        status = Value(status);
   static Insertable<Examination> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? patientId,
     Expression<String>? examinationType,
@@ -4167,6 +8243,16 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (patientId != null) 'patient_id': patientId,
       if (examinationType != null) 'examination_type': examinationType,
@@ -4179,6 +8265,16 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
   }
 
   ExaminationsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? patientId,
     Value<String>? examinationType,
@@ -4189,6 +8285,16 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
     Value<int>? rowid,
   }) {
     return ExaminationsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       patientId: patientId ?? this.patientId,
       examinationType: examinationType ?? this.examinationType,
@@ -4203,6 +8309,36 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -4233,6 +8369,16 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
   @override
   String toString() {
     return (StringBuffer('ExaminationsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('patientId: $patientId, ')
           ..write('examinationType: $examinationType, ')
@@ -4246,12 +8392,1142 @@ class ExaminationsCompanion extends UpdateCompanion<Examination> {
   }
 }
 
+class $ExaminationAmendmentsTable extends ExaminationAmendments
+    with TableInfo<$ExaminationAmendmentsTable, ExaminationAmendment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExaminationAmendmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _examinationIdMeta = const VerificationMeta(
+    'examinationId',
+  );
+  @override
+  late final GeneratedColumn<String> examinationId = GeneratedColumn<String>(
+    'examination_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES examinations (id)',
+    ),
+  );
+  static const VerificationMeta _authorDoctorIdMeta = const VerificationMeta(
+    'authorDoctorId',
+  );
+  @override
+  late final GeneratedColumn<String> authorDoctorId = GeneratedColumn<String>(
+    'author_doctor_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES doctor_profiles (id)',
+    ),
+  );
+  static const VerificationMeta _amendmentTypeMeta = const VerificationMeta(
+    'amendmentType',
+  );
+  @override
+  late final GeneratedColumn<String> amendmentType = GeneratedColumn<String>(
+    'amendment_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _reasonMeta = const VerificationMeta('reason');
+  @override
+  late final GeneratedColumn<String> reason = GeneratedColumn<String>(
+    'reason',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _contentMeta = const VerificationMeta(
+    'content',
+  );
+  @override
+  late final GeneratedColumn<String> content = GeneratedColumn<String>(
+    'content',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _authoredAtMeta = const VerificationMeta(
+    'authoredAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> authoredAt = GeneratedColumn<DateTime>(
+    'authored_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
+    id,
+    examinationId,
+    authorDoctorId,
+    amendmentType,
+    reason,
+    content,
+    authoredAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'examination_amendments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExaminationAmendment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('examination_id')) {
+      context.handle(
+        _examinationIdMeta,
+        examinationId.isAcceptableOrUnknown(
+          data['examination_id']!,
+          _examinationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_examinationIdMeta);
+    }
+    if (data.containsKey('author_doctor_id')) {
+      context.handle(
+        _authorDoctorIdMeta,
+        authorDoctorId.isAcceptableOrUnknown(
+          data['author_doctor_id']!,
+          _authorDoctorIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('amendment_type')) {
+      context.handle(
+        _amendmentTypeMeta,
+        amendmentType.isAcceptableOrUnknown(
+          data['amendment_type']!,
+          _amendmentTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amendmentTypeMeta);
+    }
+    if (data.containsKey('reason')) {
+      context.handle(
+        _reasonMeta,
+        reason.isAcceptableOrUnknown(data['reason']!, _reasonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_reasonMeta);
+    }
+    if (data.containsKey('content')) {
+      context.handle(
+        _contentMeta,
+        content.isAcceptableOrUnknown(data['content']!, _contentMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_contentMeta);
+    }
+    if (data.containsKey('authored_at')) {
+      context.handle(
+        _authoredAtMeta,
+        authoredAt.isAcceptableOrUnknown(data['authored_at']!, _authoredAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_authoredAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExaminationAmendment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExaminationAmendment(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      examinationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}examination_id'],
+      )!,
+      authorDoctorId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}author_doctor_id'],
+      ),
+      amendmentType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}amendment_type'],
+      )!,
+      reason: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reason'],
+      )!,
+      content: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content'],
+      )!,
+      authoredAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}authored_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ExaminationAmendmentsTable createAlias(String alias) {
+    return $ExaminationAmendmentsTable(attachedDatabase, alias);
+  }
+}
+
+class ExaminationAmendment extends DataClass
+    implements Insertable<ExaminationAmendment> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
+  final String id;
+  final String examinationId;
+  final String? authorDoctorId;
+  final String amendmentType;
+  final String reason;
+  final String content;
+  final DateTime authoredAt;
+  const ExaminationAmendment({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
+    required this.id,
+    required this.examinationId,
+    this.authorDoctorId,
+    required this.amendmentType,
+    required this.reason,
+    required this.content,
+    required this.authoredAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
+    map['id'] = Variable<String>(id);
+    map['examination_id'] = Variable<String>(examinationId);
+    if (!nullToAbsent || authorDoctorId != null) {
+      map['author_doctor_id'] = Variable<String>(authorDoctorId);
+    }
+    map['amendment_type'] = Variable<String>(amendmentType);
+    map['reason'] = Variable<String>(reason);
+    map['content'] = Variable<String>(content);
+    map['authored_at'] = Variable<DateTime>(authoredAt);
+    return map;
+  }
+
+  ExaminationAmendmentsCompanion toCompanion(bool nullToAbsent) {
+    return ExaminationAmendmentsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
+      id: Value(id),
+      examinationId: Value(examinationId),
+      authorDoctorId: authorDoctorId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(authorDoctorId),
+      amendmentType: Value(amendmentType),
+      reason: Value(reason),
+      content: Value(content),
+      authoredAt: Value(authoredAt),
+    );
+  }
+
+  factory ExaminationAmendment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExaminationAmendment(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
+      id: serializer.fromJson<String>(json['id']),
+      examinationId: serializer.fromJson<String>(json['examinationId']),
+      authorDoctorId: serializer.fromJson<String?>(json['authorDoctorId']),
+      amendmentType: serializer.fromJson<String>(json['amendmentType']),
+      reason: serializer.fromJson<String>(json['reason']),
+      content: serializer.fromJson<String>(json['content']),
+      authoredAt: serializer.fromJson<DateTime>(json['authoredAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
+      'id': serializer.toJson<String>(id),
+      'examinationId': serializer.toJson<String>(examinationId),
+      'authorDoctorId': serializer.toJson<String?>(authorDoctorId),
+      'amendmentType': serializer.toJson<String>(amendmentType),
+      'reason': serializer.toJson<String>(reason),
+      'content': serializer.toJson<String>(content),
+      'authoredAt': serializer.toJson<DateTime>(authoredAt),
+    };
+  }
+
+  ExaminationAmendment copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
+    String? id,
+    String? examinationId,
+    Value<String?> authorDoctorId = const Value.absent(),
+    String? amendmentType,
+    String? reason,
+    String? content,
+    DateTime? authoredAt,
+  }) => ExaminationAmendment(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
+    id: id ?? this.id,
+    examinationId: examinationId ?? this.examinationId,
+    authorDoctorId: authorDoctorId.present
+        ? authorDoctorId.value
+        : this.authorDoctorId,
+    amendmentType: amendmentType ?? this.amendmentType,
+    reason: reason ?? this.reason,
+    content: content ?? this.content,
+    authoredAt: authoredAt ?? this.authoredAt,
+  );
+  ExaminationAmendment copyWithCompanion(ExaminationAmendmentsCompanion data) {
+    return ExaminationAmendment(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
+      id: data.id.present ? data.id.value : this.id,
+      examinationId: data.examinationId.present
+          ? data.examinationId.value
+          : this.examinationId,
+      authorDoctorId: data.authorDoctorId.present
+          ? data.authorDoctorId.value
+          : this.authorDoctorId,
+      amendmentType: data.amendmentType.present
+          ? data.amendmentType.value
+          : this.amendmentType,
+      reason: data.reason.present ? data.reason.value : this.reason,
+      content: data.content.present ? data.content.value : this.content,
+      authoredAt: data.authoredAt.present
+          ? data.authoredAt.value
+          : this.authoredAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExaminationAmendment(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('id: $id, ')
+          ..write('examinationId: $examinationId, ')
+          ..write('authorDoctorId: $authorDoctorId, ')
+          ..write('amendmentType: $amendmentType, ')
+          ..write('reason: $reason, ')
+          ..write('content: $content, ')
+          ..write('authoredAt: $authoredAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
+    id,
+    examinationId,
+    authorDoctorId,
+    amendmentType,
+    reason,
+    content,
+    authoredAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExaminationAmendment &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
+          other.id == this.id &&
+          other.examinationId == this.examinationId &&
+          other.authorDoctorId == this.authorDoctorId &&
+          other.amendmentType == this.amendmentType &&
+          other.reason == this.reason &&
+          other.content == this.content &&
+          other.authoredAt == this.authoredAt);
+}
+
+class ExaminationAmendmentsCompanion
+    extends UpdateCompanion<ExaminationAmendment> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
+  final Value<String> id;
+  final Value<String> examinationId;
+  final Value<String?> authorDoctorId;
+  final Value<String> amendmentType;
+  final Value<String> reason;
+  final Value<String> content;
+  final Value<DateTime> authoredAt;
+  final Value<int> rowid;
+  const ExaminationAmendmentsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    this.id = const Value.absent(),
+    this.examinationId = const Value.absent(),
+    this.authorDoctorId = const Value.absent(),
+    this.amendmentType = const Value.absent(),
+    this.reason = const Value.absent(),
+    this.content = const Value.absent(),
+    this.authoredAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExaminationAmendmentsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
+    required String id,
+    required String examinationId,
+    this.authorDoctorId = const Value.absent(),
+    required String amendmentType,
+    required String reason,
+    required String content,
+    required DateTime authoredAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       examinationId = Value(examinationId),
+       amendmentType = Value(amendmentType),
+       reason = Value(reason),
+       content = Value(content),
+       authoredAt = Value(authoredAt);
+  static Insertable<ExaminationAmendment> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
+    Expression<String>? id,
+    Expression<String>? examinationId,
+    Expression<String>? authorDoctorId,
+    Expression<String>? amendmentType,
+    Expression<String>? reason,
+    Expression<String>? content,
+    Expression<DateTime>? authoredAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
+      if (id != null) 'id': id,
+      if (examinationId != null) 'examination_id': examinationId,
+      if (authorDoctorId != null) 'author_doctor_id': authorDoctorId,
+      if (amendmentType != null) 'amendment_type': amendmentType,
+      if (reason != null) 'reason': reason,
+      if (content != null) 'content': content,
+      if (authoredAt != null) 'authored_at': authoredAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExaminationAmendmentsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
+    Value<String>? id,
+    Value<String>? examinationId,
+    Value<String?>? authorDoctorId,
+    Value<String>? amendmentType,
+    Value<String>? reason,
+    Value<String>? content,
+    Value<DateTime>? authoredAt,
+    Value<int>? rowid,
+  }) {
+    return ExaminationAmendmentsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
+      id: id ?? this.id,
+      examinationId: examinationId ?? this.examinationId,
+      authorDoctorId: authorDoctorId ?? this.authorDoctorId,
+      amendmentType: amendmentType ?? this.amendmentType,
+      reason: reason ?? this.reason,
+      content: content ?? this.content,
+      authoredAt: authoredAt ?? this.authoredAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (examinationId.present) {
+      map['examination_id'] = Variable<String>(examinationId.value);
+    }
+    if (authorDoctorId.present) {
+      map['author_doctor_id'] = Variable<String>(authorDoctorId.value);
+    }
+    if (amendmentType.present) {
+      map['amendment_type'] = Variable<String>(amendmentType.value);
+    }
+    if (reason.present) {
+      map['reason'] = Variable<String>(reason.value);
+    }
+    if (content.present) {
+      map['content'] = Variable<String>(content.value);
+    }
+    if (authoredAt.present) {
+      map['authored_at'] = Variable<DateTime>(authoredAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExaminationAmendmentsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
+          ..write('id: $id, ')
+          ..write('examinationId: $examinationId, ')
+          ..write('authorDoctorId: $authorDoctorId, ')
+          ..write('amendmentType: $amendmentType, ')
+          ..write('reason: $reason, ')
+          ..write('content: $content, ')
+          ..write('authoredAt: $authoredAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $MedicalImagesTable extends MedicalImages
     with TableInfo<$MedicalImagesTable, MedicalImage> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $MedicalImagesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -4330,8 +9606,75 @@ class $MedicalImagesTable extends MedicalImages
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _relativePathMeta = const VerificationMeta(
+    'relativePath',
+  );
+  @override
+  late final GeneratedColumn<String> relativePath = GeneratedColumn<String>(
+    'relative_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _checksumMeta = const VerificationMeta(
+    'checksum',
+  );
+  @override
+  late final GeneratedColumn<String> checksum = GeneratedColumn<String>(
+    'checksum',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _byteCountMeta = const VerificationMeta(
+    'byteCount',
+  );
+  @override
+  late final GeneratedColumn<int> byteCount = GeneratedColumn<int>(
+    'byte_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _storageObjectPathMeta = const VerificationMeta(
+    'storageObjectPath',
+  );
+  @override
+  late final GeneratedColumn<String> storageObjectPath =
+      GeneratedColumn<String>(
+        'storage_object_path',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _fileSyncStatusMeta = const VerificationMeta(
+    'fileSyncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> fileSyncStatus = GeneratedColumn<String>(
+    'file_sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('LOCAL_ONLY'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     filePath,
@@ -4339,6 +9682,11 @@ class $MedicalImagesTable extends MedicalImages
     fileFormat,
     modality,
     clinicalDate,
+    relativePath,
+    checksum,
+    byteCount,
+    storageObjectPath,
+    fileSyncStatus,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4352,6 +9700,78 @@ class $MedicalImagesTable extends MedicalImages
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -4414,6 +9834,45 @@ class $MedicalImagesTable extends MedicalImages
     } else if (isInserting) {
       context.missing(_clinicalDateMeta);
     }
+    if (data.containsKey('relative_path')) {
+      context.handle(
+        _relativePathMeta,
+        relativePath.isAcceptableOrUnknown(
+          data['relative_path']!,
+          _relativePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('checksum')) {
+      context.handle(
+        _checksumMeta,
+        checksum.isAcceptableOrUnknown(data['checksum']!, _checksumMeta),
+      );
+    }
+    if (data.containsKey('byte_count')) {
+      context.handle(
+        _byteCountMeta,
+        byteCount.isAcceptableOrUnknown(data['byte_count']!, _byteCountMeta),
+      );
+    }
+    if (data.containsKey('storage_object_path')) {
+      context.handle(
+        _storageObjectPathMeta,
+        storageObjectPath.isAcceptableOrUnknown(
+          data['storage_object_path']!,
+          _storageObjectPathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('file_sync_status')) {
+      context.handle(
+        _fileSyncStatusMeta,
+        fileSyncStatus.isAcceptableOrUnknown(
+          data['file_sync_status']!,
+          _fileSyncStatusMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -4423,6 +9882,46 @@ class $MedicalImagesTable extends MedicalImages
   MedicalImage map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return MedicalImage(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -4451,6 +9950,26 @@ class $MedicalImagesTable extends MedicalImages
         DriftSqlType.dateTime,
         data['${effectivePrefix}clinical_date'],
       )!,
+      relativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}relative_path'],
+      ),
+      checksum: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}checksum'],
+      ),
+      byteCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}byte_count'],
+      ),
+      storageObjectPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}storage_object_path'],
+      ),
+      fileSyncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_sync_status'],
+      )!,
     );
   }
 
@@ -4461,6 +9980,38 @@ class $MedicalImagesTable extends MedicalImages
 }
 
 class MedicalImage extends DataClass implements Insertable<MedicalImage> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String examinationId;
   final String filePath;
@@ -4468,7 +10019,22 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
   final String fileFormat;
   final String modality;
   final DateTime clinicalDate;
+  final String? relativePath;
+  final String? checksum;
+  final int? byteCount;
+  final String? storageObjectPath;
+  final String fileSyncStatus;
   const MedicalImage({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.examinationId,
     required this.filePath,
@@ -4476,10 +10042,37 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
     required this.fileFormat,
     required this.modality,
     required this.clinicalDate,
+    this.relativePath,
+    this.checksum,
+    this.byteCount,
+    this.storageObjectPath,
+    required this.fileSyncStatus,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['examination_id'] = Variable<String>(examinationId);
     map['file_path'] = Variable<String>(filePath);
@@ -4487,11 +10080,46 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
     map['file_format'] = Variable<String>(fileFormat);
     map['modality'] = Variable<String>(modality);
     map['clinical_date'] = Variable<DateTime>(clinicalDate);
+    if (!nullToAbsent || relativePath != null) {
+      map['relative_path'] = Variable<String>(relativePath);
+    }
+    if (!nullToAbsent || checksum != null) {
+      map['checksum'] = Variable<String>(checksum);
+    }
+    if (!nullToAbsent || byteCount != null) {
+      map['byte_count'] = Variable<int>(byteCount);
+    }
+    if (!nullToAbsent || storageObjectPath != null) {
+      map['storage_object_path'] = Variable<String>(storageObjectPath);
+    }
+    map['file_sync_status'] = Variable<String>(fileSyncStatus);
     return map;
   }
 
   MedicalImagesCompanion toCompanion(bool nullToAbsent) {
     return MedicalImagesCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       examinationId: Value(examinationId),
       filePath: Value(filePath),
@@ -4499,6 +10127,19 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
       fileFormat: Value(fileFormat),
       modality: Value(modality),
       clinicalDate: Value(clinicalDate),
+      relativePath: relativePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(relativePath),
+      checksum: checksum == null && nullToAbsent
+          ? const Value.absent()
+          : Value(checksum),
+      byteCount: byteCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(byteCount),
+      storageObjectPath: storageObjectPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storageObjectPath),
+      fileSyncStatus: Value(fileSyncStatus),
     );
   }
 
@@ -4508,6 +10149,16 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return MedicalImage(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       examinationId: serializer.fromJson<String>(json['examinationId']),
       filePath: serializer.fromJson<String>(json['filePath']),
@@ -4515,12 +10166,29 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
       fileFormat: serializer.fromJson<String>(json['fileFormat']),
       modality: serializer.fromJson<String>(json['modality']),
       clinicalDate: serializer.fromJson<DateTime>(json['clinicalDate']),
+      relativePath: serializer.fromJson<String?>(json['relativePath']),
+      checksum: serializer.fromJson<String?>(json['checksum']),
+      byteCount: serializer.fromJson<int?>(json['byteCount']),
+      storageObjectPath: serializer.fromJson<String?>(
+        json['storageObjectPath'],
+      ),
+      fileSyncStatus: serializer.fromJson<String>(json['fileSyncStatus']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'examinationId': serializer.toJson<String>(examinationId),
       'filePath': serializer.toJson<String>(filePath),
@@ -4528,10 +10196,25 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
       'fileFormat': serializer.toJson<String>(fileFormat),
       'modality': serializer.toJson<String>(modality),
       'clinicalDate': serializer.toJson<DateTime>(clinicalDate),
+      'relativePath': serializer.toJson<String?>(relativePath),
+      'checksum': serializer.toJson<String?>(checksum),
+      'byteCount': serializer.toJson<int?>(byteCount),
+      'storageObjectPath': serializer.toJson<String?>(storageObjectPath),
+      'fileSyncStatus': serializer.toJson<String>(fileSyncStatus),
     };
   }
 
   MedicalImage copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? examinationId,
     String? filePath,
@@ -4539,7 +10222,24 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
     String? fileFormat,
     String? modality,
     DateTime? clinicalDate,
+    Value<String?> relativePath = const Value.absent(),
+    Value<String?> checksum = const Value.absent(),
+    Value<int?> byteCount = const Value.absent(),
+    Value<String?> storageObjectPath = const Value.absent(),
+    String? fileSyncStatus,
   }) => MedicalImage(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     examinationId: examinationId ?? this.examinationId,
     filePath: filePath ?? this.filePath,
@@ -4547,9 +10247,38 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
     fileFormat: fileFormat ?? this.fileFormat,
     modality: modality ?? this.modality,
     clinicalDate: clinicalDate ?? this.clinicalDate,
+    relativePath: relativePath.present ? relativePath.value : this.relativePath,
+    checksum: checksum.present ? checksum.value : this.checksum,
+    byteCount: byteCount.present ? byteCount.value : this.byteCount,
+    storageObjectPath: storageObjectPath.present
+        ? storageObjectPath.value
+        : this.storageObjectPath,
+    fileSyncStatus: fileSyncStatus ?? this.fileSyncStatus,
   );
   MedicalImage copyWithCompanion(MedicalImagesCompanion data) {
     return MedicalImage(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       examinationId: data.examinationId.present
           ? data.examinationId.value
@@ -4565,25 +10294,61 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
       clinicalDate: data.clinicalDate.present
           ? data.clinicalDate.value
           : this.clinicalDate,
+      relativePath: data.relativePath.present
+          ? data.relativePath.value
+          : this.relativePath,
+      checksum: data.checksum.present ? data.checksum.value : this.checksum,
+      byteCount: data.byteCount.present ? data.byteCount.value : this.byteCount,
+      storageObjectPath: data.storageObjectPath.present
+          ? data.storageObjectPath.value
+          : this.storageObjectPath,
+      fileSyncStatus: data.fileSyncStatus.present
+          ? data.fileSyncStatus.value
+          : this.fileSyncStatus,
     );
   }
 
   @override
   String toString() {
     return (StringBuffer('MedicalImage(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('filePath: $filePath, ')
           ..write('originalFileName: $originalFileName, ')
           ..write('fileFormat: $fileFormat, ')
           ..write('modality: $modality, ')
-          ..write('clinicalDate: $clinicalDate')
+          ..write('clinicalDate: $clinicalDate, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('checksum: $checksum, ')
+          ..write('byteCount: $byteCount, ')
+          ..write('storageObjectPath: $storageObjectPath, ')
+          ..write('fileSyncStatus: $fileSyncStatus')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     filePath,
@@ -4591,21 +10356,51 @@ class MedicalImage extends DataClass implements Insertable<MedicalImage> {
     fileFormat,
     modality,
     clinicalDate,
-  );
+    relativePath,
+    checksum,
+    byteCount,
+    storageObjectPath,
+    fileSyncStatus,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is MedicalImage &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.examinationId == this.examinationId &&
           other.filePath == this.filePath &&
           other.originalFileName == this.originalFileName &&
           other.fileFormat == this.fileFormat &&
           other.modality == this.modality &&
-          other.clinicalDate == this.clinicalDate);
+          other.clinicalDate == this.clinicalDate &&
+          other.relativePath == this.relativePath &&
+          other.checksum == this.checksum &&
+          other.byteCount == this.byteCount &&
+          other.storageObjectPath == this.storageObjectPath &&
+          other.fileSyncStatus == this.fileSyncStatus);
 }
 
 class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> examinationId;
   final Value<String> filePath;
@@ -4613,8 +10408,23 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
   final Value<String> fileFormat;
   final Value<String> modality;
   final Value<DateTime> clinicalDate;
+  final Value<String?> relativePath;
+  final Value<String?> checksum;
+  final Value<int?> byteCount;
+  final Value<String?> storageObjectPath;
+  final Value<String> fileSyncStatus;
   final Value<int> rowid;
   const MedicalImagesCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.examinationId = const Value.absent(),
     this.filePath = const Value.absent(),
@@ -4622,9 +10432,24 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
     this.fileFormat = const Value.absent(),
     this.modality = const Value.absent(),
     this.clinicalDate = const Value.absent(),
+    this.relativePath = const Value.absent(),
+    this.checksum = const Value.absent(),
+    this.byteCount = const Value.absent(),
+    this.storageObjectPath = const Value.absent(),
+    this.fileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MedicalImagesCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String examinationId,
     required String filePath,
@@ -4632,6 +10457,11 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
     required String fileFormat,
     required String modality,
     required DateTime clinicalDate,
+    this.relativePath = const Value.absent(),
+    this.checksum = const Value.absent(),
+    this.byteCount = const Value.absent(),
+    this.storageObjectPath = const Value.absent(),
+    this.fileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        examinationId = Value(examinationId),
@@ -4641,6 +10471,16 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
        modality = Value(modality),
        clinicalDate = Value(clinicalDate);
   static Insertable<MedicalImage> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? examinationId,
     Expression<String>? filePath,
@@ -4648,9 +10488,24 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
     Expression<String>? fileFormat,
     Expression<String>? modality,
     Expression<DateTime>? clinicalDate,
+    Expression<String>? relativePath,
+    Expression<String>? checksum,
+    Expression<int>? byteCount,
+    Expression<String>? storageObjectPath,
+    Expression<String>? fileSyncStatus,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (examinationId != null) 'examination_id': examinationId,
       if (filePath != null) 'file_path': filePath,
@@ -4658,11 +10513,26 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
       if (fileFormat != null) 'file_format': fileFormat,
       if (modality != null) 'modality': modality,
       if (clinicalDate != null) 'clinical_date': clinicalDate,
+      if (relativePath != null) 'relative_path': relativePath,
+      if (checksum != null) 'checksum': checksum,
+      if (byteCount != null) 'byte_count': byteCount,
+      if (storageObjectPath != null) 'storage_object_path': storageObjectPath,
+      if (fileSyncStatus != null) 'file_sync_status': fileSyncStatus,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   MedicalImagesCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? examinationId,
     Value<String>? filePath,
@@ -4670,9 +10540,24 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
     Value<String>? fileFormat,
     Value<String>? modality,
     Value<DateTime>? clinicalDate,
+    Value<String?>? relativePath,
+    Value<String?>? checksum,
+    Value<int?>? byteCount,
+    Value<String?>? storageObjectPath,
+    Value<String>? fileSyncStatus,
     Value<int>? rowid,
   }) {
     return MedicalImagesCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       examinationId: examinationId ?? this.examinationId,
       filePath: filePath ?? this.filePath,
@@ -4680,6 +10565,11 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
       fileFormat: fileFormat ?? this.fileFormat,
       modality: modality ?? this.modality,
       clinicalDate: clinicalDate ?? this.clinicalDate,
+      relativePath: relativePath ?? this.relativePath,
+      checksum: checksum ?? this.checksum,
+      byteCount: byteCount ?? this.byteCount,
+      storageObjectPath: storageObjectPath ?? this.storageObjectPath,
+      fileSyncStatus: fileSyncStatus ?? this.fileSyncStatus,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -4687,6 +10577,36 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -4708,6 +10628,21 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
     if (clinicalDate.present) {
       map['clinical_date'] = Variable<DateTime>(clinicalDate.value);
     }
+    if (relativePath.present) {
+      map['relative_path'] = Variable<String>(relativePath.value);
+    }
+    if (checksum.present) {
+      map['checksum'] = Variable<String>(checksum.value);
+    }
+    if (byteCount.present) {
+      map['byte_count'] = Variable<int>(byteCount.value);
+    }
+    if (storageObjectPath.present) {
+      map['storage_object_path'] = Variable<String>(storageObjectPath.value);
+    }
+    if (fileSyncStatus.present) {
+      map['file_sync_status'] = Variable<String>(fileSyncStatus.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -4717,6 +10652,16 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
   @override
   String toString() {
     return (StringBuffer('MedicalImagesCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('filePath: $filePath, ')
@@ -4724,6 +10669,11 @@ class MedicalImagesCompanion extends UpdateCompanion<MedicalImage> {
           ..write('fileFormat: $fileFormat, ')
           ..write('modality: $modality, ')
           ..write('clinicalDate: $clinicalDate, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('checksum: $checksum, ')
+          ..write('byteCount: $byteCount, ')
+          ..write('storageObjectPath: $storageObjectPath, ')
+          ..write('fileSyncStatus: $fileSyncStatus, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -5630,6 +11580,120 @@ class $ModelRunsTable extends ModelRuns
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $ModelRunsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -5720,6 +11784,16 @@ class $ModelRunsTable extends ModelRuns
       );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     modelId,
@@ -5740,6 +11814,78 @@ class $ModelRunsTable extends ModelRuns
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -5817,6 +11963,46 @@ class $ModelRunsTable extends ModelRuns
   ModelRun map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ModelRun(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -5855,6 +12041,38 @@ class $ModelRunsTable extends ModelRuns
 }
 
 class ModelRun extends DataClass implements Insertable<ModelRun> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String examinationId;
   final String modelId;
@@ -5863,6 +12081,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   final DateTime inputImageDate;
   final DateTime executionTimestamp;
   const ModelRun({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.examinationId,
     required this.modelId,
@@ -5874,6 +12102,28 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['examination_id'] = Variable<String>(examinationId);
     map['model_id'] = Variable<String>(modelId);
@@ -5886,6 +12136,28 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
 
   ModelRunsCompanion toCompanion(bool nullToAbsent) {
     return ModelRunsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       examinationId: Value(examinationId),
       modelId: Value(modelId),
@@ -5902,6 +12174,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ModelRun(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       examinationId: serializer.fromJson<String>(json['examinationId']),
       modelId: serializer.fromJson<String>(json['modelId']),
@@ -5917,6 +12199,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'examinationId': serializer.toJson<String>(examinationId),
       'modelId': serializer.toJson<String>(modelId),
@@ -5928,6 +12220,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   }
 
   ModelRun copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? examinationId,
     String? modelId,
@@ -5936,6 +12238,18 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
     DateTime? inputImageDate,
     DateTime? executionTimestamp,
   }) => ModelRun(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     examinationId: examinationId ?? this.examinationId,
     modelId: modelId ?? this.modelId,
@@ -5946,6 +12260,28 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   );
   ModelRun copyWithCompanion(ModelRunsCompanion data) {
     return ModelRun(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       examinationId: data.examinationId.present
           ? data.examinationId.value
@@ -5969,6 +12305,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   @override
   String toString() {
     return (StringBuffer('ModelRun(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('modelId: $modelId, ')
@@ -5982,6 +12328,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     modelId,
@@ -5994,6 +12350,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ModelRun &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.examinationId == this.examinationId &&
           other.modelId == this.modelId &&
@@ -6004,6 +12370,16 @@ class ModelRun extends DataClass implements Insertable<ModelRun> {
 }
 
 class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> examinationId;
   final Value<String> modelId;
@@ -6013,6 +12389,16 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
   final Value<DateTime> executionTimestamp;
   final Value<int> rowid;
   const ModelRunsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.examinationId = const Value.absent(),
     this.modelId = const Value.absent(),
@@ -6023,6 +12409,16 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
     this.rowid = const Value.absent(),
   });
   ModelRunsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String examinationId,
     required String modelId,
@@ -6039,6 +12435,16 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
        inputImageDate = Value(inputImageDate),
        executionTimestamp = Value(executionTimestamp);
   static Insertable<ModelRun> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? examinationId,
     Expression<String>? modelId,
@@ -6049,6 +12455,16 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (examinationId != null) 'examination_id': examinationId,
       if (modelId != null) 'model_id': modelId,
@@ -6061,6 +12477,16 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
   }
 
   ModelRunsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? examinationId,
     Value<String>? modelId,
@@ -6071,6 +12497,16 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
     Value<int>? rowid,
   }) {
     return ModelRunsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       examinationId: examinationId ?? this.examinationId,
       modelId: modelId ?? this.modelId,
@@ -6085,6 +12521,36 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -6115,6 +12581,16 @@ class ModelRunsCompanion extends UpdateCompanion<ModelRun> {
   @override
   String toString() {
     return (StringBuffer('ModelRunsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('modelId: $modelId, ')
@@ -6134,6 +12610,120 @@ class $ModelRunResultsTable extends ModelRunResults
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $ModelRunResultsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -6201,6 +12791,16 @@ class $ModelRunResultsTable extends ModelRunResults
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     modelRunId,
     status,
@@ -6220,6 +12820,78 @@ class $ModelRunResultsTable extends ModelRunResults
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -6277,6 +12949,46 @@ class $ModelRunResultsTable extends ModelRunResults
   ModelRunResult map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ModelRunResult(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -6311,6 +13023,38 @@ class $ModelRunResultsTable extends ModelRunResults
 }
 
 class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String modelRunId;
   final String status;
@@ -6318,6 +13062,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   final String? uncertainty;
   final String? rawModelOutput;
   const ModelRunResult({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.modelRunId,
     required this.status,
@@ -6328,6 +13082,28 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['model_run_id'] = Variable<String>(modelRunId);
     map['status'] = Variable<String>(status);
@@ -6345,6 +13121,28 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
 
   ModelRunResultsCompanion toCompanion(bool nullToAbsent) {
     return ModelRunResultsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       modelRunId: Value(modelRunId),
       status: Value(status),
@@ -6366,6 +13164,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ModelRunResult(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       modelRunId: serializer.fromJson<String>(json['modelRunId']),
       status: serializer.fromJson<String>(json['status']),
@@ -6378,6 +13186,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'modelRunId': serializer.toJson<String>(modelRunId),
       'status': serializer.toJson<String>(status),
@@ -6388,6 +13206,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   }
 
   ModelRunResult copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? modelRunId,
     String? status,
@@ -6395,6 +13223,18 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
     Value<String?> uncertainty = const Value.absent(),
     Value<String?> rawModelOutput = const Value.absent(),
   }) => ModelRunResult(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     modelRunId: modelRunId ?? this.modelRunId,
     status: status ?? this.status,
@@ -6406,6 +13246,28 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   );
   ModelRunResult copyWithCompanion(ModelRunResultsCompanion data) {
     return ModelRunResult(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       modelRunId: data.modelRunId.present
           ? data.modelRunId.value
@@ -6426,6 +13288,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   @override
   String toString() {
     return (StringBuffer('ModelRunResult(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('modelRunId: $modelRunId, ')
           ..write('status: $status, ')
@@ -6438,6 +13310,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     modelRunId,
     status,
@@ -6449,6 +13331,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ModelRunResult &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.modelRunId == this.modelRunId &&
           other.status == this.status &&
@@ -6458,6 +13350,16 @@ class ModelRunResult extends DataClass implements Insertable<ModelRunResult> {
 }
 
 class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> modelRunId;
   final Value<String> status;
@@ -6466,6 +13368,16 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
   final Value<String?> rawModelOutput;
   final Value<int> rowid;
   const ModelRunResultsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.modelRunId = const Value.absent(),
     this.status = const Value.absent(),
@@ -6475,6 +13387,16 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
     this.rowid = const Value.absent(),
   });
   ModelRunResultsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String modelRunId,
     required String status,
@@ -6486,6 +13408,16 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
        modelRunId = Value(modelRunId),
        status = Value(status);
   static Insertable<ModelRunResult> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? modelRunId,
     Expression<String>? status,
@@ -6495,6 +13427,16 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (modelRunId != null) 'model_run_id': modelRunId,
       if (status != null) 'status': status,
@@ -6506,6 +13448,16 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
   }
 
   ModelRunResultsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? modelRunId,
     Value<String>? status,
@@ -6515,6 +13467,16 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
     Value<int>? rowid,
   }) {
     return ModelRunResultsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       modelRunId: modelRunId ?? this.modelRunId,
       status: status ?? this.status,
@@ -6528,6 +13490,36 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -6555,6 +13547,16 @@ class ModelRunResultsCompanion extends UpdateCompanion<ModelRunResult> {
   @override
   String toString() {
     return (StringBuffer('ModelRunResultsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('modelRunId: $modelRunId, ')
           ..write('status: $status, ')
@@ -6573,6 +13575,120 @@ class $ModelFindingsTable extends ModelFindings
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $ModelFindingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -6627,6 +13743,16 @@ class $ModelFindingsTable extends ModelFindings
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     modelRunResultId,
     label,
@@ -6645,6 +13771,78 @@ class $ModelFindingsTable extends ModelFindings
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -6692,6 +13890,46 @@ class $ModelFindingsTable extends ModelFindings
   ModelFinding map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return ModelFinding(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -6722,12 +13960,54 @@ class $ModelFindingsTable extends ModelFindings
 }
 
 class ModelFinding extends DataClass implements Insertable<ModelFinding> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String modelRunResultId;
   final String label;
   final String value;
   final String? confidence;
   const ModelFinding({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.modelRunResultId,
     required this.label,
@@ -6737,6 +14017,28 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['model_run_result_id'] = Variable<String>(modelRunResultId);
     map['label'] = Variable<String>(label);
@@ -6749,6 +14051,28 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
 
   ModelFindingsCompanion toCompanion(bool nullToAbsent) {
     return ModelFindingsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       modelRunResultId: Value(modelRunResultId),
       label: Value(label),
@@ -6765,6 +14089,16 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return ModelFinding(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       modelRunResultId: serializer.fromJson<String>(json['modelRunResultId']),
       label: serializer.fromJson<String>(json['label']),
@@ -6776,6 +14110,16 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'modelRunResultId': serializer.toJson<String>(modelRunResultId),
       'label': serializer.toJson<String>(label),
@@ -6785,12 +14129,34 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
   }
 
   ModelFinding copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? modelRunResultId,
     String? label,
     String? value,
     Value<String?> confidence = const Value.absent(),
   }) => ModelFinding(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     modelRunResultId: modelRunResultId ?? this.modelRunResultId,
     label: label ?? this.label,
@@ -6799,6 +14165,28 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
   );
   ModelFinding copyWithCompanion(ModelFindingsCompanion data) {
     return ModelFinding(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       modelRunResultId: data.modelRunResultId.present
           ? data.modelRunResultId.value
@@ -6814,6 +14202,16 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
   @override
   String toString() {
     return (StringBuffer('ModelFinding(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('modelRunResultId: $modelRunResultId, ')
           ..write('label: $label, ')
@@ -6824,12 +14222,37 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, modelRunResultId, label, value, confidence);
+  int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
+    id,
+    modelRunResultId,
+    label,
+    value,
+    confidence,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is ModelFinding &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.modelRunResultId == this.modelRunResultId &&
           other.label == this.label &&
@@ -6838,6 +14261,16 @@ class ModelFinding extends DataClass implements Insertable<ModelFinding> {
 }
 
 class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> modelRunResultId;
   final Value<String> label;
@@ -6845,6 +14278,16 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
   final Value<String?> confidence;
   final Value<int> rowid;
   const ModelFindingsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.modelRunResultId = const Value.absent(),
     this.label = const Value.absent(),
@@ -6853,6 +14296,16 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
     this.rowid = const Value.absent(),
   });
   ModelFindingsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String modelRunResultId,
     required String label,
@@ -6864,6 +14317,16 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
        label = Value(label),
        value = Value(value);
   static Insertable<ModelFinding> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? modelRunResultId,
     Expression<String>? label,
@@ -6872,6 +14335,16 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (modelRunResultId != null) 'model_run_result_id': modelRunResultId,
       if (label != null) 'label': label,
@@ -6882,6 +14355,16 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
   }
 
   ModelFindingsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? modelRunResultId,
     Value<String>? label,
@@ -6890,6 +14373,16 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
     Value<int>? rowid,
   }) {
     return ModelFindingsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       modelRunResultId: modelRunResultId ?? this.modelRunResultId,
       label: label ?? this.label,
@@ -6902,6 +14395,36 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -6926,6 +14449,16 @@ class ModelFindingsCompanion extends UpdateCompanion<ModelFinding> {
   @override
   String toString() {
     return (StringBuffer('ModelFindingsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('modelRunResultId: $modelRunResultId, ')
           ..write('label: $label, ')
@@ -6943,6 +14476,120 @@ class $AiAnalysesTable extends AiAnalyses
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $AiAnalysesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -7032,6 +14679,16 @@ class $AiAnalysesTable extends AiAnalyses
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     generatedAt,
@@ -7053,6 +14710,78 @@ class $AiAnalysesTable extends AiAnalyses
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -7134,6 +14863,46 @@ class $AiAnalysesTable extends AiAnalyses
   AiAnalyse map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return AiAnalyse(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -7176,6 +14945,38 @@ class $AiAnalysesTable extends AiAnalyses
 }
 
 class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String examinationId;
   final DateTime generatedAt;
@@ -7185,6 +14986,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   final String? uncertainty;
   final String status;
   const AiAnalyse({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.examinationId,
     required this.generatedAt,
@@ -7197,6 +15008,28 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['examination_id'] = Variable<String>(examinationId);
     map['generated_at'] = Variable<DateTime>(generatedAt);
@@ -7214,6 +15047,28 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
 
   AiAnalysesCompanion toCompanion(bool nullToAbsent) {
     return AiAnalysesCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       examinationId: Value(examinationId),
       generatedAt: Value(generatedAt),
@@ -7235,6 +15090,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return AiAnalyse(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       examinationId: serializer.fromJson<String>(json['examinationId']),
       generatedAt: serializer.fromJson<DateTime>(json['generatedAt']),
@@ -7249,6 +15114,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'examinationId': serializer.toJson<String>(examinationId),
       'generatedAt': serializer.toJson<DateTime>(generatedAt),
@@ -7261,6 +15136,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   }
 
   AiAnalyse copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? examinationId,
     DateTime? generatedAt,
@@ -7270,6 +15155,18 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
     Value<String?> uncertainty = const Value.absent(),
     String? status,
   }) => AiAnalyse(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     examinationId: examinationId ?? this.examinationId,
     generatedAt: generatedAt ?? this.generatedAt,
@@ -7281,6 +15178,28 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   );
   AiAnalyse copyWithCompanion(AiAnalysesCompanion data) {
     return AiAnalyse(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       examinationId: data.examinationId.present
           ? data.examinationId.value
@@ -7305,6 +15224,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   @override
   String toString() {
     return (StringBuffer('AiAnalyse(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('generatedAt: $generatedAt, ')
@@ -7319,6 +15248,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     generatedAt,
@@ -7332,6 +15271,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is AiAnalyse &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.examinationId == this.examinationId &&
           other.generatedAt == this.generatedAt &&
@@ -7343,6 +15292,16 @@ class AiAnalyse extends DataClass implements Insertable<AiAnalyse> {
 }
 
 class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> examinationId;
   final Value<DateTime> generatedAt;
@@ -7353,6 +15312,16 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
   final Value<String> status;
   final Value<int> rowid;
   const AiAnalysesCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.examinationId = const Value.absent(),
     this.generatedAt = const Value.absent(),
@@ -7364,6 +15333,16 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
     this.rowid = const Value.absent(),
   });
   AiAnalysesCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String examinationId,
     required DateTime generatedAt,
@@ -7380,6 +15359,16 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
        contextWindow = Value(contextWindow),
        status = Value(status);
   static Insertable<AiAnalyse> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? examinationId,
     Expression<DateTime>? generatedAt,
@@ -7391,6 +15380,16 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (examinationId != null) 'examination_id': examinationId,
       if (generatedAt != null) 'generated_at': generatedAt,
@@ -7404,6 +15403,16 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
   }
 
   AiAnalysesCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? examinationId,
     Value<DateTime>? generatedAt,
@@ -7415,6 +15424,16 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
     Value<int>? rowid,
   }) {
     return AiAnalysesCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       examinationId: examinationId ?? this.examinationId,
       generatedAt: generatedAt ?? this.generatedAt,
@@ -7430,6 +15449,36 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -7463,6 +15512,16 @@ class AiAnalysesCompanion extends UpdateCompanion<AiAnalyse> {
   @override
   String toString() {
     return (StringBuffer('AiAnalysesCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('generatedAt: $generatedAt, ')
@@ -7483,6 +15542,120 @@ class $EvidenceTable extends Evidence
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $EvidenceTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -7499,11 +15672,25 @@ class $EvidenceTable extends Evidence
   late final GeneratedColumn<String> analysisId = GeneratedColumn<String>(
     'analysis_id',
     aliasedName,
-    false,
+    true,
     type: DriftSqlType.string,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'REFERENCES ai_analyses (id)',
+    ),
+  );
+  static const VerificationMeta _examinationIdMeta = const VerificationMeta(
+    'examinationId',
+  );
+  @override
+  late final GeneratedColumn<String> examinationId = GeneratedColumn<String>(
+    'examination_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES examinations (id)',
     ),
   );
   static const VerificationMeta _sourceTypeMeta = const VerificationMeta(
@@ -7563,8 +15750,19 @@ class $EvidenceTable extends Evidence
   );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     analysisId,
+    examinationId,
     sourceType,
     sourceId,
     sourceDate,
@@ -7583,6 +15781,78 @@ class $EvidenceTable extends Evidence
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -7593,8 +15863,15 @@ class $EvidenceTable extends Evidence
         _analysisIdMeta,
         analysisId.isAcceptableOrUnknown(data['analysis_id']!, _analysisIdMeta),
       );
-    } else if (isInserting) {
-      context.missing(_analysisIdMeta);
+    }
+    if (data.containsKey('examination_id')) {
+      context.handle(
+        _examinationIdMeta,
+        examinationId.isAcceptableOrUnknown(
+          data['examination_id']!,
+          _examinationIdMeta,
+        ),
+      );
     }
     if (data.containsKey('source_type')) {
       context.handle(
@@ -7641,6 +15918,46 @@ class $EvidenceTable extends Evidence
   EvidenceData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return EvidenceData(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -7648,7 +15965,11 @@ class $EvidenceTable extends Evidence
       analysisId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}analysis_id'],
-      )!,
+      ),
+      examinationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}examination_id'],
+      ),
       sourceType: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}source_type'],
@@ -7679,16 +16000,60 @@ class $EvidenceTable extends Evidence
 }
 
 class EvidenceData extends DataClass implements Insertable<EvidenceData> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
-  final String analysisId;
+  final String? analysisId;
+  final String? examinationId;
   final String sourceType;
   final String sourceId;
   final DateTime? sourceDate;
   final String content;
   final String? relevance;
   const EvidenceData({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
-    required this.analysisId,
+    this.analysisId,
+    this.examinationId,
     required this.sourceType,
     required this.sourceId,
     this.sourceDate,
@@ -7698,8 +16063,35 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
-    map['analysis_id'] = Variable<String>(analysisId);
+    if (!nullToAbsent || analysisId != null) {
+      map['analysis_id'] = Variable<String>(analysisId);
+    }
+    if (!nullToAbsent || examinationId != null) {
+      map['examination_id'] = Variable<String>(examinationId);
+    }
     map['source_type'] = Variable<String>(sourceType);
     map['source_id'] = Variable<String>(sourceId);
     if (!nullToAbsent || sourceDate != null) {
@@ -7714,8 +16106,35 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
 
   EvidenceCompanion toCompanion(bool nullToAbsent) {
     return EvidenceCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
-      analysisId: Value(analysisId),
+      analysisId: analysisId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(analysisId),
+      examinationId: examinationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(examinationId),
       sourceType: Value(sourceType),
       sourceId: Value(sourceId),
       sourceDate: sourceDate == null && nullToAbsent
@@ -7734,8 +16153,19 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return EvidenceData(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
-      analysisId: serializer.fromJson<String>(json['analysisId']),
+      analysisId: serializer.fromJson<String?>(json['analysisId']),
+      examinationId: serializer.fromJson<String?>(json['examinationId']),
       sourceType: serializer.fromJson<String>(json['sourceType']),
       sourceId: serializer.fromJson<String>(json['sourceId']),
       sourceDate: serializer.fromJson<DateTime?>(json['sourceDate']),
@@ -7747,8 +16177,19 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
-      'analysisId': serializer.toJson<String>(analysisId),
+      'analysisId': serializer.toJson<String?>(analysisId),
+      'examinationId': serializer.toJson<String?>(examinationId),
       'sourceType': serializer.toJson<String>(sourceType),
       'sourceId': serializer.toJson<String>(sourceId),
       'sourceDate': serializer.toJson<DateTime?>(sourceDate),
@@ -7758,16 +16199,42 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
   }
 
   EvidenceData copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
-    String? analysisId,
+    Value<String?> analysisId = const Value.absent(),
+    Value<String?> examinationId = const Value.absent(),
     String? sourceType,
     String? sourceId,
     Value<DateTime?> sourceDate = const Value.absent(),
     String? content,
     Value<String?> relevance = const Value.absent(),
   }) => EvidenceData(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
-    analysisId: analysisId ?? this.analysisId,
+    analysisId: analysisId.present ? analysisId.value : this.analysisId,
+    examinationId: examinationId.present
+        ? examinationId.value
+        : this.examinationId,
     sourceType: sourceType ?? this.sourceType,
     sourceId: sourceId ?? this.sourceId,
     sourceDate: sourceDate.present ? sourceDate.value : this.sourceDate,
@@ -7776,10 +16243,35 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
   );
   EvidenceData copyWithCompanion(EvidenceCompanion data) {
     return EvidenceData(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       analysisId: data.analysisId.present
           ? data.analysisId.value
           : this.analysisId,
+      examinationId: data.examinationId.present
+          ? data.examinationId.value
+          : this.examinationId,
       sourceType: data.sourceType.present
           ? data.sourceType.value
           : this.sourceType,
@@ -7795,8 +16287,19 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
   @override
   String toString() {
     return (StringBuffer('EvidenceData(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('analysisId: $analysisId, ')
+          ..write('examinationId: $examinationId, ')
           ..write('sourceType: $sourceType, ')
           ..write('sourceId: $sourceId, ')
           ..write('sourceDate: $sourceDate, ')
@@ -7808,8 +16311,19 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     analysisId,
+    examinationId,
     sourceType,
     sourceId,
     sourceDate,
@@ -7820,8 +16334,19 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is EvidenceData &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.analysisId == this.analysisId &&
+          other.examinationId == this.examinationId &&
           other.sourceType == this.sourceType &&
           other.sourceId == this.sourceId &&
           other.sourceDate == this.sourceDate &&
@@ -7830,8 +16355,19 @@ class EvidenceData extends DataClass implements Insertable<EvidenceData> {
 }
 
 class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
-  final Value<String> analysisId;
+  final Value<String?> analysisId;
+  final Value<String?> examinationId;
   final Value<String> sourceType;
   final Value<String> sourceId;
   final Value<DateTime?> sourceDate;
@@ -7839,8 +16375,19 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
   final Value<String?> relevance;
   final Value<int> rowid;
   const EvidenceCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.analysisId = const Value.absent(),
+    this.examinationId = const Value.absent(),
     this.sourceType = const Value.absent(),
     this.sourceId = const Value.absent(),
     this.sourceDate = const Value.absent(),
@@ -7849,8 +16396,19 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
     this.rowid = const Value.absent(),
   });
   EvidenceCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
-    required String analysisId,
+    this.analysisId = const Value.absent(),
+    this.examinationId = const Value.absent(),
     required String sourceType,
     required String sourceId,
     this.sourceDate = const Value.absent(),
@@ -7858,13 +16416,23 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
     this.relevance = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
-       analysisId = Value(analysisId),
        sourceType = Value(sourceType),
        sourceId = Value(sourceId),
        content = Value(content);
   static Insertable<EvidenceData> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? analysisId,
+    Expression<String>? examinationId,
     Expression<String>? sourceType,
     Expression<String>? sourceId,
     Expression<DateTime>? sourceDate,
@@ -7873,8 +16441,19 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (analysisId != null) 'analysis_id': analysisId,
+      if (examinationId != null) 'examination_id': examinationId,
       if (sourceType != null) 'source_type': sourceType,
       if (sourceId != null) 'source_id': sourceId,
       if (sourceDate != null) 'source_date': sourceDate,
@@ -7885,8 +16464,19 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
   }
 
   EvidenceCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
-    Value<String>? analysisId,
+    Value<String?>? analysisId,
+    Value<String?>? examinationId,
     Value<String>? sourceType,
     Value<String>? sourceId,
     Value<DateTime?>? sourceDate,
@@ -7895,8 +16485,19 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
     Value<int>? rowid,
   }) {
     return EvidenceCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       analysisId: analysisId ?? this.analysisId,
+      examinationId: examinationId ?? this.examinationId,
       sourceType: sourceType ?? this.sourceType,
       sourceId: sourceId ?? this.sourceId,
       sourceDate: sourceDate ?? this.sourceDate,
@@ -7909,11 +16510,44 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
     if (analysisId.present) {
       map['analysis_id'] = Variable<String>(analysisId.value);
+    }
+    if (examinationId.present) {
+      map['examination_id'] = Variable<String>(examinationId.value);
     }
     if (sourceType.present) {
       map['source_type'] = Variable<String>(sourceType.value);
@@ -7939,8 +16573,19 @@ class EvidenceCompanion extends UpdateCompanion<EvidenceData> {
   @override
   String toString() {
     return (StringBuffer('EvidenceCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('analysisId: $analysisId, ')
+          ..write('examinationId: $examinationId, ')
           ..write('sourceType: $sourceType, ')
           ..write('sourceId: $sourceId, ')
           ..write('sourceDate: $sourceDate, ')
@@ -7958,6 +16603,120 @@ class $DoctorReviewsTable extends DoctorReviews
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $DoctorReviewsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -8017,6 +16776,16 @@ class $DoctorReviewsTable extends DoctorReviews
       );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     reviewStatus,
@@ -8035,6 +16804,78 @@ class $DoctorReviewsTable extends DoctorReviews
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -8090,6 +16931,46 @@ class $DoctorReviewsTable extends DoctorReviews
   DoctorReview map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return DoctorReview(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -8120,12 +17001,54 @@ class $DoctorReviewsTable extends DoctorReviews
 }
 
 class DoctorReview extends DataClass implements Insertable<DoctorReview> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String examinationId;
   final String reviewStatus;
   final DateTime reviewedAt;
   final String finalizedAnalysis;
   const DoctorReview({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.examinationId,
     required this.reviewStatus,
@@ -8135,6 +17058,28 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['examination_id'] = Variable<String>(examinationId);
     map['review_status'] = Variable<String>(reviewStatus);
@@ -8145,6 +17090,28 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
 
   DoctorReviewsCompanion toCompanion(bool nullToAbsent) {
     return DoctorReviewsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       examinationId: Value(examinationId),
       reviewStatus: Value(reviewStatus),
@@ -8159,6 +17126,16 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return DoctorReview(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       examinationId: serializer.fromJson<String>(json['examinationId']),
       reviewStatus: serializer.fromJson<String>(json['reviewStatus']),
@@ -8170,6 +17147,16 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'examinationId': serializer.toJson<String>(examinationId),
       'reviewStatus': serializer.toJson<String>(reviewStatus),
@@ -8179,12 +17166,34 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
   }
 
   DoctorReview copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? examinationId,
     String? reviewStatus,
     DateTime? reviewedAt,
     String? finalizedAnalysis,
   }) => DoctorReview(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     examinationId: examinationId ?? this.examinationId,
     reviewStatus: reviewStatus ?? this.reviewStatus,
@@ -8193,6 +17202,28 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
   );
   DoctorReview copyWithCompanion(DoctorReviewsCompanion data) {
     return DoctorReview(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       examinationId: data.examinationId.present
           ? data.examinationId.value
@@ -8212,6 +17243,16 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
   @override
   String toString() {
     return (StringBuffer('DoctorReview(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('reviewStatus: $reviewStatus, ')
@@ -8223,6 +17264,16 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
 
   @override
   int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     reviewStatus,
@@ -8233,6 +17284,16 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is DoctorReview &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.examinationId == this.examinationId &&
           other.reviewStatus == this.reviewStatus &&
@@ -8241,6 +17302,16 @@ class DoctorReview extends DataClass implements Insertable<DoctorReview> {
 }
 
 class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> examinationId;
   final Value<String> reviewStatus;
@@ -8248,6 +17319,16 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
   final Value<String> finalizedAnalysis;
   final Value<int> rowid;
   const DoctorReviewsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.examinationId = const Value.absent(),
     this.reviewStatus = const Value.absent(),
@@ -8256,6 +17337,16 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
     this.rowid = const Value.absent(),
   });
   DoctorReviewsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String examinationId,
     required String reviewStatus,
@@ -8268,6 +17359,16 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
        reviewedAt = Value(reviewedAt),
        finalizedAnalysis = Value(finalizedAnalysis);
   static Insertable<DoctorReview> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? examinationId,
     Expression<String>? reviewStatus,
@@ -8276,6 +17377,16 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (examinationId != null) 'examination_id': examinationId,
       if (reviewStatus != null) 'review_status': reviewStatus,
@@ -8286,6 +17397,16 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
   }
 
   DoctorReviewsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? examinationId,
     Value<String>? reviewStatus,
@@ -8294,6 +17415,16 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
     Value<int>? rowid,
   }) {
     return DoctorReviewsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       examinationId: examinationId ?? this.examinationId,
       reviewStatus: reviewStatus ?? this.reviewStatus,
@@ -8306,6 +17437,36 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -8330,6 +17491,16 @@ class DoctorReviewsCompanion extends UpdateCompanion<DoctorReview> {
   @override
   String toString() {
     return (StringBuffer('DoctorReviewsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('reviewStatus: $reviewStatus, ')
@@ -8347,6 +17518,120 @@ class $FinalReportsTable extends FinalReports
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $FinalReportsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _lastSyncedVersionMeta = const VerificationMeta(
+    'lastSyncedVersion',
+  );
+  @override
+  late final GeneratedColumn<int> lastSyncedVersion = GeneratedColumn<int>(
+    'last_synced_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _syncStatusMeta = const VerificationMeta(
+    'syncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> syncStatus = GeneratedColumn<String>(
+    'sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('PENDING'),
+  );
+  static const VerificationMeta _lastSyncedAtMeta = const VerificationMeta(
+    'lastSyncedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> lastSyncedAt = GeneratedColumn<DateTime>(
+    'last_synced_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _archivedAtMeta = const VerificationMeta(
+    'archivedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> archivedAt = GeneratedColumn<DateTime>(
+    'archived_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -8404,13 +17689,85 @@ class $FinalReportsTable extends FinalReports
         type: DriftSqlType.string,
         requiredDuringInsert: true,
       );
+  static const VerificationMeta _relativePathMeta = const VerificationMeta(
+    'relativePath',
+  );
+  @override
+  late final GeneratedColumn<String> relativePath = GeneratedColumn<String>(
+    'relative_path',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _checksumMeta = const VerificationMeta(
+    'checksum',
+  );
+  @override
+  late final GeneratedColumn<String> checksum = GeneratedColumn<String>(
+    'checksum',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _byteCountMeta = const VerificationMeta(
+    'byteCount',
+  );
+  @override
+  late final GeneratedColumn<int> byteCount = GeneratedColumn<int>(
+    'byte_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _storageObjectPathMeta = const VerificationMeta(
+    'storageObjectPath',
+  );
+  @override
+  late final GeneratedColumn<String> storageObjectPath =
+      GeneratedColumn<String>(
+        'storage_object_path',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _fileSyncStatusMeta = const VerificationMeta(
+    'fileSyncStatus',
+  );
+  @override
+  late final GeneratedColumn<String> fileSyncStatus = GeneratedColumn<String>(
+    'file_sync_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('LOCAL_ONLY'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
     id,
     examinationId,
     generatedAt,
     filePath,
     finalizedAnalysis,
+    relativePath,
+    checksum,
+    byteCount,
+    storageObjectPath,
+    fileSyncStatus,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -8424,6 +17781,78 @@ class $FinalReportsTable extends FinalReports
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('last_synced_version')) {
+      context.handle(
+        _lastSyncedVersionMeta,
+        lastSyncedVersion.isAcceptableOrUnknown(
+          data['last_synced_version']!,
+          _lastSyncedVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sync_status')) {
+      context.handle(
+        _syncStatusMeta,
+        syncStatus.isAcceptableOrUnknown(data['sync_status']!, _syncStatusMeta),
+      );
+    }
+    if (data.containsKey('last_synced_at')) {
+      context.handle(
+        _lastSyncedAtMeta,
+        lastSyncedAt.isAcceptableOrUnknown(
+          data['last_synced_at']!,
+          _lastSyncedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('archived_at')) {
+      context.handle(
+        _archivedAtMeta,
+        archivedAt.isAcceptableOrUnknown(data['archived_at']!, _archivedAtMeta),
+      );
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -8470,6 +17899,45 @@ class $FinalReportsTable extends FinalReports
     } else if (isInserting) {
       context.missing(_finalizedAnalysisMeta);
     }
+    if (data.containsKey('relative_path')) {
+      context.handle(
+        _relativePathMeta,
+        relativePath.isAcceptableOrUnknown(
+          data['relative_path']!,
+          _relativePathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('checksum')) {
+      context.handle(
+        _checksumMeta,
+        checksum.isAcceptableOrUnknown(data['checksum']!, _checksumMeta),
+      );
+    }
+    if (data.containsKey('byte_count')) {
+      context.handle(
+        _byteCountMeta,
+        byteCount.isAcceptableOrUnknown(data['byte_count']!, _byteCountMeta),
+      );
+    }
+    if (data.containsKey('storage_object_path')) {
+      context.handle(
+        _storageObjectPathMeta,
+        storageObjectPath.isAcceptableOrUnknown(
+          data['storage_object_path']!,
+          _storageObjectPathMeta,
+        ),
+      );
+    }
+    if (data.containsKey('file_sync_status')) {
+      context.handle(
+        _fileSyncStatusMeta,
+        fileSyncStatus.isAcceptableOrUnknown(
+          data['file_sync_status']!,
+          _fileSyncStatusMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -8479,6 +17947,46 @@ class $FinalReportsTable extends FinalReports
   FinalReport map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return FinalReport(
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      lastSyncedVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_synced_version'],
+      ),
+      syncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sync_status'],
+      )!,
+      lastSyncedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}last_synced_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      archivedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}archived_at'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -8499,6 +18007,26 @@ class $FinalReportsTable extends FinalReports
         DriftSqlType.string,
         data['${effectivePrefix}finalized_analysis'],
       )!,
+      relativePath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}relative_path'],
+      ),
+      checksum: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}checksum'],
+      ),
+      byteCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}byte_count'],
+      ),
+      storageObjectPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}storage_object_path'],
+      ),
+      fileSyncStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}file_sync_status'],
+      )!,
     );
   }
 
@@ -8509,36 +18037,158 @@ class $FinalReportsTable extends FinalReports
 }
 
 class FinalReport extends DataClass implements Insertable<FinalReport> {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  final String? cloudId;
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  final String? workspaceId;
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  final DateTime createdAt;
+
+  /// Local modification timestamp.
+  final DateTime updatedAt;
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  final int localRevision;
+
+  /// Last server-acknowledged integer version (null until synced).
+  final int? lastSyncedVersion;
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  final String syncStatus;
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  final DateTime? lastSyncedAt;
+
+  /// Soft-delete tombstone timestamp (null when active).
+  final DateTime? deletedAt;
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  final DateTime? archivedAt;
   final String id;
   final String examinationId;
   final DateTime generatedAt;
   final String filePath;
   final String finalizedAnalysis;
+  final String? relativePath;
+  final String? checksum;
+  final int? byteCount;
+  final String? storageObjectPath;
+  final String fileSyncStatus;
   const FinalReport({
+    this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.localRevision,
+    this.lastSyncedVersion,
+    required this.syncStatus,
+    this.lastSyncedAt,
+    this.deletedAt,
+    this.archivedAt,
     required this.id,
     required this.examinationId,
     required this.generatedAt,
     required this.filePath,
     required this.finalizedAnalysis,
+    this.relativePath,
+    this.checksum,
+    this.byteCount,
+    this.storageObjectPath,
+    required this.fileSyncStatus,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['local_revision'] = Variable<int>(localRevision);
+    if (!nullToAbsent || lastSyncedVersion != null) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion);
+    }
+    map['sync_status'] = Variable<String>(syncStatus);
+    if (!nullToAbsent || lastSyncedAt != null) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt);
+    }
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    if (!nullToAbsent || archivedAt != null) {
+      map['archived_at'] = Variable<DateTime>(archivedAt);
+    }
     map['id'] = Variable<String>(id);
     map['examination_id'] = Variable<String>(examinationId);
     map['generated_at'] = Variable<DateTime>(generatedAt);
     map['file_path'] = Variable<String>(filePath);
     map['finalized_analysis'] = Variable<String>(finalizedAnalysis);
+    if (!nullToAbsent || relativePath != null) {
+      map['relative_path'] = Variable<String>(relativePath);
+    }
+    if (!nullToAbsent || checksum != null) {
+      map['checksum'] = Variable<String>(checksum);
+    }
+    if (!nullToAbsent || byteCount != null) {
+      map['byte_count'] = Variable<int>(byteCount);
+    }
+    if (!nullToAbsent || storageObjectPath != null) {
+      map['storage_object_path'] = Variable<String>(storageObjectPath);
+    }
+    map['file_sync_status'] = Variable<String>(fileSyncStatus);
     return map;
   }
 
   FinalReportsCompanion toCompanion(bool nullToAbsent) {
     return FinalReportsCompanion(
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      localRevision: Value(localRevision),
+      lastSyncedVersion: lastSyncedVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedVersion),
+      syncStatus: Value(syncStatus),
+      lastSyncedAt: lastSyncedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastSyncedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      archivedAt: archivedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(archivedAt),
       id: Value(id),
       examinationId: Value(examinationId),
       generatedAt: Value(generatedAt),
       filePath: Value(filePath),
       finalizedAnalysis: Value(finalizedAnalysis),
+      relativePath: relativePath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(relativePath),
+      checksum: checksum == null && nullToAbsent
+          ? const Value.absent()
+          : Value(checksum),
+      byteCount: byteCount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(byteCount),
+      storageObjectPath: storageObjectPath == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storageObjectPath),
+      fileSyncStatus: Value(fileSyncStatus),
     );
   }
 
@@ -8548,40 +18198,128 @@ class FinalReport extends DataClass implements Insertable<FinalReport> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return FinalReport(
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      lastSyncedVersion: serializer.fromJson<int?>(json['lastSyncedVersion']),
+      syncStatus: serializer.fromJson<String>(json['syncStatus']),
+      lastSyncedAt: serializer.fromJson<DateTime?>(json['lastSyncedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      archivedAt: serializer.fromJson<DateTime?>(json['archivedAt']),
       id: serializer.fromJson<String>(json['id']),
       examinationId: serializer.fromJson<String>(json['examinationId']),
       generatedAt: serializer.fromJson<DateTime>(json['generatedAt']),
       filePath: serializer.fromJson<String>(json['filePath']),
       finalizedAnalysis: serializer.fromJson<String>(json['finalizedAnalysis']),
+      relativePath: serializer.fromJson<String?>(json['relativePath']),
+      checksum: serializer.fromJson<String?>(json['checksum']),
+      byteCount: serializer.fromJson<int?>(json['byteCount']),
+      storageObjectPath: serializer.fromJson<String?>(
+        json['storageObjectPath'],
+      ),
+      fileSyncStatus: serializer.fromJson<String>(json['fileSyncStatus']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'lastSyncedVersion': serializer.toJson<int?>(lastSyncedVersion),
+      'syncStatus': serializer.toJson<String>(syncStatus),
+      'lastSyncedAt': serializer.toJson<DateTime?>(lastSyncedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'archivedAt': serializer.toJson<DateTime?>(archivedAt),
       'id': serializer.toJson<String>(id),
       'examinationId': serializer.toJson<String>(examinationId),
       'generatedAt': serializer.toJson<DateTime>(generatedAt),
       'filePath': serializer.toJson<String>(filePath),
       'finalizedAnalysis': serializer.toJson<String>(finalizedAnalysis),
+      'relativePath': serializer.toJson<String?>(relativePath),
+      'checksum': serializer.toJson<String?>(checksum),
+      'byteCount': serializer.toJson<int?>(byteCount),
+      'storageObjectPath': serializer.toJson<String?>(storageObjectPath),
+      'fileSyncStatus': serializer.toJson<String>(fileSyncStatus),
     };
   }
 
   FinalReport copyWith({
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    int? localRevision,
+    Value<int?> lastSyncedVersion = const Value.absent(),
+    String? syncStatus,
+    Value<DateTime?> lastSyncedAt = const Value.absent(),
+    Value<DateTime?> deletedAt = const Value.absent(),
+    Value<DateTime?> archivedAt = const Value.absent(),
     String? id,
     String? examinationId,
     DateTime? generatedAt,
     String? filePath,
     String? finalizedAnalysis,
+    Value<String?> relativePath = const Value.absent(),
+    Value<String?> checksum = const Value.absent(),
+    Value<int?> byteCount = const Value.absent(),
+    Value<String?> storageObjectPath = const Value.absent(),
+    String? fileSyncStatus,
   }) => FinalReport(
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    localRevision: localRevision ?? this.localRevision,
+    lastSyncedVersion: lastSyncedVersion.present
+        ? lastSyncedVersion.value
+        : this.lastSyncedVersion,
+    syncStatus: syncStatus ?? this.syncStatus,
+    lastSyncedAt: lastSyncedAt.present ? lastSyncedAt.value : this.lastSyncedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    archivedAt: archivedAt.present ? archivedAt.value : this.archivedAt,
     id: id ?? this.id,
     examinationId: examinationId ?? this.examinationId,
     generatedAt: generatedAt ?? this.generatedAt,
     filePath: filePath ?? this.filePath,
     finalizedAnalysis: finalizedAnalysis ?? this.finalizedAnalysis,
+    relativePath: relativePath.present ? relativePath.value : this.relativePath,
+    checksum: checksum.present ? checksum.value : this.checksum,
+    byteCount: byteCount.present ? byteCount.value : this.byteCount,
+    storageObjectPath: storageObjectPath.present
+        ? storageObjectPath.value
+        : this.storageObjectPath,
+    fileSyncStatus: fileSyncStatus ?? this.fileSyncStatus,
   );
   FinalReport copyWithCompanion(FinalReportsCompanion data) {
     return FinalReport(
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      lastSyncedVersion: data.lastSyncedVersion.present
+          ? data.lastSyncedVersion.value
+          : this.lastSyncedVersion,
+      syncStatus: data.syncStatus.present
+          ? data.syncStatus.value
+          : this.syncStatus,
+      lastSyncedAt: data.lastSyncedAt.present
+          ? data.lastSyncedAt.value
+          : this.lastSyncedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      archivedAt: data.archivedAt.present
+          ? data.archivedAt.value
+          : this.archivedAt,
       id: data.id.present ? data.id.value : this.id,
       examinationId: data.examinationId.present
           ? data.examinationId.value
@@ -8593,56 +18331,162 @@ class FinalReport extends DataClass implements Insertable<FinalReport> {
       finalizedAnalysis: data.finalizedAnalysis.present
           ? data.finalizedAnalysis.value
           : this.finalizedAnalysis,
+      relativePath: data.relativePath.present
+          ? data.relativePath.value
+          : this.relativePath,
+      checksum: data.checksum.present ? data.checksum.value : this.checksum,
+      byteCount: data.byteCount.present ? data.byteCount.value : this.byteCount,
+      storageObjectPath: data.storageObjectPath.present
+          ? data.storageObjectPath.value
+          : this.storageObjectPath,
+      fileSyncStatus: data.fileSyncStatus.present
+          ? data.fileSyncStatus.value
+          : this.fileSyncStatus,
     );
   }
 
   @override
   String toString() {
     return (StringBuffer('FinalReport(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('generatedAt: $generatedAt, ')
           ..write('filePath: $filePath, ')
-          ..write('finalizedAnalysis: $finalizedAnalysis')
+          ..write('finalizedAnalysis: $finalizedAnalysis, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('checksum: $checksum, ')
+          ..write('byteCount: $byteCount, ')
+          ..write('storageObjectPath: $storageObjectPath, ')
+          ..write('fileSyncStatus: $fileSyncStatus')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, examinationId, generatedAt, filePath, finalizedAnalysis);
+  int get hashCode => Object.hash(
+    cloudId,
+    workspaceId,
+    createdAt,
+    updatedAt,
+    localRevision,
+    lastSyncedVersion,
+    syncStatus,
+    lastSyncedAt,
+    deletedAt,
+    archivedAt,
+    id,
+    examinationId,
+    generatedAt,
+    filePath,
+    finalizedAnalysis,
+    relativePath,
+    checksum,
+    byteCount,
+    storageObjectPath,
+    fileSyncStatus,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is FinalReport &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.localRevision == this.localRevision &&
+          other.lastSyncedVersion == this.lastSyncedVersion &&
+          other.syncStatus == this.syncStatus &&
+          other.lastSyncedAt == this.lastSyncedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.archivedAt == this.archivedAt &&
           other.id == this.id &&
           other.examinationId == this.examinationId &&
           other.generatedAt == this.generatedAt &&
           other.filePath == this.filePath &&
-          other.finalizedAnalysis == this.finalizedAnalysis);
+          other.finalizedAnalysis == this.finalizedAnalysis &&
+          other.relativePath == this.relativePath &&
+          other.checksum == this.checksum &&
+          other.byteCount == this.byteCount &&
+          other.storageObjectPath == this.storageObjectPath &&
+          other.fileSyncStatus == this.fileSyncStatus);
 }
 
 class FinalReportsCompanion extends UpdateCompanion<FinalReport> {
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> localRevision;
+  final Value<int?> lastSyncedVersion;
+  final Value<String> syncStatus;
+  final Value<DateTime?> lastSyncedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<DateTime?> archivedAt;
   final Value<String> id;
   final Value<String> examinationId;
   final Value<DateTime> generatedAt;
   final Value<String> filePath;
   final Value<String> finalizedAnalysis;
+  final Value<String?> relativePath;
+  final Value<String?> checksum;
+  final Value<int?> byteCount;
+  final Value<String?> storageObjectPath;
+  final Value<String> fileSyncStatus;
   final Value<int> rowid;
   const FinalReportsCompanion({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     this.id = const Value.absent(),
     this.examinationId = const Value.absent(),
     this.generatedAt = const Value.absent(),
     this.filePath = const Value.absent(),
     this.finalizedAnalysis = const Value.absent(),
+    this.relativePath = const Value.absent(),
+    this.checksum = const Value.absent(),
+    this.byteCount = const Value.absent(),
+    this.storageObjectPath = const Value.absent(),
+    this.fileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   FinalReportsCompanion.insert({
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.lastSyncedVersion = const Value.absent(),
+    this.syncStatus = const Value.absent(),
+    this.lastSyncedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.archivedAt = const Value.absent(),
     required String id,
     required String examinationId,
     required DateTime generatedAt,
     required String filePath,
     required String finalizedAnalysis,
+    this.relativePath = const Value.absent(),
+    this.checksum = const Value.absent(),
+    this.byteCount = const Value.absent(),
+    this.storageObjectPath = const Value.absent(),
+    this.fileSyncStatus = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        examinationId = Value(examinationId),
@@ -8650,37 +18494,97 @@ class FinalReportsCompanion extends UpdateCompanion<FinalReport> {
        filePath = Value(filePath),
        finalizedAnalysis = Value(finalizedAnalysis);
   static Insertable<FinalReport> custom({
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? localRevision,
+    Expression<int>? lastSyncedVersion,
+    Expression<String>? syncStatus,
+    Expression<DateTime>? lastSyncedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<DateTime>? archivedAt,
     Expression<String>? id,
     Expression<String>? examinationId,
     Expression<DateTime>? generatedAt,
     Expression<String>? filePath,
     Expression<String>? finalizedAnalysis,
+    Expression<String>? relativePath,
+    Expression<String>? checksum,
+    Expression<int>? byteCount,
+    Expression<String>? storageObjectPath,
+    Expression<String>? fileSyncStatus,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (lastSyncedVersion != null) 'last_synced_version': lastSyncedVersion,
+      if (syncStatus != null) 'sync_status': syncStatus,
+      if (lastSyncedAt != null) 'last_synced_at': lastSyncedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (archivedAt != null) 'archived_at': archivedAt,
       if (id != null) 'id': id,
       if (examinationId != null) 'examination_id': examinationId,
       if (generatedAt != null) 'generated_at': generatedAt,
       if (filePath != null) 'file_path': filePath,
       if (finalizedAnalysis != null) 'finalized_analysis': finalizedAnalysis,
+      if (relativePath != null) 'relative_path': relativePath,
+      if (checksum != null) 'checksum': checksum,
+      if (byteCount != null) 'byte_count': byteCount,
+      if (storageObjectPath != null) 'storage_object_path': storageObjectPath,
+      if (fileSyncStatus != null) 'file_sync_status': fileSyncStatus,
       if (rowid != null) 'rowid': rowid,
     });
   }
 
   FinalReportsCompanion copyWith({
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? localRevision,
+    Value<int?>? lastSyncedVersion,
+    Value<String>? syncStatus,
+    Value<DateTime?>? lastSyncedAt,
+    Value<DateTime?>? deletedAt,
+    Value<DateTime?>? archivedAt,
     Value<String>? id,
     Value<String>? examinationId,
     Value<DateTime>? generatedAt,
     Value<String>? filePath,
     Value<String>? finalizedAnalysis,
+    Value<String?>? relativePath,
+    Value<String?>? checksum,
+    Value<int?>? byteCount,
+    Value<String?>? storageObjectPath,
+    Value<String>? fileSyncStatus,
     Value<int>? rowid,
   }) {
     return FinalReportsCompanion(
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      localRevision: localRevision ?? this.localRevision,
+      lastSyncedVersion: lastSyncedVersion ?? this.lastSyncedVersion,
+      syncStatus: syncStatus ?? this.syncStatus,
+      lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      archivedAt: archivedAt ?? this.archivedAt,
       id: id ?? this.id,
       examinationId: examinationId ?? this.examinationId,
       generatedAt: generatedAt ?? this.generatedAt,
       filePath: filePath ?? this.filePath,
       finalizedAnalysis: finalizedAnalysis ?? this.finalizedAnalysis,
+      relativePath: relativePath ?? this.relativePath,
+      checksum: checksum ?? this.checksum,
+      byteCount: byteCount ?? this.byteCount,
+      storageObjectPath: storageObjectPath ?? this.storageObjectPath,
+      fileSyncStatus: fileSyncStatus ?? this.fileSyncStatus,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -8688,6 +18592,36 @@ class FinalReportsCompanion extends UpdateCompanion<FinalReport> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (lastSyncedVersion.present) {
+      map['last_synced_version'] = Variable<int>(lastSyncedVersion.value);
+    }
+    if (syncStatus.present) {
+      map['sync_status'] = Variable<String>(syncStatus.value);
+    }
+    if (lastSyncedAt.present) {
+      map['last_synced_at'] = Variable<DateTime>(lastSyncedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (archivedAt.present) {
+      map['archived_at'] = Variable<DateTime>(archivedAt.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -8703,6 +18637,21 @@ class FinalReportsCompanion extends UpdateCompanion<FinalReport> {
     if (finalizedAnalysis.present) {
       map['finalized_analysis'] = Variable<String>(finalizedAnalysis.value);
     }
+    if (relativePath.present) {
+      map['relative_path'] = Variable<String>(relativePath.value);
+    }
+    if (checksum.present) {
+      map['checksum'] = Variable<String>(checksum.value);
+    }
+    if (byteCount.present) {
+      map['byte_count'] = Variable<int>(byteCount.value);
+    }
+    if (storageObjectPath.present) {
+      map['storage_object_path'] = Variable<String>(storageObjectPath.value);
+    }
+    if (fileSyncStatus.present) {
+      map['file_sync_status'] = Variable<String>(fileSyncStatus.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -8712,11 +18661,921 @@ class FinalReportsCompanion extends UpdateCompanion<FinalReport> {
   @override
   String toString() {
     return (StringBuffer('FinalReportsCompanion(')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('lastSyncedVersion: $lastSyncedVersion, ')
+          ..write('syncStatus: $syncStatus, ')
+          ..write('lastSyncedAt: $lastSyncedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('archivedAt: $archivedAt, ')
           ..write('id: $id, ')
           ..write('examinationId: $examinationId, ')
           ..write('generatedAt: $generatedAt, ')
           ..write('filePath: $filePath, ')
           ..write('finalizedAnalysis: $finalizedAnalysis, ')
+          ..write('relativePath: $relativePath, ')
+          ..write('checksum: $checksum, ')
+          ..write('byteCount: $byteCount, ')
+          ..write('storageObjectPath: $storageObjectPath, ')
+          ..write('fileSyncStatus: $fileSyncStatus, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LocalWorkspacesTable extends LocalWorkspaces
+    with TableInfo<$LocalWorkspacesTable, LocalWorkspace> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalWorkspacesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('Local Workspace'),
+  );
+  static const VerificationMeta _modeMeta = const VerificationMeta('mode');
+  @override
+  late final GeneratedColumn<String> mode = GeneratedColumn<String>(
+    'mode',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('OFFLINE'),
+  );
+  static const VerificationMeta _cloudWorkspaceIdMeta = const VerificationMeta(
+    'cloudWorkspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudWorkspaceId = GeneratedColumn<String>(
+    'cloud_workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cloudUserIdMeta = const VerificationMeta(
+    'cloudUserId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudUserId = GeneratedColumn<String>(
+    'cloud_user_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    mode,
+    cloudWorkspaceId,
+    cloudUserId,
+    isActive,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_workspaces';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalWorkspace> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    }
+    if (data.containsKey('mode')) {
+      context.handle(
+        _modeMeta,
+        mode.isAcceptableOrUnknown(data['mode']!, _modeMeta),
+      );
+    }
+    if (data.containsKey('cloud_workspace_id')) {
+      context.handle(
+        _cloudWorkspaceIdMeta,
+        cloudWorkspaceId.isAcceptableOrUnknown(
+          data['cloud_workspace_id']!,
+          _cloudWorkspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('cloud_user_id')) {
+      context.handle(
+        _cloudUserIdMeta,
+        cloudUserId.isAcceptableOrUnknown(
+          data['cloud_user_id']!,
+          _cloudUserIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LocalWorkspace map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalWorkspace(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      mode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}mode'],
+      )!,
+      cloudWorkspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_workspace_id'],
+      ),
+      cloudUserId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_user_id'],
+      ),
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalWorkspacesTable createAlias(String alias) {
+    return $LocalWorkspacesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalWorkspace extends DataClass implements Insertable<LocalWorkspace> {
+  final String id;
+  final String name;
+
+  /// OFFLINE | CLOUD
+  final String mode;
+  final String? cloudWorkspaceId;
+  final String? cloudUserId;
+  final bool isActive;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const LocalWorkspace({
+    required this.id,
+    required this.name,
+    required this.mode,
+    this.cloudWorkspaceId,
+    this.cloudUserId,
+    required this.isActive,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['mode'] = Variable<String>(mode);
+    if (!nullToAbsent || cloudWorkspaceId != null) {
+      map['cloud_workspace_id'] = Variable<String>(cloudWorkspaceId);
+    }
+    if (!nullToAbsent || cloudUserId != null) {
+      map['cloud_user_id'] = Variable<String>(cloudUserId);
+    }
+    map['is_active'] = Variable<bool>(isActive);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  LocalWorkspacesCompanion toCompanion(bool nullToAbsent) {
+    return LocalWorkspacesCompanion(
+      id: Value(id),
+      name: Value(name),
+      mode: Value(mode),
+      cloudWorkspaceId: cloudWorkspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudWorkspaceId),
+      cloudUserId: cloudUserId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudUserId),
+      isActive: Value(isActive),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory LocalWorkspace.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalWorkspace(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      mode: serializer.fromJson<String>(json['mode']),
+      cloudWorkspaceId: serializer.fromJson<String?>(json['cloudWorkspaceId']),
+      cloudUserId: serializer.fromJson<String?>(json['cloudUserId']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'mode': serializer.toJson<String>(mode),
+      'cloudWorkspaceId': serializer.toJson<String?>(cloudWorkspaceId),
+      'cloudUserId': serializer.toJson<String?>(cloudUserId),
+      'isActive': serializer.toJson<bool>(isActive),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  LocalWorkspace copyWith({
+    String? id,
+    String? name,
+    String? mode,
+    Value<String?> cloudWorkspaceId = const Value.absent(),
+    Value<String?> cloudUserId = const Value.absent(),
+    bool? isActive,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => LocalWorkspace(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    mode: mode ?? this.mode,
+    cloudWorkspaceId: cloudWorkspaceId.present
+        ? cloudWorkspaceId.value
+        : this.cloudWorkspaceId,
+    cloudUserId: cloudUserId.present ? cloudUserId.value : this.cloudUserId,
+    isActive: isActive ?? this.isActive,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  LocalWorkspace copyWithCompanion(LocalWorkspacesCompanion data) {
+    return LocalWorkspace(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      mode: data.mode.present ? data.mode.value : this.mode,
+      cloudWorkspaceId: data.cloudWorkspaceId.present
+          ? data.cloudWorkspaceId.value
+          : this.cloudWorkspaceId,
+      cloudUserId: data.cloudUserId.present
+          ? data.cloudUserId.value
+          : this.cloudUserId,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalWorkspace(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('mode: $mode, ')
+          ..write('cloudWorkspaceId: $cloudWorkspaceId, ')
+          ..write('cloudUserId: $cloudUserId, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    name,
+    mode,
+    cloudWorkspaceId,
+    cloudUserId,
+    isActive,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalWorkspace &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.mode == this.mode &&
+          other.cloudWorkspaceId == this.cloudWorkspaceId &&
+          other.cloudUserId == this.cloudUserId &&
+          other.isActive == this.isActive &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class LocalWorkspacesCompanion extends UpdateCompanion<LocalWorkspace> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String> mode;
+  final Value<String?> cloudWorkspaceId;
+  final Value<String?> cloudUserId;
+  final Value<bool> isActive;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const LocalWorkspacesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.cloudWorkspaceId = const Value.absent(),
+    this.cloudUserId = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalWorkspacesCompanion.insert({
+    required String id,
+    this.name = const Value.absent(),
+    this.mode = const Value.absent(),
+    this.cloudWorkspaceId = const Value.absent(),
+    this.cloudUserId = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id);
+  static Insertable<LocalWorkspace> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? mode,
+    Expression<String>? cloudWorkspaceId,
+    Expression<String>? cloudUserId,
+    Expression<bool>? isActive,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (mode != null) 'mode': mode,
+      if (cloudWorkspaceId != null) 'cloud_workspace_id': cloudWorkspaceId,
+      if (cloudUserId != null) 'cloud_user_id': cloudUserId,
+      if (isActive != null) 'is_active': isActive,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalWorkspacesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String>? mode,
+    Value<String?>? cloudWorkspaceId,
+    Value<String?>? cloudUserId,
+    Value<bool>? isActive,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return LocalWorkspacesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      mode: mode ?? this.mode,
+      cloudWorkspaceId: cloudWorkspaceId ?? this.cloudWorkspaceId,
+      cloudUserId: cloudUserId ?? this.cloudUserId,
+      isActive: isActive ?? this.isActive,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (mode.present) {
+      map['mode'] = Variable<String>(mode.value);
+    }
+    if (cloudWorkspaceId.present) {
+      map['cloud_workspace_id'] = Variable<String>(cloudWorkspaceId.value);
+    }
+    if (cloudUserId.present) {
+      map['cloud_user_id'] = Variable<String>(cloudUserId.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalWorkspacesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('mode: $mode, ')
+          ..write('cloudWorkspaceId: $cloudWorkspaceId, ')
+          ..write('cloudUserId: $cloudUserId, ')
+          ..write('isActive: $isActive, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CloudIdMappingsTable extends CloudIdMappings
+    with TableInfo<$CloudIdMappingsTable, CloudIdMapping> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CloudIdMappingsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localIdMeta = const VerificationMeta(
+    'localId',
+  );
+  @override
+  late final GeneratedColumn<String> localId = GeneratedColumn<String>(
+    'local_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    entityType,
+    localId,
+    cloudId,
+    workspaceId,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'cloud_id_mappings';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CloudIdMapping> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('local_id')) {
+      context.handle(
+        _localIdMeta,
+        localId.isAcceptableOrUnknown(data['local_id']!, _localIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_localIdMeta);
+    }
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cloudIdMeta);
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entityType, localId};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {entityType, cloudId},
+  ];
+  @override
+  CloudIdMapping map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CloudIdMapping(
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      localId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_id'],
+      )!,
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      )!,
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CloudIdMappingsTable createAlias(String alias) {
+    return $CloudIdMappingsTable(attachedDatabase, alias);
+  }
+}
+
+class CloudIdMapping extends DataClass implements Insertable<CloudIdMapping> {
+  final String entityType;
+  final String localId;
+  final String cloudId;
+  final String? workspaceId;
+  final DateTime createdAt;
+  const CloudIdMapping({
+    required this.entityType,
+    required this.localId,
+    required this.cloudId,
+    this.workspaceId,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entity_type'] = Variable<String>(entityType);
+    map['local_id'] = Variable<String>(localId);
+    map['cloud_id'] = Variable<String>(cloudId);
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  CloudIdMappingsCompanion toCompanion(bool nullToAbsent) {
+    return CloudIdMappingsCompanion(
+      entityType: Value(entityType),
+      localId: Value(localId),
+      cloudId: Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory CloudIdMapping.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CloudIdMapping(
+      entityType: serializer.fromJson<String>(json['entityType']),
+      localId: serializer.fromJson<String>(json['localId']),
+      cloudId: serializer.fromJson<String>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entityType': serializer.toJson<String>(entityType),
+      'localId': serializer.toJson<String>(localId),
+      'cloudId': serializer.toJson<String>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  CloudIdMapping copyWith({
+    String? entityType,
+    String? localId,
+    String? cloudId,
+    Value<String?> workspaceId = const Value.absent(),
+    DateTime? createdAt,
+  }) => CloudIdMapping(
+    entityType: entityType ?? this.entityType,
+    localId: localId ?? this.localId,
+    cloudId: cloudId ?? this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  CloudIdMapping copyWithCompanion(CloudIdMappingsCompanion data) {
+    return CloudIdMapping(
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      localId: data.localId.present ? data.localId.value : this.localId,
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CloudIdMapping(')
+          ..write('entityType: $entityType, ')
+          ..write('localId: $localId, ')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(entityType, localId, cloudId, workspaceId, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CloudIdMapping &&
+          other.entityType == this.entityType &&
+          other.localId == this.localId &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.createdAt == this.createdAt);
+}
+
+class CloudIdMappingsCompanion extends UpdateCompanion<CloudIdMapping> {
+  final Value<String> entityType;
+  final Value<String> localId;
+  final Value<String> cloudId;
+  final Value<String?> workspaceId;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const CloudIdMappingsCompanion({
+    this.entityType = const Value.absent(),
+    this.localId = const Value.absent(),
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CloudIdMappingsCompanion.insert({
+    required String entityType,
+    required String localId,
+    required String cloudId,
+    this.workspaceId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : entityType = Value(entityType),
+       localId = Value(localId),
+       cloudId = Value(cloudId);
+  static Insertable<CloudIdMapping> custom({
+    Expression<String>? entityType,
+    Expression<String>? localId,
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entityType != null) 'entity_type': entityType,
+      if (localId != null) 'local_id': localId,
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CloudIdMappingsCompanion copyWith({
+    Value<String>? entityType,
+    Value<String>? localId,
+    Value<String>? cloudId,
+    Value<String?>? workspaceId,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return CloudIdMappingsCompanion(
+      entityType: entityType ?? this.entityType,
+      localId: localId ?? this.localId,
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (localId.present) {
+      map['local_id'] = Variable<String>(localId.value);
+    }
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CloudIdMappingsCompanion(')
+          ..write('entityType: $entityType, ')
+          ..write('localId: $localId, ')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('createdAt: $createdAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8804,6 +19663,109 @@ class $SyncItemsTable extends SyncItems
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _operationMeta = const VerificationMeta(
+    'operation',
+  );
+  @override
+  late final GeneratedColumn<String> operation = GeneratedColumn<String>(
+    'operation',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('UPSERT'),
+  );
+  static const VerificationMeta _baseCloudVersionMeta = const VerificationMeta(
+    'baseCloudVersion',
+  );
+  @override
+  late final GeneratedColumn<int> baseCloudVersion = GeneratedColumn<int>(
+    'base_cloud_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _payloadJsonMeta = const VerificationMeta(
+    'payloadJson',
+  );
+  @override
+  late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
+    'payload_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _retryCountMeta = const VerificationMeta(
+    'retryCount',
+  );
+  @override
+  late final GeneratedColumn<int> retryCount = GeneratedColumn<int>(
+    'retry_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _lastErrorMeta = const VerificationMeta(
+    'lastError',
+  );
+  @override
+  late final GeneratedColumn<String> lastError = GeneratedColumn<String>(
+    'last_error',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _nextAttemptAtMeta = const VerificationMeta(
+    'nextAttemptAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> nextAttemptAt =
+      GeneratedColumn<DateTime>(
+        'next_attempt_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -8813,6 +19775,15 @@ class $SyncItemsTable extends SyncItems
     cloudVersion,
     syncStatus,
     updatedAt,
+    cloudId,
+    workspaceId,
+    operation,
+    baseCloudVersion,
+    payloadJson,
+    retryCount,
+    lastError,
+    createdAt,
+    nextAttemptAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -8883,6 +19854,72 @@ class $SyncItemsTable extends SyncItems
     } else if (isInserting) {
       context.missing(_updatedAtMeta);
     }
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('operation')) {
+      context.handle(
+        _operationMeta,
+        operation.isAcceptableOrUnknown(data['operation']!, _operationMeta),
+      );
+    }
+    if (data.containsKey('base_cloud_version')) {
+      context.handle(
+        _baseCloudVersionMeta,
+        baseCloudVersion.isAcceptableOrUnknown(
+          data['base_cloud_version']!,
+          _baseCloudVersionMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payload_json')) {
+      context.handle(
+        _payloadJsonMeta,
+        payloadJson.isAcceptableOrUnknown(
+          data['payload_json']!,
+          _payloadJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('retry_count')) {
+      context.handle(
+        _retryCountMeta,
+        retryCount.isAcceptableOrUnknown(data['retry_count']!, _retryCountMeta),
+      );
+    }
+    if (data.containsKey('last_error')) {
+      context.handle(
+        _lastErrorMeta,
+        lastError.isAcceptableOrUnknown(data['last_error']!, _lastErrorMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('next_attempt_at')) {
+      context.handle(
+        _nextAttemptAtMeta,
+        nextAttemptAt.isAcceptableOrUnknown(
+          data['next_attempt_at']!,
+          _nextAttemptAtMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -8920,6 +19957,42 @@ class $SyncItemsTable extends SyncItems
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
       )!,
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      operation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}operation'],
+      )!,
+      baseCloudVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}base_cloud_version'],
+      ),
+      payloadJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payload_json'],
+      ),
+      retryCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}retry_count'],
+      )!,
+      lastError: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_error'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      nextAttemptAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}next_attempt_at'],
+      ),
     );
   }
 
@@ -8937,6 +20010,17 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
   final int? cloudVersion;
   final String syncStatus;
   final DateTime updatedAt;
+  final String? cloudId;
+  final String? workspaceId;
+
+  /// UPSERT | DELETE | ARCHIVE | MEDIA_UPLOAD
+  final String operation;
+  final int? baseCloudVersion;
+  final String? payloadJson;
+  final int retryCount;
+  final String? lastError;
+  final DateTime createdAt;
+  final DateTime? nextAttemptAt;
   const SyncItem({
     required this.id,
     required this.entityId,
@@ -8945,6 +20029,15 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
     this.cloudVersion,
     required this.syncStatus,
     required this.updatedAt,
+    this.cloudId,
+    this.workspaceId,
+    required this.operation,
+    this.baseCloudVersion,
+    this.payloadJson,
+    required this.retryCount,
+    this.lastError,
+    required this.createdAt,
+    this.nextAttemptAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -8958,6 +20051,27 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
     }
     map['sync_status'] = Variable<String>(syncStatus);
     map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['operation'] = Variable<String>(operation);
+    if (!nullToAbsent || baseCloudVersion != null) {
+      map['base_cloud_version'] = Variable<int>(baseCloudVersion);
+    }
+    if (!nullToAbsent || payloadJson != null) {
+      map['payload_json'] = Variable<String>(payloadJson);
+    }
+    map['retry_count'] = Variable<int>(retryCount);
+    if (!nullToAbsent || lastError != null) {
+      map['last_error'] = Variable<String>(lastError);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || nextAttemptAt != null) {
+      map['next_attempt_at'] = Variable<DateTime>(nextAttemptAt);
+    }
     return map;
   }
 
@@ -8972,6 +20086,27 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
           : Value(cloudVersion),
       syncStatus: Value(syncStatus),
       updatedAt: Value(updatedAt),
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      operation: Value(operation),
+      baseCloudVersion: baseCloudVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baseCloudVersion),
+      payloadJson: payloadJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(payloadJson),
+      retryCount: Value(retryCount),
+      lastError: lastError == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastError),
+      createdAt: Value(createdAt),
+      nextAttemptAt: nextAttemptAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nextAttemptAt),
     );
   }
 
@@ -8988,6 +20123,15 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
       cloudVersion: serializer.fromJson<int?>(json['cloudVersion']),
       syncStatus: serializer.fromJson<String>(json['syncStatus']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      operation: serializer.fromJson<String>(json['operation']),
+      baseCloudVersion: serializer.fromJson<int?>(json['baseCloudVersion']),
+      payloadJson: serializer.fromJson<String?>(json['payloadJson']),
+      retryCount: serializer.fromJson<int>(json['retryCount']),
+      lastError: serializer.fromJson<String?>(json['lastError']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      nextAttemptAt: serializer.fromJson<DateTime?>(json['nextAttemptAt']),
     );
   }
   @override
@@ -9001,6 +20145,15 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
       'cloudVersion': serializer.toJson<int?>(cloudVersion),
       'syncStatus': serializer.toJson<String>(syncStatus),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'operation': serializer.toJson<String>(operation),
+      'baseCloudVersion': serializer.toJson<int?>(baseCloudVersion),
+      'payloadJson': serializer.toJson<String?>(payloadJson),
+      'retryCount': serializer.toJson<int>(retryCount),
+      'lastError': serializer.toJson<String?>(lastError),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'nextAttemptAt': serializer.toJson<DateTime?>(nextAttemptAt),
     };
   }
 
@@ -9012,6 +20165,15 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
     Value<int?> cloudVersion = const Value.absent(),
     String? syncStatus,
     DateTime? updatedAt,
+    Value<String?> cloudId = const Value.absent(),
+    Value<String?> workspaceId = const Value.absent(),
+    String? operation,
+    Value<int?> baseCloudVersion = const Value.absent(),
+    Value<String?> payloadJson = const Value.absent(),
+    int? retryCount,
+    Value<String?> lastError = const Value.absent(),
+    DateTime? createdAt,
+    Value<DateTime?> nextAttemptAt = const Value.absent(),
   }) => SyncItem(
     id: id ?? this.id,
     entityId: entityId ?? this.entityId,
@@ -9020,6 +20182,19 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
     cloudVersion: cloudVersion.present ? cloudVersion.value : this.cloudVersion,
     syncStatus: syncStatus ?? this.syncStatus,
     updatedAt: updatedAt ?? this.updatedAt,
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    operation: operation ?? this.operation,
+    baseCloudVersion: baseCloudVersion.present
+        ? baseCloudVersion.value
+        : this.baseCloudVersion,
+    payloadJson: payloadJson.present ? payloadJson.value : this.payloadJson,
+    retryCount: retryCount ?? this.retryCount,
+    lastError: lastError.present ? lastError.value : this.lastError,
+    createdAt: createdAt ?? this.createdAt,
+    nextAttemptAt: nextAttemptAt.present
+        ? nextAttemptAt.value
+        : this.nextAttemptAt,
   );
   SyncItem copyWithCompanion(SyncItemsCompanion data) {
     return SyncItem(
@@ -9038,6 +20213,25 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
           ? data.syncStatus.value
           : this.syncStatus,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      operation: data.operation.present ? data.operation.value : this.operation,
+      baseCloudVersion: data.baseCloudVersion.present
+          ? data.baseCloudVersion.value
+          : this.baseCloudVersion,
+      payloadJson: data.payloadJson.present
+          ? data.payloadJson.value
+          : this.payloadJson,
+      retryCount: data.retryCount.present
+          ? data.retryCount.value
+          : this.retryCount,
+      lastError: data.lastError.present ? data.lastError.value : this.lastError,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      nextAttemptAt: data.nextAttemptAt.present
+          ? data.nextAttemptAt.value
+          : this.nextAttemptAt,
     );
   }
 
@@ -9050,7 +20244,16 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
           ..write('localVersion: $localVersion, ')
           ..write('cloudVersion: $cloudVersion, ')
           ..write('syncStatus: $syncStatus, ')
-          ..write('updatedAt: $updatedAt')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('operation: $operation, ')
+          ..write('baseCloudVersion: $baseCloudVersion, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('retryCount: $retryCount, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('nextAttemptAt: $nextAttemptAt')
           ..write(')'))
         .toString();
   }
@@ -9064,6 +20267,15 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
     cloudVersion,
     syncStatus,
     updatedAt,
+    cloudId,
+    workspaceId,
+    operation,
+    baseCloudVersion,
+    payloadJson,
+    retryCount,
+    lastError,
+    createdAt,
+    nextAttemptAt,
   );
   @override
   bool operator ==(Object other) =>
@@ -9075,7 +20287,16 @@ class SyncItem extends DataClass implements Insertable<SyncItem> {
           other.localVersion == this.localVersion &&
           other.cloudVersion == this.cloudVersion &&
           other.syncStatus == this.syncStatus &&
-          other.updatedAt == this.updatedAt);
+          other.updatedAt == this.updatedAt &&
+          other.cloudId == this.cloudId &&
+          other.workspaceId == this.workspaceId &&
+          other.operation == this.operation &&
+          other.baseCloudVersion == this.baseCloudVersion &&
+          other.payloadJson == this.payloadJson &&
+          other.retryCount == this.retryCount &&
+          other.lastError == this.lastError &&
+          other.createdAt == this.createdAt &&
+          other.nextAttemptAt == this.nextAttemptAt);
 }
 
 class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
@@ -9086,6 +20307,15 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
   final Value<int?> cloudVersion;
   final Value<String> syncStatus;
   final Value<DateTime> updatedAt;
+  final Value<String?> cloudId;
+  final Value<String?> workspaceId;
+  final Value<String> operation;
+  final Value<int?> baseCloudVersion;
+  final Value<String?> payloadJson;
+  final Value<int> retryCount;
+  final Value<String?> lastError;
+  final Value<DateTime> createdAt;
+  final Value<DateTime?> nextAttemptAt;
   final Value<int> rowid;
   const SyncItemsCompanion({
     this.id = const Value.absent(),
@@ -9095,6 +20325,15 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
     this.cloudVersion = const Value.absent(),
     this.syncStatus = const Value.absent(),
     this.updatedAt = const Value.absent(),
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.operation = const Value.absent(),
+    this.baseCloudVersion = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.retryCount = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.nextAttemptAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SyncItemsCompanion.insert({
@@ -9105,6 +20344,15 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
     this.cloudVersion = const Value.absent(),
     required String syncStatus,
     required DateTime updatedAt,
+    this.cloudId = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.operation = const Value.absent(),
+    this.baseCloudVersion = const Value.absent(),
+    this.payloadJson = const Value.absent(),
+    this.retryCount = const Value.absent(),
+    this.lastError = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.nextAttemptAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        entityId = Value(entityId),
@@ -9120,6 +20368,15 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
     Expression<int>? cloudVersion,
     Expression<String>? syncStatus,
     Expression<DateTime>? updatedAt,
+    Expression<String>? cloudId,
+    Expression<String>? workspaceId,
+    Expression<String>? operation,
+    Expression<int>? baseCloudVersion,
+    Expression<String>? payloadJson,
+    Expression<int>? retryCount,
+    Expression<String>? lastError,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? nextAttemptAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -9130,6 +20387,15 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
       if (cloudVersion != null) 'cloud_version': cloudVersion,
       if (syncStatus != null) 'sync_status': syncStatus,
       if (updatedAt != null) 'updated_at': updatedAt,
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (operation != null) 'operation': operation,
+      if (baseCloudVersion != null) 'base_cloud_version': baseCloudVersion,
+      if (payloadJson != null) 'payload_json': payloadJson,
+      if (retryCount != null) 'retry_count': retryCount,
+      if (lastError != null) 'last_error': lastError,
+      if (createdAt != null) 'created_at': createdAt,
+      if (nextAttemptAt != null) 'next_attempt_at': nextAttemptAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -9142,6 +20408,15 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
     Value<int?>? cloudVersion,
     Value<String>? syncStatus,
     Value<DateTime>? updatedAt,
+    Value<String?>? cloudId,
+    Value<String?>? workspaceId,
+    Value<String>? operation,
+    Value<int?>? baseCloudVersion,
+    Value<String?>? payloadJson,
+    Value<int>? retryCount,
+    Value<String?>? lastError,
+    Value<DateTime>? createdAt,
+    Value<DateTime?>? nextAttemptAt,
     Value<int>? rowid,
   }) {
     return SyncItemsCompanion(
@@ -9152,6 +20427,15 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
       cloudVersion: cloudVersion ?? this.cloudVersion,
       syncStatus: syncStatus ?? this.syncStatus,
       updatedAt: updatedAt ?? this.updatedAt,
+      cloudId: cloudId ?? this.cloudId,
+      workspaceId: workspaceId ?? this.workspaceId,
+      operation: operation ?? this.operation,
+      baseCloudVersion: baseCloudVersion ?? this.baseCloudVersion,
+      payloadJson: payloadJson ?? this.payloadJson,
+      retryCount: retryCount ?? this.retryCount,
+      lastError: lastError ?? this.lastError,
+      createdAt: createdAt ?? this.createdAt,
+      nextAttemptAt: nextAttemptAt ?? this.nextAttemptAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -9180,6 +20464,33 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (operation.present) {
+      map['operation'] = Variable<String>(operation.value);
+    }
+    if (baseCloudVersion.present) {
+      map['base_cloud_version'] = Variable<int>(baseCloudVersion.value);
+    }
+    if (payloadJson.present) {
+      map['payload_json'] = Variable<String>(payloadJson.value);
+    }
+    if (retryCount.present) {
+      map['retry_count'] = Variable<int>(retryCount.value);
+    }
+    if (lastError.present) {
+      map['last_error'] = Variable<String>(lastError.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (nextAttemptAt.present) {
+      map['next_attempt_at'] = Variable<DateTime>(nextAttemptAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -9196,6 +20507,1758 @@ class SyncItemsCompanion extends UpdateCompanion<SyncItem> {
           ..write('cloudVersion: $cloudVersion, ')
           ..write('syncStatus: $syncStatus, ')
           ..write('updatedAt: $updatedAt, ')
+          ..write('cloudId: $cloudId, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('operation: $operation, ')
+          ..write('baseCloudVersion: $baseCloudVersion, ')
+          ..write('payloadJson: $payloadJson, ')
+          ..write('retryCount: $retryCount, ')
+          ..write('lastError: $lastError, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('nextAttemptAt: $nextAttemptAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncConflictsTable extends SyncConflicts
+    with TableInfo<$SyncConflictsTable, SyncConflict> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncConflictsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cloudIdMeta = const VerificationMeta(
+    'cloudId',
+  );
+  @override
+  late final GeneratedColumn<String> cloudId = GeneratedColumn<String>(
+    'cloud_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _localRevisionMeta = const VerificationMeta(
+    'localRevision',
+  );
+  @override
+  late final GeneratedColumn<int> localRevision = GeneratedColumn<int>(
+    'local_revision',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cloudVersionMeta = const VerificationMeta(
+    'cloudVersion',
+  );
+  @override
+  late final GeneratedColumn<int> cloudVersion = GeneratedColumn<int>(
+    'cloud_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localSnapshotJsonMeta = const VerificationMeta(
+    'localSnapshotJson',
+  );
+  @override
+  late final GeneratedColumn<String> localSnapshotJson =
+      GeneratedColumn<String>(
+        'local_snapshot_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _cloudSnapshotJsonMeta = const VerificationMeta(
+    'cloudSnapshotJson',
+  );
+  @override
+  late final GeneratedColumn<String> cloudSnapshotJson =
+      GeneratedColumn<String>(
+        'cloud_snapshot_json',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('OPEN'),
+  );
+  static const VerificationMeta _detectedAtMeta = const VerificationMeta(
+    'detectedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> detectedAt = GeneratedColumn<DateTime>(
+    'detected_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _resolvedAtMeta = const VerificationMeta(
+    'resolvedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> resolvedAt = GeneratedColumn<DateTime>(
+    'resolved_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _resolutionNoteMeta = const VerificationMeta(
+    'resolutionNote',
+  );
+  @override
+  late final GeneratedColumn<String> resolutionNote = GeneratedColumn<String>(
+    'resolution_note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    workspaceId,
+    entityType,
+    entityId,
+    cloudId,
+    localRevision,
+    cloudVersion,
+    localSnapshotJson,
+    cloudSnapshotJson,
+    status,
+    detectedAt,
+    resolvedAt,
+    resolutionNote,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_conflicts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncConflict> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('cloud_id')) {
+      context.handle(
+        _cloudIdMeta,
+        cloudId.isAcceptableOrUnknown(data['cloud_id']!, _cloudIdMeta),
+      );
+    }
+    if (data.containsKey('local_revision')) {
+      context.handle(
+        _localRevisionMeta,
+        localRevision.isAcceptableOrUnknown(
+          data['local_revision']!,
+          _localRevisionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_localRevisionMeta);
+    }
+    if (data.containsKey('cloud_version')) {
+      context.handle(
+        _cloudVersionMeta,
+        cloudVersion.isAcceptableOrUnknown(
+          data['cloud_version']!,
+          _cloudVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_cloudVersionMeta);
+    }
+    if (data.containsKey('local_snapshot_json')) {
+      context.handle(
+        _localSnapshotJsonMeta,
+        localSnapshotJson.isAcceptableOrUnknown(
+          data['local_snapshot_json']!,
+          _localSnapshotJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_localSnapshotJsonMeta);
+    }
+    if (data.containsKey('cloud_snapshot_json')) {
+      context.handle(
+        _cloudSnapshotJsonMeta,
+        cloudSnapshotJson.isAcceptableOrUnknown(
+          data['cloud_snapshot_json']!,
+          _cloudSnapshotJsonMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_cloudSnapshotJsonMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('detected_at')) {
+      context.handle(
+        _detectedAtMeta,
+        detectedAt.isAcceptableOrUnknown(data['detected_at']!, _detectedAtMeta),
+      );
+    }
+    if (data.containsKey('resolved_at')) {
+      context.handle(
+        _resolvedAtMeta,
+        resolvedAt.isAcceptableOrUnknown(data['resolved_at']!, _resolvedAtMeta),
+      );
+    }
+    if (data.containsKey('resolution_note')) {
+      context.handle(
+        _resolutionNoteMeta,
+        resolutionNote.isAcceptableOrUnknown(
+          data['resolution_note']!,
+          _resolutionNoteMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncConflict map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncConflict(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      cloudId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_id'],
+      ),
+      localRevision: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}local_revision'],
+      )!,
+      cloudVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cloud_version'],
+      )!,
+      localSnapshotJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_snapshot_json'],
+      )!,
+      cloudSnapshotJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}cloud_snapshot_json'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      detectedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}detected_at'],
+      )!,
+      resolvedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}resolved_at'],
+      ),
+      resolutionNote: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resolution_note'],
+      ),
+    );
+  }
+
+  @override
+  $SyncConflictsTable createAlias(String alias) {
+    return $SyncConflictsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncConflict extends DataClass implements Insertable<SyncConflict> {
+  final String id;
+  final String? workspaceId;
+  final String entityType;
+  final String entityId;
+  final String? cloudId;
+  final int localRevision;
+  final int cloudVersion;
+  final String localSnapshotJson;
+  final String cloudSnapshotJson;
+
+  /// OPEN | RESOLVED_LOCAL | RESOLVED_CLOUD | DISMISSED
+  final String status;
+  final DateTime detectedAt;
+  final DateTime? resolvedAt;
+  final String? resolutionNote;
+  const SyncConflict({
+    required this.id,
+    this.workspaceId,
+    required this.entityType,
+    required this.entityId,
+    this.cloudId,
+    required this.localRevision,
+    required this.cloudVersion,
+    required this.localSnapshotJson,
+    required this.cloudSnapshotJson,
+    required this.status,
+    required this.detectedAt,
+    this.resolvedAt,
+    this.resolutionNote,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['entity_type'] = Variable<String>(entityType);
+    map['entity_id'] = Variable<String>(entityId);
+    if (!nullToAbsent || cloudId != null) {
+      map['cloud_id'] = Variable<String>(cloudId);
+    }
+    map['local_revision'] = Variable<int>(localRevision);
+    map['cloud_version'] = Variable<int>(cloudVersion);
+    map['local_snapshot_json'] = Variable<String>(localSnapshotJson);
+    map['cloud_snapshot_json'] = Variable<String>(cloudSnapshotJson);
+    map['status'] = Variable<String>(status);
+    map['detected_at'] = Variable<DateTime>(detectedAt);
+    if (!nullToAbsent || resolvedAt != null) {
+      map['resolved_at'] = Variable<DateTime>(resolvedAt);
+    }
+    if (!nullToAbsent || resolutionNote != null) {
+      map['resolution_note'] = Variable<String>(resolutionNote);
+    }
+    return map;
+  }
+
+  SyncConflictsCompanion toCompanion(bool nullToAbsent) {
+    return SyncConflictsCompanion(
+      id: Value(id),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      entityType: Value(entityType),
+      entityId: Value(entityId),
+      cloudId: cloudId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudId),
+      localRevision: Value(localRevision),
+      cloudVersion: Value(cloudVersion),
+      localSnapshotJson: Value(localSnapshotJson),
+      cloudSnapshotJson: Value(cloudSnapshotJson),
+      status: Value(status),
+      detectedAt: Value(detectedAt),
+      resolvedAt: resolvedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(resolvedAt),
+      resolutionNote: resolutionNote == null && nullToAbsent
+          ? const Value.absent()
+          : Value(resolutionNote),
+    );
+  }
+
+  factory SyncConflict.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncConflict(
+      id: serializer.fromJson<String>(json['id']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      cloudId: serializer.fromJson<String?>(json['cloudId']),
+      localRevision: serializer.fromJson<int>(json['localRevision']),
+      cloudVersion: serializer.fromJson<int>(json['cloudVersion']),
+      localSnapshotJson: serializer.fromJson<String>(json['localSnapshotJson']),
+      cloudSnapshotJson: serializer.fromJson<String>(json['cloudSnapshotJson']),
+      status: serializer.fromJson<String>(json['status']),
+      detectedAt: serializer.fromJson<DateTime>(json['detectedAt']),
+      resolvedAt: serializer.fromJson<DateTime?>(json['resolvedAt']),
+      resolutionNote: serializer.fromJson<String?>(json['resolutionNote']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'entityType': serializer.toJson<String>(entityType),
+      'entityId': serializer.toJson<String>(entityId),
+      'cloudId': serializer.toJson<String?>(cloudId),
+      'localRevision': serializer.toJson<int>(localRevision),
+      'cloudVersion': serializer.toJson<int>(cloudVersion),
+      'localSnapshotJson': serializer.toJson<String>(localSnapshotJson),
+      'cloudSnapshotJson': serializer.toJson<String>(cloudSnapshotJson),
+      'status': serializer.toJson<String>(status),
+      'detectedAt': serializer.toJson<DateTime>(detectedAt),
+      'resolvedAt': serializer.toJson<DateTime?>(resolvedAt),
+      'resolutionNote': serializer.toJson<String?>(resolutionNote),
+    };
+  }
+
+  SyncConflict copyWith({
+    String? id,
+    Value<String?> workspaceId = const Value.absent(),
+    String? entityType,
+    String? entityId,
+    Value<String?> cloudId = const Value.absent(),
+    int? localRevision,
+    int? cloudVersion,
+    String? localSnapshotJson,
+    String? cloudSnapshotJson,
+    String? status,
+    DateTime? detectedAt,
+    Value<DateTime?> resolvedAt = const Value.absent(),
+    Value<String?> resolutionNote = const Value.absent(),
+  }) => SyncConflict(
+    id: id ?? this.id,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    entityType: entityType ?? this.entityType,
+    entityId: entityId ?? this.entityId,
+    cloudId: cloudId.present ? cloudId.value : this.cloudId,
+    localRevision: localRevision ?? this.localRevision,
+    cloudVersion: cloudVersion ?? this.cloudVersion,
+    localSnapshotJson: localSnapshotJson ?? this.localSnapshotJson,
+    cloudSnapshotJson: cloudSnapshotJson ?? this.cloudSnapshotJson,
+    status: status ?? this.status,
+    detectedAt: detectedAt ?? this.detectedAt,
+    resolvedAt: resolvedAt.present ? resolvedAt.value : this.resolvedAt,
+    resolutionNote: resolutionNote.present
+        ? resolutionNote.value
+        : this.resolutionNote,
+  );
+  SyncConflict copyWithCompanion(SyncConflictsCompanion data) {
+    return SyncConflict(
+      id: data.id.present ? data.id.value : this.id,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      cloudId: data.cloudId.present ? data.cloudId.value : this.cloudId,
+      localRevision: data.localRevision.present
+          ? data.localRevision.value
+          : this.localRevision,
+      cloudVersion: data.cloudVersion.present
+          ? data.cloudVersion.value
+          : this.cloudVersion,
+      localSnapshotJson: data.localSnapshotJson.present
+          ? data.localSnapshotJson.value
+          : this.localSnapshotJson,
+      cloudSnapshotJson: data.cloudSnapshotJson.present
+          ? data.cloudSnapshotJson.value
+          : this.cloudSnapshotJson,
+      status: data.status.present ? data.status.value : this.status,
+      detectedAt: data.detectedAt.present
+          ? data.detectedAt.value
+          : this.detectedAt,
+      resolvedAt: data.resolvedAt.present
+          ? data.resolvedAt.value
+          : this.resolvedAt,
+      resolutionNote: data.resolutionNote.present
+          ? data.resolutionNote.value
+          : this.resolutionNote,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflict(')
+          ..write('id: $id, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('cloudId: $cloudId, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('cloudVersion: $cloudVersion, ')
+          ..write('localSnapshotJson: $localSnapshotJson, ')
+          ..write('cloudSnapshotJson: $cloudSnapshotJson, ')
+          ..write('status: $status, ')
+          ..write('detectedAt: $detectedAt, ')
+          ..write('resolvedAt: $resolvedAt, ')
+          ..write('resolutionNote: $resolutionNote')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    workspaceId,
+    entityType,
+    entityId,
+    cloudId,
+    localRevision,
+    cloudVersion,
+    localSnapshotJson,
+    cloudSnapshotJson,
+    status,
+    detectedAt,
+    resolvedAt,
+    resolutionNote,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncConflict &&
+          other.id == this.id &&
+          other.workspaceId == this.workspaceId &&
+          other.entityType == this.entityType &&
+          other.entityId == this.entityId &&
+          other.cloudId == this.cloudId &&
+          other.localRevision == this.localRevision &&
+          other.cloudVersion == this.cloudVersion &&
+          other.localSnapshotJson == this.localSnapshotJson &&
+          other.cloudSnapshotJson == this.cloudSnapshotJson &&
+          other.status == this.status &&
+          other.detectedAt == this.detectedAt &&
+          other.resolvedAt == this.resolvedAt &&
+          other.resolutionNote == this.resolutionNote);
+}
+
+class SyncConflictsCompanion extends UpdateCompanion<SyncConflict> {
+  final Value<String> id;
+  final Value<String?> workspaceId;
+  final Value<String> entityType;
+  final Value<String> entityId;
+  final Value<String?> cloudId;
+  final Value<int> localRevision;
+  final Value<int> cloudVersion;
+  final Value<String> localSnapshotJson;
+  final Value<String> cloudSnapshotJson;
+  final Value<String> status;
+  final Value<DateTime> detectedAt;
+  final Value<DateTime?> resolvedAt;
+  final Value<String?> resolutionNote;
+  final Value<int> rowid;
+  const SyncConflictsCompanion({
+    this.id = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.cloudId = const Value.absent(),
+    this.localRevision = const Value.absent(),
+    this.cloudVersion = const Value.absent(),
+    this.localSnapshotJson = const Value.absent(),
+    this.cloudSnapshotJson = const Value.absent(),
+    this.status = const Value.absent(),
+    this.detectedAt = const Value.absent(),
+    this.resolvedAt = const Value.absent(),
+    this.resolutionNote = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncConflictsCompanion.insert({
+    required String id,
+    this.workspaceId = const Value.absent(),
+    required String entityType,
+    required String entityId,
+    this.cloudId = const Value.absent(),
+    required int localRevision,
+    required int cloudVersion,
+    required String localSnapshotJson,
+    required String cloudSnapshotJson,
+    this.status = const Value.absent(),
+    this.detectedAt = const Value.absent(),
+    this.resolvedAt = const Value.absent(),
+    this.resolutionNote = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       entityType = Value(entityType),
+       entityId = Value(entityId),
+       localRevision = Value(localRevision),
+       cloudVersion = Value(cloudVersion),
+       localSnapshotJson = Value(localSnapshotJson),
+       cloudSnapshotJson = Value(cloudSnapshotJson);
+  static Insertable<SyncConflict> custom({
+    Expression<String>? id,
+    Expression<String>? workspaceId,
+    Expression<String>? entityType,
+    Expression<String>? entityId,
+    Expression<String>? cloudId,
+    Expression<int>? localRevision,
+    Expression<int>? cloudVersion,
+    Expression<String>? localSnapshotJson,
+    Expression<String>? cloudSnapshotJson,
+    Expression<String>? status,
+    Expression<DateTime>? detectedAt,
+    Expression<DateTime>? resolvedAt,
+    Expression<String>? resolutionNote,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (entityType != null) 'entity_type': entityType,
+      if (entityId != null) 'entity_id': entityId,
+      if (cloudId != null) 'cloud_id': cloudId,
+      if (localRevision != null) 'local_revision': localRevision,
+      if (cloudVersion != null) 'cloud_version': cloudVersion,
+      if (localSnapshotJson != null) 'local_snapshot_json': localSnapshotJson,
+      if (cloudSnapshotJson != null) 'cloud_snapshot_json': cloudSnapshotJson,
+      if (status != null) 'status': status,
+      if (detectedAt != null) 'detected_at': detectedAt,
+      if (resolvedAt != null) 'resolved_at': resolvedAt,
+      if (resolutionNote != null) 'resolution_note': resolutionNote,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncConflictsCompanion copyWith({
+    Value<String>? id,
+    Value<String?>? workspaceId,
+    Value<String>? entityType,
+    Value<String>? entityId,
+    Value<String?>? cloudId,
+    Value<int>? localRevision,
+    Value<int>? cloudVersion,
+    Value<String>? localSnapshotJson,
+    Value<String>? cloudSnapshotJson,
+    Value<String>? status,
+    Value<DateTime>? detectedAt,
+    Value<DateTime?>? resolvedAt,
+    Value<String?>? resolutionNote,
+    Value<int>? rowid,
+  }) {
+    return SyncConflictsCompanion(
+      id: id ?? this.id,
+      workspaceId: workspaceId ?? this.workspaceId,
+      entityType: entityType ?? this.entityType,
+      entityId: entityId ?? this.entityId,
+      cloudId: cloudId ?? this.cloudId,
+      localRevision: localRevision ?? this.localRevision,
+      cloudVersion: cloudVersion ?? this.cloudVersion,
+      localSnapshotJson: localSnapshotJson ?? this.localSnapshotJson,
+      cloudSnapshotJson: cloudSnapshotJson ?? this.cloudSnapshotJson,
+      status: status ?? this.status,
+      detectedAt: detectedAt ?? this.detectedAt,
+      resolvedAt: resolvedAt ?? this.resolvedAt,
+      resolutionNote: resolutionNote ?? this.resolutionNote,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (cloudId.present) {
+      map['cloud_id'] = Variable<String>(cloudId.value);
+    }
+    if (localRevision.present) {
+      map['local_revision'] = Variable<int>(localRevision.value);
+    }
+    if (cloudVersion.present) {
+      map['cloud_version'] = Variable<int>(cloudVersion.value);
+    }
+    if (localSnapshotJson.present) {
+      map['local_snapshot_json'] = Variable<String>(localSnapshotJson.value);
+    }
+    if (cloudSnapshotJson.present) {
+      map['cloud_snapshot_json'] = Variable<String>(cloudSnapshotJson.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (detectedAt.present) {
+      map['detected_at'] = Variable<DateTime>(detectedAt.value);
+    }
+    if (resolvedAt.present) {
+      map['resolved_at'] = Variable<DateTime>(resolvedAt.value);
+    }
+    if (resolutionNote.present) {
+      map['resolution_note'] = Variable<String>(resolutionNote.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncConflictsCompanion(')
+          ..write('id: $id, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('cloudId: $cloudId, ')
+          ..write('localRevision: $localRevision, ')
+          ..write('cloudVersion: $cloudVersion, ')
+          ..write('localSnapshotJson: $localSnapshotJson, ')
+          ..write('cloudSnapshotJson: $cloudSnapshotJson, ')
+          ..write('status: $status, ')
+          ..write('detectedAt: $detectedAt, ')
+          ..write('resolvedAt: $resolvedAt, ')
+          ..write('resolutionNote: $resolutionNote, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncMetadataTable extends SyncMetadata
+    with TableInfo<$SyncMetadataTable, SyncMetadataData> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncMetadataTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _keyMeta = const VerificationMeta('key');
+  @override
+  late final GeneratedColumn<String> key = GeneratedColumn<String>(
+    'key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _valueMeta = const VerificationMeta('value');
+  @override
+  late final GeneratedColumn<String> value = GeneratedColumn<String>(
+    'value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [key, workspaceId, value, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_metadata';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncMetadataData> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('key')) {
+      context.handle(
+        _keyMeta,
+        key.isAcceptableOrUnknown(data['key']!, _keyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_keyMeta);
+    }
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('value')) {
+      context.handle(
+        _valueMeta,
+        value.isAcceptableOrUnknown(data['value']!, _valueMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valueMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {key};
+  @override
+  SyncMetadataData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncMetadataData(
+      key: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}key'],
+      )!,
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      ),
+      value: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}value'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncMetadataTable createAlias(String alias) {
+    return $SyncMetadataTable(attachedDatabase, alias);
+  }
+}
+
+class SyncMetadataData extends DataClass
+    implements Insertable<SyncMetadataData> {
+  final String key;
+  final String? workspaceId;
+  final String value;
+  final DateTime updatedAt;
+  const SyncMetadataData({
+    required this.key,
+    this.workspaceId,
+    required this.value,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['key'] = Variable<String>(key);
+    if (!nullToAbsent || workspaceId != null) {
+      map['workspace_id'] = Variable<String>(workspaceId);
+    }
+    map['value'] = Variable<String>(value);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SyncMetadataCompanion toCompanion(bool nullToAbsent) {
+    return SyncMetadataCompanion(
+      key: Value(key),
+      workspaceId: workspaceId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(workspaceId),
+      value: Value(value),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SyncMetadataData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncMetadataData(
+      key: serializer.fromJson<String>(json['key']),
+      workspaceId: serializer.fromJson<String?>(json['workspaceId']),
+      value: serializer.fromJson<String>(json['value']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'key': serializer.toJson<String>(key),
+      'workspaceId': serializer.toJson<String?>(workspaceId),
+      'value': serializer.toJson<String>(value),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SyncMetadataData copyWith({
+    String? key,
+    Value<String?> workspaceId = const Value.absent(),
+    String? value,
+    DateTime? updatedAt,
+  }) => SyncMetadataData(
+    key: key ?? this.key,
+    workspaceId: workspaceId.present ? workspaceId.value : this.workspaceId,
+    value: value ?? this.value,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SyncMetadataData copyWithCompanion(SyncMetadataCompanion data) {
+    return SyncMetadataData(
+      key: data.key.present ? data.key.value : this.key,
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      value: data.value.present ? data.value.value : this.value,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncMetadataData(')
+          ..write('key: $key, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('value: $value, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(key, workspaceId, value, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncMetadataData &&
+          other.key == this.key &&
+          other.workspaceId == this.workspaceId &&
+          other.value == this.value &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SyncMetadataCompanion extends UpdateCompanion<SyncMetadataData> {
+  final Value<String> key;
+  final Value<String?> workspaceId;
+  final Value<String> value;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const SyncMetadataCompanion({
+    this.key = const Value.absent(),
+    this.workspaceId = const Value.absent(),
+    this.value = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncMetadataCompanion.insert({
+    required String key,
+    this.workspaceId = const Value.absent(),
+    required String value,
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : key = Value(key),
+       value = Value(value);
+  static Insertable<SyncMetadataData> custom({
+    Expression<String>? key,
+    Expression<String>? workspaceId,
+    Expression<String>? value,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (key != null) 'key': key,
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (value != null) 'value': value,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncMetadataCompanion copyWith({
+    Value<String>? key,
+    Value<String?>? workspaceId,
+    Value<String>? value,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SyncMetadataCompanion(
+      key: key ?? this.key,
+      workspaceId: workspaceId ?? this.workspaceId,
+      value: value ?? this.value,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (key.present) {
+      map['key'] = Variable<String>(key.value);
+    }
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (value.present) {
+      map['value'] = Variable<String>(value.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncMetadataCompanion(')
+          ..write('key: $key, ')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('value: $value, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $IntegrityIssuesTable extends IntegrityIssues
+    with TableInfo<$IntegrityIssuesTable, IntegrityIssue> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $IntegrityIssuesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _detectedAtMeta = const VerificationMeta(
+    'detectedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> detectedAt = GeneratedColumn<DateTime>(
+    'detected_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _schemaVersionMeta = const VerificationMeta(
+    'schemaVersion',
+  );
+  @override
+  late final GeneratedColumn<int> schemaVersion = GeneratedColumn<int>(
+    'schema_version',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _issueTypeMeta = const VerificationMeta(
+    'issueType',
+  );
+  @override
+  late final GeneratedColumn<String> issueType = GeneratedColumn<String>(
+    'issue_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityTypeMeta = const VerificationMeta(
+    'entityType',
+  );
+  @override
+  late final GeneratedColumn<String> entityType = GeneratedColumn<String>(
+    'entity_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _parentTableMeta = const VerificationMeta(
+    'parentTable',
+  );
+  @override
+  late final GeneratedColumn<String> parentTable = GeneratedColumn<String>(
+    'parent_table',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _detailsMeta = const VerificationMeta(
+    'details',
+  );
+  @override
+  late final GeneratedColumn<String> details = GeneratedColumn<String>(
+    'details',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rawRecordJsonMeta = const VerificationMeta(
+    'rawRecordJson',
+  );
+  @override
+  late final GeneratedColumn<String> rawRecordJson = GeneratedColumn<String>(
+    'raw_record_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _resolutionStatusMeta = const VerificationMeta(
+    'resolutionStatus',
+  );
+  @override
+  late final GeneratedColumn<String> resolutionStatus = GeneratedColumn<String>(
+    'resolution_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('UNRESOLVED'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    detectedAt,
+    schemaVersion,
+    issueType,
+    entityType,
+    entityId,
+    parentTable,
+    details,
+    rawRecordJson,
+    resolutionStatus,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'integrity_issues';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<IntegrityIssue> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('detected_at')) {
+      context.handle(
+        _detectedAtMeta,
+        detectedAt.isAcceptableOrUnknown(data['detected_at']!, _detectedAtMeta),
+      );
+    }
+    if (data.containsKey('schema_version')) {
+      context.handle(
+        _schemaVersionMeta,
+        schemaVersion.isAcceptableOrUnknown(
+          data['schema_version']!,
+          _schemaVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_schemaVersionMeta);
+    }
+    if (data.containsKey('issue_type')) {
+      context.handle(
+        _issueTypeMeta,
+        issueType.isAcceptableOrUnknown(data['issue_type']!, _issueTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_issueTypeMeta);
+    }
+    if (data.containsKey('entity_type')) {
+      context.handle(
+        _entityTypeMeta,
+        entityType.isAcceptableOrUnknown(data['entity_type']!, _entityTypeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityTypeMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    }
+    if (data.containsKey('parent_table')) {
+      context.handle(
+        _parentTableMeta,
+        parentTable.isAcceptableOrUnknown(
+          data['parent_table']!,
+          _parentTableMeta,
+        ),
+      );
+    }
+    if (data.containsKey('details')) {
+      context.handle(
+        _detailsMeta,
+        details.isAcceptableOrUnknown(data['details']!, _detailsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_detailsMeta);
+    }
+    if (data.containsKey('raw_record_json')) {
+      context.handle(
+        _rawRecordJsonMeta,
+        rawRecordJson.isAcceptableOrUnknown(
+          data['raw_record_json']!,
+          _rawRecordJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('resolution_status')) {
+      context.handle(
+        _resolutionStatusMeta,
+        resolutionStatus.isAcceptableOrUnknown(
+          data['resolution_status']!,
+          _resolutionStatusMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  IntegrityIssue map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return IntegrityIssue(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      detectedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}detected_at'],
+      )!,
+      schemaVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}schema_version'],
+      )!,
+      issueType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}issue_type'],
+      )!,
+      entityType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_type'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      ),
+      parentTable: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_table'],
+      ),
+      details: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}details'],
+      )!,
+      rawRecordJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}raw_record_json'],
+      ),
+      resolutionStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}resolution_status'],
+      )!,
+    );
+  }
+
+  @override
+  $IntegrityIssuesTable createAlias(String alias) {
+    return $IntegrityIssuesTable(attachedDatabase, alias);
+  }
+}
+
+class IntegrityIssue extends DataClass implements Insertable<IntegrityIssue> {
+  final String id;
+  final DateTime detectedAt;
+  final int schemaVersion;
+  final String issueType;
+  final String entityType;
+  final String? entityId;
+  final String? parentTable;
+  final String details;
+  final String? rawRecordJson;
+
+  /// REPAIRED | QUARANTINED | UNRESOLVED
+  final String resolutionStatus;
+  const IntegrityIssue({
+    required this.id,
+    required this.detectedAt,
+    required this.schemaVersion,
+    required this.issueType,
+    required this.entityType,
+    this.entityId,
+    this.parentTable,
+    required this.details,
+    this.rawRecordJson,
+    required this.resolutionStatus,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['detected_at'] = Variable<DateTime>(detectedAt);
+    map['schema_version'] = Variable<int>(schemaVersion);
+    map['issue_type'] = Variable<String>(issueType);
+    map['entity_type'] = Variable<String>(entityType);
+    if (!nullToAbsent || entityId != null) {
+      map['entity_id'] = Variable<String>(entityId);
+    }
+    if (!nullToAbsent || parentTable != null) {
+      map['parent_table'] = Variable<String>(parentTable);
+    }
+    map['details'] = Variable<String>(details);
+    if (!nullToAbsent || rawRecordJson != null) {
+      map['raw_record_json'] = Variable<String>(rawRecordJson);
+    }
+    map['resolution_status'] = Variable<String>(resolutionStatus);
+    return map;
+  }
+
+  IntegrityIssuesCompanion toCompanion(bool nullToAbsent) {
+    return IntegrityIssuesCompanion(
+      id: Value(id),
+      detectedAt: Value(detectedAt),
+      schemaVersion: Value(schemaVersion),
+      issueType: Value(issueType),
+      entityType: Value(entityType),
+      entityId: entityId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(entityId),
+      parentTable: parentTable == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentTable),
+      details: Value(details),
+      rawRecordJson: rawRecordJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(rawRecordJson),
+      resolutionStatus: Value(resolutionStatus),
+    );
+  }
+
+  factory IntegrityIssue.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return IntegrityIssue(
+      id: serializer.fromJson<String>(json['id']),
+      detectedAt: serializer.fromJson<DateTime>(json['detectedAt']),
+      schemaVersion: serializer.fromJson<int>(json['schemaVersion']),
+      issueType: serializer.fromJson<String>(json['issueType']),
+      entityType: serializer.fromJson<String>(json['entityType']),
+      entityId: serializer.fromJson<String?>(json['entityId']),
+      parentTable: serializer.fromJson<String?>(json['parentTable']),
+      details: serializer.fromJson<String>(json['details']),
+      rawRecordJson: serializer.fromJson<String?>(json['rawRecordJson']),
+      resolutionStatus: serializer.fromJson<String>(json['resolutionStatus']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'detectedAt': serializer.toJson<DateTime>(detectedAt),
+      'schemaVersion': serializer.toJson<int>(schemaVersion),
+      'issueType': serializer.toJson<String>(issueType),
+      'entityType': serializer.toJson<String>(entityType),
+      'entityId': serializer.toJson<String?>(entityId),
+      'parentTable': serializer.toJson<String?>(parentTable),
+      'details': serializer.toJson<String>(details),
+      'rawRecordJson': serializer.toJson<String?>(rawRecordJson),
+      'resolutionStatus': serializer.toJson<String>(resolutionStatus),
+    };
+  }
+
+  IntegrityIssue copyWith({
+    String? id,
+    DateTime? detectedAt,
+    int? schemaVersion,
+    String? issueType,
+    String? entityType,
+    Value<String?> entityId = const Value.absent(),
+    Value<String?> parentTable = const Value.absent(),
+    String? details,
+    Value<String?> rawRecordJson = const Value.absent(),
+    String? resolutionStatus,
+  }) => IntegrityIssue(
+    id: id ?? this.id,
+    detectedAt: detectedAt ?? this.detectedAt,
+    schemaVersion: schemaVersion ?? this.schemaVersion,
+    issueType: issueType ?? this.issueType,
+    entityType: entityType ?? this.entityType,
+    entityId: entityId.present ? entityId.value : this.entityId,
+    parentTable: parentTable.present ? parentTable.value : this.parentTable,
+    details: details ?? this.details,
+    rawRecordJson: rawRecordJson.present
+        ? rawRecordJson.value
+        : this.rawRecordJson,
+    resolutionStatus: resolutionStatus ?? this.resolutionStatus,
+  );
+  IntegrityIssue copyWithCompanion(IntegrityIssuesCompanion data) {
+    return IntegrityIssue(
+      id: data.id.present ? data.id.value : this.id,
+      detectedAt: data.detectedAt.present
+          ? data.detectedAt.value
+          : this.detectedAt,
+      schemaVersion: data.schemaVersion.present
+          ? data.schemaVersion.value
+          : this.schemaVersion,
+      issueType: data.issueType.present ? data.issueType.value : this.issueType,
+      entityType: data.entityType.present
+          ? data.entityType.value
+          : this.entityType,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      parentTable: data.parentTable.present
+          ? data.parentTable.value
+          : this.parentTable,
+      details: data.details.present ? data.details.value : this.details,
+      rawRecordJson: data.rawRecordJson.present
+          ? data.rawRecordJson.value
+          : this.rawRecordJson,
+      resolutionStatus: data.resolutionStatus.present
+          ? data.resolutionStatus.value
+          : this.resolutionStatus,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('IntegrityIssue(')
+          ..write('id: $id, ')
+          ..write('detectedAt: $detectedAt, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('issueType: $issueType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('parentTable: $parentTable, ')
+          ..write('details: $details, ')
+          ..write('rawRecordJson: $rawRecordJson, ')
+          ..write('resolutionStatus: $resolutionStatus')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    detectedAt,
+    schemaVersion,
+    issueType,
+    entityType,
+    entityId,
+    parentTable,
+    details,
+    rawRecordJson,
+    resolutionStatus,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is IntegrityIssue &&
+          other.id == this.id &&
+          other.detectedAt == this.detectedAt &&
+          other.schemaVersion == this.schemaVersion &&
+          other.issueType == this.issueType &&
+          other.entityType == this.entityType &&
+          other.entityId == this.entityId &&
+          other.parentTable == this.parentTable &&
+          other.details == this.details &&
+          other.rawRecordJson == this.rawRecordJson &&
+          other.resolutionStatus == this.resolutionStatus);
+}
+
+class IntegrityIssuesCompanion extends UpdateCompanion<IntegrityIssue> {
+  final Value<String> id;
+  final Value<DateTime> detectedAt;
+  final Value<int> schemaVersion;
+  final Value<String> issueType;
+  final Value<String> entityType;
+  final Value<String?> entityId;
+  final Value<String?> parentTable;
+  final Value<String> details;
+  final Value<String?> rawRecordJson;
+  final Value<String> resolutionStatus;
+  final Value<int> rowid;
+  const IntegrityIssuesCompanion({
+    this.id = const Value.absent(),
+    this.detectedAt = const Value.absent(),
+    this.schemaVersion = const Value.absent(),
+    this.issueType = const Value.absent(),
+    this.entityType = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.parentTable = const Value.absent(),
+    this.details = const Value.absent(),
+    this.rawRecordJson = const Value.absent(),
+    this.resolutionStatus = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  IntegrityIssuesCompanion.insert({
+    required String id,
+    this.detectedAt = const Value.absent(),
+    required int schemaVersion,
+    required String issueType,
+    required String entityType,
+    this.entityId = const Value.absent(),
+    this.parentTable = const Value.absent(),
+    required String details,
+    this.rawRecordJson = const Value.absent(),
+    this.resolutionStatus = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       schemaVersion = Value(schemaVersion),
+       issueType = Value(issueType),
+       entityType = Value(entityType),
+       details = Value(details);
+  static Insertable<IntegrityIssue> custom({
+    Expression<String>? id,
+    Expression<DateTime>? detectedAt,
+    Expression<int>? schemaVersion,
+    Expression<String>? issueType,
+    Expression<String>? entityType,
+    Expression<String>? entityId,
+    Expression<String>? parentTable,
+    Expression<String>? details,
+    Expression<String>? rawRecordJson,
+    Expression<String>? resolutionStatus,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (detectedAt != null) 'detected_at': detectedAt,
+      if (schemaVersion != null) 'schema_version': schemaVersion,
+      if (issueType != null) 'issue_type': issueType,
+      if (entityType != null) 'entity_type': entityType,
+      if (entityId != null) 'entity_id': entityId,
+      if (parentTable != null) 'parent_table': parentTable,
+      if (details != null) 'details': details,
+      if (rawRecordJson != null) 'raw_record_json': rawRecordJson,
+      if (resolutionStatus != null) 'resolution_status': resolutionStatus,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  IntegrityIssuesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? detectedAt,
+    Value<int>? schemaVersion,
+    Value<String>? issueType,
+    Value<String>? entityType,
+    Value<String?>? entityId,
+    Value<String?>? parentTable,
+    Value<String>? details,
+    Value<String?>? rawRecordJson,
+    Value<String>? resolutionStatus,
+    Value<int>? rowid,
+  }) {
+    return IntegrityIssuesCompanion(
+      id: id ?? this.id,
+      detectedAt: detectedAt ?? this.detectedAt,
+      schemaVersion: schemaVersion ?? this.schemaVersion,
+      issueType: issueType ?? this.issueType,
+      entityType: entityType ?? this.entityType,
+      entityId: entityId ?? this.entityId,
+      parentTable: parentTable ?? this.parentTable,
+      details: details ?? this.details,
+      rawRecordJson: rawRecordJson ?? this.rawRecordJson,
+      resolutionStatus: resolutionStatus ?? this.resolutionStatus,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (detectedAt.present) {
+      map['detected_at'] = Variable<DateTime>(detectedAt.value);
+    }
+    if (schemaVersion.present) {
+      map['schema_version'] = Variable<int>(schemaVersion.value);
+    }
+    if (issueType.present) {
+      map['issue_type'] = Variable<String>(issueType.value);
+    }
+    if (entityType.present) {
+      map['entity_type'] = Variable<String>(entityType.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (parentTable.present) {
+      map['parent_table'] = Variable<String>(parentTable.value);
+    }
+    if (details.present) {
+      map['details'] = Variable<String>(details.value);
+    }
+    if (rawRecordJson.present) {
+      map['raw_record_json'] = Variable<String>(rawRecordJson.value);
+    }
+    if (resolutionStatus.present) {
+      map['resolution_status'] = Variable<String>(resolutionStatus.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('IntegrityIssuesCompanion(')
+          ..write('id: $id, ')
+          ..write('detectedAt: $detectedAt, ')
+          ..write('schemaVersion: $schemaVersion, ')
+          ..write('issueType: $issueType, ')
+          ..write('entityType: $entityType, ')
+          ..write('entityId: $entityId, ')
+          ..write('parentTable: $parentTable, ')
+          ..write('details: $details, ')
+          ..write('rawRecordJson: $rawRecordJson, ')
+          ..write('resolutionStatus: $resolutionStatus, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -9217,6 +22280,8 @@ abstract class _$WisteriaDatabase extends GeneratedDatabase {
     this,
   );
   late final $ExaminationsTable examinations = $ExaminationsTable(this);
+  late final $ExaminationAmendmentsTable examinationAmendments =
+      $ExaminationAmendmentsTable(this);
   late final $MedicalImagesTable medicalImages = $MedicalImagesTable(this);
   late final $MedicalModelsTable medicalModels = $MedicalModelsTable(this);
   late final $ModelVersionsTable modelVersions = $ModelVersionsTable(this);
@@ -9229,7 +22294,18 @@ abstract class _$WisteriaDatabase extends GeneratedDatabase {
   late final $EvidenceTable evidence = $EvidenceTable(this);
   late final $DoctorReviewsTable doctorReviews = $DoctorReviewsTable(this);
   late final $FinalReportsTable finalReports = $FinalReportsTable(this);
+  late final $LocalWorkspacesTable localWorkspaces = $LocalWorkspacesTable(
+    this,
+  );
+  late final $CloudIdMappingsTable cloudIdMappings = $CloudIdMappingsTable(
+    this,
+  );
   late final $SyncItemsTable syncItems = $SyncItemsTable(this);
+  late final $SyncConflictsTable syncConflicts = $SyncConflictsTable(this);
+  late final $SyncMetadataTable syncMetadata = $SyncMetadataTable(this);
+  late final $IntegrityIssuesTable integrityIssues = $IntegrityIssuesTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -9242,6 +22318,7 @@ abstract class _$WisteriaDatabase extends GeneratedDatabase {
     previousTestResults,
     medicalDocuments,
     examinations,
+    examinationAmendments,
     medicalImages,
     medicalModels,
     modelVersions,
@@ -9252,12 +22329,27 @@ abstract class _$WisteriaDatabase extends GeneratedDatabase {
     evidence,
     doctorReviews,
     finalReports,
+    localWorkspaces,
+    cloudIdMappings,
     syncItems,
+    syncConflicts,
+    syncMetadata,
+    integrityIssues,
   ];
 }
 
 typedef $$DoctorProfilesTableCreateCompanionBuilder =
     DoctorProfilesCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String doctorName,
       Value<String?> specialization,
@@ -9268,10 +22360,25 @@ typedef $$DoctorProfilesTableCreateCompanionBuilder =
       Value<String?> signature,
       Value<String?> documentPath,
       Value<String?> documentFileName,
+      Value<String?> documentRelativePath,
+      Value<String?> documentChecksum,
+      Value<int?> documentByteCount,
+      Value<String?> documentStoragePath,
+      Value<String> documentFileSyncStatus,
       Value<int> rowid,
     });
 typedef $$DoctorProfilesTableUpdateCompanionBuilder =
     DoctorProfilesCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> doctorName,
       Value<String?> specialization,
@@ -9282,8 +22389,53 @@ typedef $$DoctorProfilesTableUpdateCompanionBuilder =
       Value<String?> signature,
       Value<String?> documentPath,
       Value<String?> documentFileName,
+      Value<String?> documentRelativePath,
+      Value<String?> documentChecksum,
+      Value<int?> documentByteCount,
+      Value<String?> documentStoragePath,
+      Value<String> documentFileSyncStatus,
       Value<int> rowid,
     });
+
+final class $$DoctorProfilesTableReferences
+    extends
+        BaseReferences<
+          _$WisteriaDatabase,
+          $DoctorProfilesTable,
+          DoctorProfile
+        > {
+  $$DoctorProfilesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<
+    $ExaminationAmendmentsTable,
+    List<ExaminationAmendment>
+  >
+  _examinationAmendmentsRefsTable(_$WisteriaDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.examinationAmendments,
+        aliasName:
+            'doctor_profiles__id__examination_amendments__author_doctor_id',
+      );
+
+  $$ExaminationAmendmentsTableProcessedTableManager
+  get examinationAmendmentsRefs {
+    final manager = $$ExaminationAmendmentsTableTableManager(
+      $_db,
+      $_db.examinationAmendments,
+    ).filter((f) => f.authorDoctorId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _examinationAmendmentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
 
 class $$DoctorProfilesTableFilterComposer
     extends Composer<_$WisteriaDatabase, $DoctorProfilesTable> {
@@ -9294,6 +22446,56 @@ class $$DoctorProfilesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -9343,6 +22545,57 @@ class $$DoctorProfilesTableFilterComposer
     column: $table.documentFileName,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<String> get documentRelativePath => $composableBuilder(
+    column: $table.documentRelativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentChecksum => $composableBuilder(
+    column: $table.documentChecksum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get documentByteCount => $composableBuilder(
+    column: $table.documentByteCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentStoragePath => $composableBuilder(
+    column: $table.documentStoragePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get documentFileSyncStatus => $composableBuilder(
+    column: $table.documentFileSyncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> examinationAmendmentsRefs(
+    Expression<bool> Function($$ExaminationAmendmentsTableFilterComposer f) f,
+  ) {
+    final $$ExaminationAmendmentsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.examinationAmendments,
+          getReferencedColumn: (t) => t.authorDoctorId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExaminationAmendmentsTableFilterComposer(
+                $db: $db,
+                $table: $db.examinationAmendments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$DoctorProfilesTableOrderingComposer
@@ -9354,6 +22607,56 @@ class $$DoctorProfilesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -9403,6 +22706,31 @@ class $$DoctorProfilesTableOrderingComposer
     column: $table.documentFileName,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get documentRelativePath => $composableBuilder(
+    column: $table.documentRelativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentChecksum => $composableBuilder(
+    column: $table.documentChecksum,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get documentByteCount => $composableBuilder(
+    column: $table.documentByteCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentStoragePath => $composableBuilder(
+    column: $table.documentStoragePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get documentFileSyncStatus => $composableBuilder(
+    column: $table.documentFileSyncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DoctorProfilesTableAnnotationComposer
@@ -9414,6 +22742,48 @@ class $$DoctorProfilesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -9457,6 +22827,57 @@ class $$DoctorProfilesTableAnnotationComposer
     column: $table.documentFileName,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get documentRelativePath => $composableBuilder(
+    column: $table.documentRelativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get documentChecksum => $composableBuilder(
+    column: $table.documentChecksum,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get documentByteCount => $composableBuilder(
+    column: $table.documentByteCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get documentStoragePath => $composableBuilder(
+    column: $table.documentStoragePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get documentFileSyncStatus => $composableBuilder(
+    column: $table.documentFileSyncStatus,
+    builder: (column) => column,
+  );
+
+  Expression<T> examinationAmendmentsRefs<T extends Object>(
+    Expression<T> Function($$ExaminationAmendmentsTableAnnotationComposer a) f,
+  ) {
+    final $$ExaminationAmendmentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.examinationAmendments,
+          getReferencedColumn: (t) => t.authorDoctorId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExaminationAmendmentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.examinationAmendments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$DoctorProfilesTableTableManager
@@ -9470,16 +22891,9 @@ class $$DoctorProfilesTableTableManager
           $$DoctorProfilesTableAnnotationComposer,
           $$DoctorProfilesTableCreateCompanionBuilder,
           $$DoctorProfilesTableUpdateCompanionBuilder,
-          (
-            DoctorProfile,
-            BaseReferences<
-              _$WisteriaDatabase,
-              $DoctorProfilesTable,
-              DoctorProfile
-            >,
-          ),
+          (DoctorProfile, $$DoctorProfilesTableReferences),
           DoctorProfile,
-          PrefetchHooks Function()
+          PrefetchHooks Function({bool examinationAmendmentsRefs})
         > {
   $$DoctorProfilesTableTableManager(
     _$WisteriaDatabase db,
@@ -9496,6 +22910,16 @@ class $$DoctorProfilesTableTableManager
               $$DoctorProfilesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> doctorName = const Value.absent(),
                 Value<String?> specialization = const Value.absent(),
@@ -9506,8 +22930,23 @@ class $$DoctorProfilesTableTableManager
                 Value<String?> signature = const Value.absent(),
                 Value<String?> documentPath = const Value.absent(),
                 Value<String?> documentFileName = const Value.absent(),
+                Value<String?> documentRelativePath = const Value.absent(),
+                Value<String?> documentChecksum = const Value.absent(),
+                Value<int?> documentByteCount = const Value.absent(),
+                Value<String?> documentStoragePath = const Value.absent(),
+                Value<String> documentFileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DoctorProfilesCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 doctorName: doctorName,
                 specialization: specialization,
@@ -9518,10 +22957,25 @@ class $$DoctorProfilesTableTableManager
                 signature: signature,
                 documentPath: documentPath,
                 documentFileName: documentFileName,
+                documentRelativePath: documentRelativePath,
+                documentChecksum: documentChecksum,
+                documentByteCount: documentByteCount,
+                documentStoragePath: documentStoragePath,
+                documentFileSyncStatus: documentFileSyncStatus,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String doctorName,
                 Value<String?> specialization = const Value.absent(),
@@ -9532,8 +22986,23 @@ class $$DoctorProfilesTableTableManager
                 Value<String?> signature = const Value.absent(),
                 Value<String?> documentPath = const Value.absent(),
                 Value<String?> documentFileName = const Value.absent(),
+                Value<String?> documentRelativePath = const Value.absent(),
+                Value<String?> documentChecksum = const Value.absent(),
+                Value<int?> documentByteCount = const Value.absent(),
+                Value<String?> documentStoragePath = const Value.absent(),
+                Value<String> documentFileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DoctorProfilesCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 doctorName: doctorName,
                 specialization: specialization,
@@ -9544,21 +23013,55 @@ class $$DoctorProfilesTableTableManager
                 signature: signature,
                 documentPath: documentPath,
                 documentFileName: documentFileName,
+                documentRelativePath: documentRelativePath,
+                documentChecksum: documentChecksum,
+                documentByteCount: documentByteCount,
+                documentStoragePath: documentStoragePath,
+                documentFileSyncStatus: documentFileSyncStatus,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
                   e.readTable<$DoctorProfilesTable, DoctorProfile>(table),
-                  BaseReferences<
-                    _$WisteriaDatabase,
-                    $DoctorProfilesTable,
-                    DoctorProfile
-                  >(db, table, e),
+                  $$DoctorProfilesTableReferences(db, table, e),
                 ),
               )
               .toList(),
-          prefetchHooksCallback: null,
+          prefetchHooksCallback: ({examinationAmendmentsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (examinationAmendmentsRefs) db.examinationAmendments,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (examinationAmendmentsRefs)
+                    await $_getPrefetchedData<
+                      DoctorProfile,
+                      $DoctorProfilesTable,
+                      ExaminationAmendment
+                    >(
+                      currentTable: table,
+                      referencedTable: $$DoctorProfilesTableReferences
+                          ._examinationAmendmentsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$DoctorProfilesTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).examinationAmendmentsRefs,
+                      referencedItemsForCurrentItem: (item, referencedItems) =>
+                          referencedItems.where(
+                            (e) => e.authorDoctorId == item.id,
+                          ),
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
         ),
       );
 }
@@ -9573,15 +23076,22 @@ typedef $$DoctorProfilesTableProcessedTableManager =
       $$DoctorProfilesTableAnnotationComposer,
       $$DoctorProfilesTableCreateCompanionBuilder,
       $$DoctorProfilesTableUpdateCompanionBuilder,
-      (
-        DoctorProfile,
-        BaseReferences<_$WisteriaDatabase, $DoctorProfilesTable, DoctorProfile>,
-      ),
+      (DoctorProfile, $$DoctorProfilesTableReferences),
       DoctorProfile,
-      PrefetchHooks Function()
+      PrefetchHooks Function({bool examinationAmendmentsRefs})
     >;
 typedef $$PatientsTableCreateCompanionBuilder =
     PatientsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String name,
       Value<String?> phoneNumber,
@@ -9595,6 +23105,16 @@ typedef $$PatientsTableCreateCompanionBuilder =
     });
 typedef $$PatientsTableUpdateCompanionBuilder =
     PatientsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> name,
       Value<String?> phoneNumber,
@@ -9734,6 +23254,56 @@ class $$PatientsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -9918,6 +23488,56 @@ class $$PatientsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -9973,6 +23593,48 @@ class $$PatientsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -10174,6 +23836,16 @@ class $$PatientsTableTableManager
               $$PatientsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> phoneNumber = const Value.absent(),
@@ -10185,6 +23857,16 @@ class $$PatientsTableTableManager
                 Value<String?> address = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PatientsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 name: name,
                 phoneNumber: phoneNumber,
@@ -10198,6 +23880,16 @@ class $$PatientsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String name,
                 Value<String?> phoneNumber = const Value.absent(),
@@ -10209,6 +23901,16 @@ class $$PatientsTableTableManager
                 Value<String?> address = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PatientsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 name: name,
                 phoneNumber: phoneNumber,
@@ -10384,6 +24086,16 @@ typedef $$PatientsTableProcessedTableManager =
     >;
 typedef $$PreviousMedicalInformationsTableCreateCompanionBuilder =
     PreviousMedicalInformationsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String patientId,
       required String title,
@@ -10394,6 +24106,16 @@ typedef $$PreviousMedicalInformationsTableCreateCompanionBuilder =
     });
 typedef $$PreviousMedicalInformationsTableUpdateCompanionBuilder =
     PreviousMedicalInformationsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> patientId,
       Value<String> title,
@@ -10443,6 +24165,56 @@ class $$PreviousMedicalInformationsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -10501,6 +24273,56 @@ class $$PreviousMedicalInformationsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -10559,6 +24381,48 @@ class $$PreviousMedicalInformationsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -10644,6 +24508,16 @@ class $$PreviousMedicalInformationsTableTableManager
               ),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> patientId = const Value.absent(),
                 Value<String> title = const Value.absent(),
@@ -10652,6 +24526,16 @@ class $$PreviousMedicalInformationsTableTableManager
                 Value<DateTime?> dateOrPeriod = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PreviousMedicalInformationsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 title: title,
@@ -10662,6 +24546,16 @@ class $$PreviousMedicalInformationsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String patientId,
                 required String title,
@@ -10670,6 +24564,16 @@ class $$PreviousMedicalInformationsTableTableManager
                 Value<DateTime?> dateOrPeriod = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PreviousMedicalInformationsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 title: title,
@@ -10755,6 +24659,16 @@ typedef $$PreviousMedicalInformationsTableProcessedTableManager =
     >;
 typedef $$PreviousMedicationsTableCreateCompanionBuilder =
     PreviousMedicationsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String patientId,
       required String medicineName,
@@ -10767,6 +24681,16 @@ typedef $$PreviousMedicationsTableCreateCompanionBuilder =
     });
 typedef $$PreviousMedicationsTableUpdateCompanionBuilder =
     PreviousMedicationsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> patientId,
       Value<String> medicineName,
@@ -10818,6 +24742,56 @@ class $$PreviousMedicationsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -10886,6 +24860,56 @@ class $$PreviousMedicationsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -10954,6 +24978,48 @@ class $$PreviousMedicationsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -11041,6 +25107,16 @@ class $$PreviousMedicationsTableTableManager
               ),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> patientId = const Value.absent(),
                 Value<String> medicineName = const Value.absent(),
@@ -11051,6 +25127,16 @@ class $$PreviousMedicationsTableTableManager
                 Value<DateTime?> dateOrPeriod = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PreviousMedicationsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 medicineName: medicineName,
@@ -11063,6 +25149,16 @@ class $$PreviousMedicationsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String patientId,
                 required String medicineName,
@@ -11073,6 +25169,16 @@ class $$PreviousMedicationsTableTableManager
                 Value<DateTime?> dateOrPeriod = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PreviousMedicationsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 medicineName: medicineName,
@@ -11156,6 +25262,16 @@ typedef $$PreviousMedicationsTableProcessedTableManager =
     >;
 typedef $$PreviousTestResultsTableCreateCompanionBuilder =
     PreviousTestResultsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String patientId,
       required String testName,
@@ -11168,6 +25284,16 @@ typedef $$PreviousTestResultsTableCreateCompanionBuilder =
     });
 typedef $$PreviousTestResultsTableUpdateCompanionBuilder =
     PreviousTestResultsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> patientId,
       Value<String> testName,
@@ -11219,6 +25345,56 @@ class $$PreviousTestResultsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -11287,6 +25463,56 @@ class $$PreviousTestResultsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -11355,6 +25581,48 @@ class $$PreviousTestResultsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -11440,6 +25708,16 @@ class $$PreviousTestResultsTableTableManager
               ),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> patientId = const Value.absent(),
                 Value<String> testName = const Value.absent(),
@@ -11450,6 +25728,16 @@ class $$PreviousTestResultsTableTableManager
                 Value<String?> keyFindings = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PreviousTestResultsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 testName: testName,
@@ -11462,6 +25750,16 @@ class $$PreviousTestResultsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String patientId,
                 required String testName,
@@ -11472,6 +25770,16 @@ class $$PreviousTestResultsTableTableManager
                 Value<String?> keyFindings = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PreviousTestResultsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 testName: testName,
@@ -11555,6 +25863,16 @@ typedef $$PreviousTestResultsTableProcessedTableManager =
     >;
 typedef $$MedicalDocumentsTableCreateCompanionBuilder =
     MedicalDocumentsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String patientId,
       required String originalName,
@@ -11573,10 +25891,23 @@ typedef $$MedicalDocumentsTableCreateCompanionBuilder =
       Value<String?> notes,
       Value<String?> failure,
       Value<DateTime?> verifiedAt,
+      Value<String?> relativePath,
+      Value<String?> storageObjectPath,
+      Value<String> fileSyncStatus,
       Value<int> rowid,
     });
 typedef $$MedicalDocumentsTableUpdateCompanionBuilder =
     MedicalDocumentsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> patientId,
       Value<String> originalName,
@@ -11595,6 +25926,9 @@ typedef $$MedicalDocumentsTableUpdateCompanionBuilder =
       Value<String?> notes,
       Value<String?> failure,
       Value<DateTime?> verifiedAt,
+      Value<String?> relativePath,
+      Value<String?> storageObjectPath,
+      Value<String> fileSyncStatus,
       Value<int> rowid,
     });
 
@@ -11638,6 +25972,56 @@ class $$MedicalDocumentsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -11723,6 +26107,21 @@ class $$MedicalDocumentsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$PatientsTableFilterComposer get patientId {
     final $$PatientsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -11756,6 +26155,56 @@ class $$MedicalDocumentsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -11841,6 +26290,21 @@ class $$MedicalDocumentsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$PatientsTableOrderingComposer get patientId {
     final $$PatientsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -11874,6 +26338,48 @@ class $$MedicalDocumentsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -11937,6 +26443,21 @@ class $$MedicalDocumentsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
+    builder: (column) => column,
+  );
+
   $$PatientsTableAnnotationComposer get patientId {
     final $$PatientsTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -11991,6 +26512,16 @@ class $$MedicalDocumentsTableTableManager
               $$MedicalDocumentsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> patientId = const Value.absent(),
                 Value<String> originalName = const Value.absent(),
@@ -12009,8 +26540,21 @@ class $$MedicalDocumentsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<String?> failure = const Value.absent(),
                 Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<String?> relativePath = const Value.absent(),
+                Value<String?> storageObjectPath = const Value.absent(),
+                Value<String> fileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MedicalDocumentsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 originalName: originalName,
@@ -12029,10 +26573,23 @@ class $$MedicalDocumentsTableTableManager
                 notes: notes,
                 failure: failure,
                 verifiedAt: verifiedAt,
+                relativePath: relativePath,
+                storageObjectPath: storageObjectPath,
+                fileSyncStatus: fileSyncStatus,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String patientId,
                 required String originalName,
@@ -12051,8 +26608,21 @@ class $$MedicalDocumentsTableTableManager
                 Value<String?> notes = const Value.absent(),
                 Value<String?> failure = const Value.absent(),
                 Value<DateTime?> verifiedAt = const Value.absent(),
+                Value<String?> relativePath = const Value.absent(),
+                Value<String?> storageObjectPath = const Value.absent(),
+                Value<String> fileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MedicalDocumentsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 originalName: originalName,
@@ -12071,6 +26641,9 @@ class $$MedicalDocumentsTableTableManager
                 notes: notes,
                 failure: failure,
                 verifiedAt: verifiedAt,
+                relativePath: relativePath,
+                storageObjectPath: storageObjectPath,
+                fileSyncStatus: fileSyncStatus,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -12144,6 +26717,16 @@ typedef $$MedicalDocumentsTableProcessedTableManager =
     >;
 typedef $$ExaminationsTableCreateCompanionBuilder =
     ExaminationsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String patientId,
       required String examinationType,
@@ -12155,6 +26738,16 @@ typedef $$ExaminationsTableCreateCompanionBuilder =
     });
 typedef $$ExaminationsTableUpdateCompanionBuilder =
     ExaminationsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> patientId,
       Value<String> examinationType,
@@ -12184,6 +26777,31 @@ final class $$ExaminationsTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $ExaminationAmendmentsTable,
+    List<ExaminationAmendment>
+  >
+  _examinationAmendmentsRefsTable(_$WisteriaDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.examinationAmendments,
+        aliasName: 'examinations__id__examination_amendments__examination_id',
+      );
+
+  $$ExaminationAmendmentsTableProcessedTableManager
+  get examinationAmendmentsRefs {
+    final manager = $$ExaminationAmendmentsTableTableManager(
+      $_db,
+      $_db.examinationAmendments,
+    ).filter((f) => f.examinationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _examinationAmendmentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 
@@ -12242,6 +26860,24 @@ final class $$ExaminationsTableReferences
     );
   }
 
+  static MultiTypedResultKey<$EvidenceTable, List<EvidenceData>>
+  _evidenceRefsTable(_$WisteriaDatabase db) => MultiTypedResultKey.fromTable(
+    db.evidence,
+    aliasName: 'examinations__id__evidence__examination_id',
+  );
+
+  $$EvidenceTableProcessedTableManager get evidenceRefs {
+    final manager = $$EvidenceTableTableManager(
+      $_db,
+      $_db.evidence,
+    ).filter((f) => f.examinationId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_evidenceRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
   static MultiTypedResultKey<$DoctorReviewsTable, List<DoctorReview>>
   _doctorReviewsRefsTable(_$WisteriaDatabase db) =>
       MultiTypedResultKey.fromTable(
@@ -12290,6 +26926,56 @@ class $$ExaminationsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -12341,6 +27027,32 @@ class $$ExaminationsTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> examinationAmendmentsRefs(
+    Expression<bool> Function($$ExaminationAmendmentsTableFilterComposer f) f,
+  ) {
+    final $$ExaminationAmendmentsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.examinationAmendments,
+          getReferencedColumn: (t) => t.examinationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExaminationAmendmentsTableFilterComposer(
+                $db: $db,
+                $table: $db.examinationAmendments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 
   Expression<bool> medicalImagesRefs(
@@ -12418,6 +27130,31 @@ class $$ExaminationsTableFilterComposer
     return f(composer);
   }
 
+  Expression<bool> evidenceRefs(
+    Expression<bool> Function($$EvidenceTableFilterComposer f) f,
+  ) {
+    final $$EvidenceTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.evidence,
+      getReferencedColumn: (t) => t.examinationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EvidenceTableFilterComposer(
+            $db: $db,
+            $table: $db.evidence,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<bool> doctorReviewsRefs(
     Expression<bool> Function($$DoctorReviewsTableFilterComposer f) f,
   ) {
@@ -12478,6 +27215,56 @@ class $$ExaminationsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -12541,6 +27328,48 @@ class $$ExaminationsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -12588,6 +27417,32 @@ class $$ExaminationsTableAnnotationComposer
           ),
     );
     return composer;
+  }
+
+  Expression<T> examinationAmendmentsRefs<T extends Object>(
+    Expression<T> Function($$ExaminationAmendmentsTableAnnotationComposer a) f,
+  ) {
+    final $$ExaminationAmendmentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.examinationAmendments,
+          getReferencedColumn: (t) => t.examinationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ExaminationAmendmentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.examinationAmendments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
   }
 
   Expression<T> medicalImagesRefs<T extends Object>(
@@ -12665,6 +27520,31 @@ class $$ExaminationsTableAnnotationComposer
     return f(composer);
   }
 
+  Expression<T> evidenceRefs<T extends Object>(
+    Expression<T> Function($$EvidenceTableAnnotationComposer a) f,
+  ) {
+    final $$EvidenceTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.evidence,
+      getReferencedColumn: (t) => t.examinationId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EvidenceTableAnnotationComposer(
+            $db: $db,
+            $table: $db.evidence,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
   Expression<T> doctorReviewsRefs<T extends Object>(
     Expression<T> Function($$DoctorReviewsTableAnnotationComposer a) f,
   ) {
@@ -12731,9 +27611,11 @@ class $$ExaminationsTableTableManager
           Examination,
           PrefetchHooks Function({
             bool patientId,
+            bool examinationAmendmentsRefs,
             bool medicalImagesRefs,
             bool modelRunsRefs,
             bool aiAnalysesRefs,
+            bool evidenceRefs,
             bool doctorReviewsRefs,
             bool finalReportsRefs,
           })
@@ -12753,6 +27635,16 @@ class $$ExaminationsTableTableManager
               $$ExaminationsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> patientId = const Value.absent(),
                 Value<String> examinationType = const Value.absent(),
@@ -12762,6 +27654,16 @@ class $$ExaminationsTableTableManager
                 Value<String> status = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExaminationsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 examinationType: examinationType,
@@ -12773,6 +27675,16 @@ class $$ExaminationsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String patientId,
                 required String examinationType,
@@ -12782,6 +27694,16 @@ class $$ExaminationsTableTableManager
                 required String status,
                 Value<int> rowid = const Value.absent(),
               }) => ExaminationsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 patientId: patientId,
                 examinationType: examinationType,
@@ -12802,18 +27724,22 @@ class $$ExaminationsTableTableManager
           prefetchHooksCallback:
               ({
                 patientId = false,
+                examinationAmendmentsRefs = false,
                 medicalImagesRefs = false,
                 modelRunsRefs = false,
                 aiAnalysesRefs = false,
+                evidenceRefs = false,
                 doctorReviewsRefs = false,
                 finalReportsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
+                    if (examinationAmendmentsRefs) db.examinationAmendments,
                     if (medicalImagesRefs) db.medicalImages,
                     if (modelRunsRefs) db.modelRuns,
                     if (aiAnalysesRefs) db.aiAnalyses,
+                    if (evidenceRefs) db.evidence,
                     if (doctorReviewsRefs) db.doctorReviews,
                     if (finalReportsRefs) db.finalReports,
                   ],
@@ -12853,6 +27779,27 @@ class $$ExaminationsTableTableManager
                       },
                   getPrefetchedDataCallback: (items) async {
                     return [
+                      if (examinationAmendmentsRefs)
+                        await $_getPrefetchedData<
+                          Examination,
+                          $ExaminationsTable,
+                          ExaminationAmendment
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ExaminationsTableReferences
+                              ._examinationAmendmentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ExaminationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).examinationAmendmentsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.examinationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                       if (medicalImagesRefs)
                         await $_getPrefetchedData<
                           Examination,
@@ -12910,6 +27857,27 @@ class $$ExaminationsTableTableManager
                                 table,
                                 p0,
                               ).aiAnalysesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.examinationId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (evidenceRefs)
+                        await $_getPrefetchedData<
+                          Examination,
+                          $ExaminationsTable,
+                          EvidenceData
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ExaminationsTableReferences
+                              ._evidenceRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ExaminationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).evidenceRefs,
                           referencedItemsForCurrentItem:
                               (item, referencedItems) => referencedItems.where(
                                 (e) => e.examinationId == item.id,
@@ -12980,15 +27948,705 @@ typedef $$ExaminationsTableProcessedTableManager =
       Examination,
       PrefetchHooks Function({
         bool patientId,
+        bool examinationAmendmentsRefs,
         bool medicalImagesRefs,
         bool modelRunsRefs,
         bool aiAnalysesRefs,
+        bool evidenceRefs,
         bool doctorReviewsRefs,
         bool finalReportsRefs,
       })
     >;
+typedef $$ExaminationAmendmentsTableCreateCompanionBuilder =
+    ExaminationAmendmentsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
+      required String id,
+      required String examinationId,
+      Value<String?> authorDoctorId,
+      required String amendmentType,
+      required String reason,
+      required String content,
+      required DateTime authoredAt,
+      Value<int> rowid,
+    });
+typedef $$ExaminationAmendmentsTableUpdateCompanionBuilder =
+    ExaminationAmendmentsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
+      Value<String> id,
+      Value<String> examinationId,
+      Value<String?> authorDoctorId,
+      Value<String> amendmentType,
+      Value<String> reason,
+      Value<String> content,
+      Value<DateTime> authoredAt,
+      Value<int> rowid,
+    });
+
+final class $$ExaminationAmendmentsTableReferences
+    extends
+        BaseReferences<
+          _$WisteriaDatabase,
+          $ExaminationAmendmentsTable,
+          ExaminationAmendment
+        > {
+  $$ExaminationAmendmentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ExaminationsTable _examinationIdTable(_$WisteriaDatabase db) => db
+      .examinations
+      .createAlias('examination_amendments__examination_id__examinations__id');
+
+  $$ExaminationsTableProcessedTableManager get examinationId {
+    final $_column = $_itemColumn<String>('examination_id')!;
+
+    final manager = $$ExaminationsTableTableManager(
+      $_db,
+      $_db.examinations,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_examinationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $DoctorProfilesTable _authorDoctorIdTable(_$WisteriaDatabase db) =>
+      db.doctorProfiles.createAlias(
+        'examination_amendments__author_doctor_id__doctor_profiles__id',
+      );
+
+  $$DoctorProfilesTableProcessedTableManager? get authorDoctorId {
+    final $_column = $_itemColumn<String>('author_doctor_id');
+    if ($_column == null) return null;
+    final manager = $$DoctorProfilesTableTableManager(
+      $_db,
+      $_db.doctorProfiles,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_authorDoctorIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ExaminationAmendmentsTableFilterComposer
+    extends Composer<_$WisteriaDatabase, $ExaminationAmendmentsTable> {
+  $$ExaminationAmendmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get amendmentType => $composableBuilder(
+    column: $table.amendmentType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get authoredAt => $composableBuilder(
+    column: $table.authoredAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ExaminationsTableFilterComposer get examinationId {
+    final $$ExaminationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.examinationId,
+      referencedTable: $db.examinations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExaminationsTableFilterComposer(
+            $db: $db,
+            $table: $db.examinations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$DoctorProfilesTableFilterComposer get authorDoctorId {
+    final $$DoctorProfilesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.authorDoctorId,
+      referencedTable: $db.doctorProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DoctorProfilesTableFilterComposer(
+            $db: $db,
+            $table: $db.doctorProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExaminationAmendmentsTableOrderingComposer
+    extends Composer<_$WisteriaDatabase, $ExaminationAmendmentsTable> {
+  $$ExaminationAmendmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get amendmentType => $composableBuilder(
+    column: $table.amendmentType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reason => $composableBuilder(
+    column: $table.reason,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get content => $composableBuilder(
+    column: $table.content,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get authoredAt => $composableBuilder(
+    column: $table.authoredAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ExaminationsTableOrderingComposer get examinationId {
+    final $$ExaminationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.examinationId,
+      referencedTable: $db.examinations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExaminationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.examinations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$DoctorProfilesTableOrderingComposer get authorDoctorId {
+    final $$DoctorProfilesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.authorDoctorId,
+      referencedTable: $db.doctorProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DoctorProfilesTableOrderingComposer(
+            $db: $db,
+            $table: $db.doctorProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExaminationAmendmentsTableAnnotationComposer
+    extends Composer<_$WisteriaDatabase, $ExaminationAmendmentsTable> {
+  $$ExaminationAmendmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get amendmentType => $composableBuilder(
+    column: $table.amendmentType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reason =>
+      $composableBuilder(column: $table.reason, builder: (column) => column);
+
+  GeneratedColumn<String> get content =>
+      $composableBuilder(column: $table.content, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get authoredAt => $composableBuilder(
+    column: $table.authoredAt,
+    builder: (column) => column,
+  );
+
+  $$ExaminationsTableAnnotationComposer get examinationId {
+    final $$ExaminationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.examinationId,
+      referencedTable: $db.examinations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExaminationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.examinations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$DoctorProfilesTableAnnotationComposer get authorDoctorId {
+    final $$DoctorProfilesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.authorDoctorId,
+      referencedTable: $db.doctorProfiles,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DoctorProfilesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.doctorProfiles,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ExaminationAmendmentsTableTableManager
+    extends
+        RootTableManager<
+          _$WisteriaDatabase,
+          $ExaminationAmendmentsTable,
+          ExaminationAmendment,
+          $$ExaminationAmendmentsTableFilterComposer,
+          $$ExaminationAmendmentsTableOrderingComposer,
+          $$ExaminationAmendmentsTableAnnotationComposer,
+          $$ExaminationAmendmentsTableCreateCompanionBuilder,
+          $$ExaminationAmendmentsTableUpdateCompanionBuilder,
+          (ExaminationAmendment, $$ExaminationAmendmentsTableReferences),
+          ExaminationAmendment,
+          PrefetchHooks Function({bool examinationId, bool authorDoctorId})
+        > {
+  $$ExaminationAmendmentsTableTableManager(
+    _$WisteriaDatabase db,
+    $ExaminationAmendmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExaminationAmendmentsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$ExaminationAmendmentsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ExaminationAmendmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> examinationId = const Value.absent(),
+                Value<String?> authorDoctorId = const Value.absent(),
+                Value<String> amendmentType = const Value.absent(),
+                Value<String> reason = const Value.absent(),
+                Value<String> content = const Value.absent(),
+                Value<DateTime> authoredAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExaminationAmendmentsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
+                id: id,
+                examinationId: examinationId,
+                authorDoctorId: authorDoctorId,
+                amendmentType: amendmentType,
+                reason: reason,
+                content: content,
+                authoredAt: authoredAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
+                required String id,
+                required String examinationId,
+                Value<String?> authorDoctorId = const Value.absent(),
+                required String amendmentType,
+                required String reason,
+                required String content,
+                required DateTime authoredAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ExaminationAmendmentsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
+                id: id,
+                examinationId: examinationId,
+                authorDoctorId: authorDoctorId,
+                amendmentType: amendmentType,
+                reason: reason,
+                content: content,
+                authoredAt: authoredAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $ExaminationAmendmentsTable,
+                    ExaminationAmendment
+                  >(table),
+                  $$ExaminationAmendmentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({examinationId = false, authorDoctorId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (examinationId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.examinationId,
+                                    referencedTable:
+                                        $$ExaminationAmendmentsTableReferences
+                                            ._examinationIdTable(db),
+                                    referencedColumn:
+                                        $$ExaminationAmendmentsTableReferences
+                                            ._examinationIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+                        if (authorDoctorId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.authorDoctorId,
+                                    referencedTable:
+                                        $$ExaminationAmendmentsTableReferences
+                                            ._authorDoctorIdTable(db),
+                                    referencedColumn:
+                                        $$ExaminationAmendmentsTableReferences
+                                            ._authorDoctorIdTable(db)
+                                            .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$ExaminationAmendmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$WisteriaDatabase,
+      $ExaminationAmendmentsTable,
+      ExaminationAmendment,
+      $$ExaminationAmendmentsTableFilterComposer,
+      $$ExaminationAmendmentsTableOrderingComposer,
+      $$ExaminationAmendmentsTableAnnotationComposer,
+      $$ExaminationAmendmentsTableCreateCompanionBuilder,
+      $$ExaminationAmendmentsTableUpdateCompanionBuilder,
+      (ExaminationAmendment, $$ExaminationAmendmentsTableReferences),
+      ExaminationAmendment,
+      PrefetchHooks Function({bool examinationId, bool authorDoctorId})
+    >;
 typedef $$MedicalImagesTableCreateCompanionBuilder =
     MedicalImagesCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String examinationId,
       required String filePath,
@@ -12996,10 +28654,25 @@ typedef $$MedicalImagesTableCreateCompanionBuilder =
       required String fileFormat,
       required String modality,
       required DateTime clinicalDate,
+      Value<String?> relativePath,
+      Value<String?> checksum,
+      Value<int?> byteCount,
+      Value<String?> storageObjectPath,
+      Value<String> fileSyncStatus,
       Value<int> rowid,
     });
 typedef $$MedicalImagesTableUpdateCompanionBuilder =
     MedicalImagesCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> examinationId,
       Value<String> filePath,
@@ -13007,6 +28680,11 @@ typedef $$MedicalImagesTableUpdateCompanionBuilder =
       Value<String> fileFormat,
       Value<String> modality,
       Value<DateTime> clinicalDate,
+      Value<String?> relativePath,
+      Value<String?> checksum,
+      Value<int?> byteCount,
+      Value<String?> storageObjectPath,
+      Value<String> fileSyncStatus,
       Value<int> rowid,
     });
 
@@ -13065,6 +28743,56 @@ class $$MedicalImagesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -13092,6 +28820,31 @@ class $$MedicalImagesTableFilterComposer
 
   ColumnFilters<DateTime> get clinicalDate => $composableBuilder(
     column: $table.clinicalDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get checksum => $composableBuilder(
+    column: $table.checksum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get byteCount => $composableBuilder(
+    column: $table.byteCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -13153,6 +28906,56 @@ class $$MedicalImagesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -13180,6 +28983,31 @@ class $$MedicalImagesTableOrderingComposer
 
   ColumnOrderings<DateTime> get clinicalDate => $composableBuilder(
     column: $table.clinicalDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get checksum => $composableBuilder(
+    column: $table.checksum,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get byteCount => $composableBuilder(
+    column: $table.byteCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -13216,6 +29044,48 @@ class $$MedicalImagesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -13237,6 +29107,27 @@ class $$MedicalImagesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get clinicalDate => $composableBuilder(
     column: $table.clinicalDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get checksum =>
+      $composableBuilder(column: $table.checksum, builder: (column) => column);
+
+  GeneratedColumn<int> get byteCount =>
+      $composableBuilder(column: $table.byteCount, builder: (column) => column);
+
+  GeneratedColumn<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
     builder: (column) => column,
   );
 
@@ -13319,6 +29210,16 @@ class $$MedicalImagesTableTableManager
               $$MedicalImagesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> examinationId = const Value.absent(),
                 Value<String> filePath = const Value.absent(),
@@ -13326,8 +29227,23 @@ class $$MedicalImagesTableTableManager
                 Value<String> fileFormat = const Value.absent(),
                 Value<String> modality = const Value.absent(),
                 Value<DateTime> clinicalDate = const Value.absent(),
+                Value<String?> relativePath = const Value.absent(),
+                Value<String?> checksum = const Value.absent(),
+                Value<int?> byteCount = const Value.absent(),
+                Value<String?> storageObjectPath = const Value.absent(),
+                Value<String> fileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MedicalImagesCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 filePath: filePath,
@@ -13335,10 +29251,25 @@ class $$MedicalImagesTableTableManager
                 fileFormat: fileFormat,
                 modality: modality,
                 clinicalDate: clinicalDate,
+                relativePath: relativePath,
+                checksum: checksum,
+                byteCount: byteCount,
+                storageObjectPath: storageObjectPath,
+                fileSyncStatus: fileSyncStatus,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String examinationId,
                 required String filePath,
@@ -13346,8 +29277,23 @@ class $$MedicalImagesTableTableManager
                 required String fileFormat,
                 required String modality,
                 required DateTime clinicalDate,
+                Value<String?> relativePath = const Value.absent(),
+                Value<String?> checksum = const Value.absent(),
+                Value<int?> byteCount = const Value.absent(),
+                Value<String?> storageObjectPath = const Value.absent(),
+                Value<String> fileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MedicalImagesCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 filePath: filePath,
@@ -13355,6 +29301,11 @@ class $$MedicalImagesTableTableManager
                 fileFormat: fileFormat,
                 modality: modality,
                 clinicalDate: clinicalDate,
+                relativePath: relativePath,
+                checksum: checksum,
+                byteCount: byteCount,
+                storageObjectPath: storageObjectPath,
+                fileSyncStatus: fileSyncStatus,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -14333,6 +30284,16 @@ typedef $$ModelVersionsTableProcessedTableManager =
     >;
 typedef $$ModelRunsTableCreateCompanionBuilder =
     ModelRunsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String examinationId,
       required String modelId,
@@ -14344,6 +30305,16 @@ typedef $$ModelRunsTableCreateCompanionBuilder =
     });
 typedef $$ModelRunsTableUpdateCompanionBuilder =
     ModelRunsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> examinationId,
       Value<String> modelId,
@@ -14460,6 +30431,56 @@ class $$ModelRunsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -14602,6 +30623,56 @@ class $$ModelRunsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -14719,6 +30790,48 @@ class $$ModelRunsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -14884,6 +30997,16 @@ class $$ModelRunsTableTableManager
               $$ModelRunsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> examinationId = const Value.absent(),
                 Value<String> modelId = const Value.absent(),
@@ -14893,6 +31016,16 @@ class $$ModelRunsTableTableManager
                 Value<DateTime> executionTimestamp = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ModelRunsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 modelId: modelId,
@@ -14904,6 +31037,16 @@ class $$ModelRunsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String examinationId,
                 required String modelId,
@@ -14913,6 +31056,16 @@ class $$ModelRunsTableTableManager
                 required DateTime executionTimestamp,
                 Value<int> rowid = const Value.absent(),
               }) => ModelRunsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 modelId: modelId,
@@ -15067,6 +31220,16 @@ typedef $$ModelRunsTableProcessedTableManager =
     >;
 typedef $$ModelRunResultsTableCreateCompanionBuilder =
     ModelRunResultsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String modelRunId,
       required String status,
@@ -15077,6 +31240,16 @@ typedef $$ModelRunResultsTableCreateCompanionBuilder =
     });
 typedef $$ModelRunResultsTableUpdateCompanionBuilder =
     ModelRunResultsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> modelRunId,
       Value<String> status,
@@ -15145,6 +31318,56 @@ class $$ModelRunResultsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -15228,6 +31451,56 @@ class $$ModelRunResultsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -15286,6 +31559,48 @@ class $$ModelRunResultsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -15386,6 +31701,16 @@ class $$ModelRunResultsTableTableManager
               $$ModelRunResultsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> modelRunId = const Value.absent(),
                 Value<String> status = const Value.absent(),
@@ -15394,6 +31719,16 @@ class $$ModelRunResultsTableTableManager
                 Value<String?> rawModelOutput = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ModelRunResultsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 modelRunId: modelRunId,
                 status: status,
@@ -15404,6 +31739,16 @@ class $$ModelRunResultsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String modelRunId,
                 required String status,
@@ -15412,6 +31757,16 @@ class $$ModelRunResultsTableTableManager
                 Value<String?> rawModelOutput = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ModelRunResultsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 modelRunId: modelRunId,
                 status: status,
@@ -15516,6 +31871,16 @@ typedef $$ModelRunResultsTableProcessedTableManager =
     >;
 typedef $$ModelFindingsTableCreateCompanionBuilder =
     ModelFindingsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String modelRunResultId,
       required String label,
@@ -15525,6 +31890,16 @@ typedef $$ModelFindingsTableCreateCompanionBuilder =
     });
 typedef $$ModelFindingsTableUpdateCompanionBuilder =
     ModelFindingsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> modelRunResultId,
       Value<String> label,
@@ -15571,6 +31946,56 @@ class $$ModelFindingsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -15624,6 +32049,56 @@ class $$ModelFindingsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -15677,6 +32152,48 @@ class $$ModelFindingsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -15745,6 +32262,16 @@ class $$ModelFindingsTableTableManager
               $$ModelFindingsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> modelRunResultId = const Value.absent(),
                 Value<String> label = const Value.absent(),
@@ -15752,6 +32279,16 @@ class $$ModelFindingsTableTableManager
                 Value<String?> confidence = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ModelFindingsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 modelRunResultId: modelRunResultId,
                 label: label,
@@ -15761,6 +32298,16 @@ class $$ModelFindingsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String modelRunResultId,
                 required String label,
@@ -15768,6 +32315,16 @@ class $$ModelFindingsTableTableManager
                 Value<String?> confidence = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ModelFindingsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 modelRunResultId: modelRunResultId,
                 label: label,
@@ -15844,6 +32401,16 @@ typedef $$ModelFindingsTableProcessedTableManager =
     >;
 typedef $$AiAnalysesTableCreateCompanionBuilder =
     AiAnalysesCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String examinationId,
       required DateTime generatedAt,
@@ -15856,6 +32423,16 @@ typedef $$AiAnalysesTableCreateCompanionBuilder =
     });
 typedef $$AiAnalysesTableUpdateCompanionBuilder =
     AiAnalysesCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> examinationId,
       Value<DateTime> generatedAt,
@@ -15917,6 +32494,56 @@ class $$AiAnalysesTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -16010,6 +32637,56 @@ class $$AiAnalysesTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -16078,6 +32755,48 @@ class $$AiAnalysesTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -16184,6 +32903,16 @@ class $$AiAnalysesTableTableManager
               $$AiAnalysesTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> examinationId = const Value.absent(),
                 Value<DateTime> generatedAt = const Value.absent(),
@@ -16194,6 +32923,16 @@ class $$AiAnalysesTableTableManager
                 Value<String> status = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => AiAnalysesCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 generatedAt: generatedAt,
@@ -16206,6 +32945,16 @@ class $$AiAnalysesTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String examinationId,
                 required DateTime generatedAt,
@@ -16216,6 +32965,16 @@ class $$AiAnalysesTableTableManager
                 required String status,
                 Value<int> rowid = const Value.absent(),
               }) => AiAnalysesCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 generatedAt: generatedAt,
@@ -16319,8 +33078,19 @@ typedef $$AiAnalysesTableProcessedTableManager =
     >;
 typedef $$EvidenceTableCreateCompanionBuilder =
     EvidenceCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
-      required String analysisId,
+      Value<String?> analysisId,
+      Value<String?> examinationId,
       required String sourceType,
       required String sourceId,
       Value<DateTime?> sourceDate,
@@ -16330,8 +33100,19 @@ typedef $$EvidenceTableCreateCompanionBuilder =
     });
 typedef $$EvidenceTableUpdateCompanionBuilder =
     EvidenceCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
-      Value<String> analysisId,
+      Value<String?> analysisId,
+      Value<String?> examinationId,
       Value<String> sourceType,
       Value<String> sourceId,
       Value<DateTime?> sourceDate,
@@ -16347,14 +33128,31 @@ final class $$EvidenceTableReferences
   static $AiAnalysesTable _analysisIdTable(_$WisteriaDatabase db) =>
       db.aiAnalyses.createAlias('evidence__analysis_id__ai_analyses__id');
 
-  $$AiAnalysesTableProcessedTableManager get analysisId {
-    final $_column = $_itemColumn<String>('analysis_id')!;
-
+  $$AiAnalysesTableProcessedTableManager? get analysisId {
+    final $_column = $_itemColumn<String>('analysis_id');
+    if ($_column == null) return null;
     final manager = $$AiAnalysesTableTableManager(
       $_db,
       $_db.aiAnalyses,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_analysisIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ExaminationsTable _examinationIdTable(_$WisteriaDatabase db) =>
+      db.examinations.createAlias('evidence__examination_id__examinations__id');
+
+  $$ExaminationsTableProcessedTableManager? get examinationId {
+    final $_column = $_itemColumn<String>('examination_id');
+    if ($_column == null) return null;
+    final manager = $$ExaminationsTableTableManager(
+      $_db,
+      $_db.examinations,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_examinationIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
@@ -16371,6 +33169,56 @@ class $$EvidenceTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -16423,6 +33271,29 @@ class $$EvidenceTableFilterComposer
     );
     return composer;
   }
+
+  $$ExaminationsTableFilterComposer get examinationId {
+    final $$ExaminationsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.examinationId,
+      referencedTable: $db.examinations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExaminationsTableFilterComposer(
+            $db: $db,
+            $table: $db.examinations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$EvidenceTableOrderingComposer
@@ -16434,6 +33305,56 @@ class $$EvidenceTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -16486,6 +33407,29 @@ class $$EvidenceTableOrderingComposer
     );
     return composer;
   }
+
+  $$ExaminationsTableOrderingComposer get examinationId {
+    final $$ExaminationsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.examinationId,
+      referencedTable: $db.examinations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExaminationsTableOrderingComposer(
+            $db: $db,
+            $table: $db.examinations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$EvidenceTableAnnotationComposer
@@ -16497,6 +33441,48 @@ class $$EvidenceTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -16541,6 +33527,29 @@ class $$EvidenceTableAnnotationComposer
     );
     return composer;
   }
+
+  $$ExaminationsTableAnnotationComposer get examinationId {
+    final $$ExaminationsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.examinationId,
+      referencedTable: $db.examinations,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ExaminationsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.examinations,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$EvidenceTableTableManager
@@ -16556,7 +33565,7 @@ class $$EvidenceTableTableManager
           $$EvidenceTableUpdateCompanionBuilder,
           (EvidenceData, $$EvidenceTableReferences),
           EvidenceData,
-          PrefetchHooks Function({bool analysisId})
+          PrefetchHooks Function({bool analysisId, bool examinationId})
         > {
   $$EvidenceTableTableManager(_$WisteriaDatabase db, $EvidenceTable table)
     : super(
@@ -16571,8 +33580,19 @@ class $$EvidenceTableTableManager
               $$EvidenceTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
-                Value<String> analysisId = const Value.absent(),
+                Value<String?> analysisId = const Value.absent(),
+                Value<String?> examinationId = const Value.absent(),
                 Value<String> sourceType = const Value.absent(),
                 Value<String> sourceId = const Value.absent(),
                 Value<DateTime?> sourceDate = const Value.absent(),
@@ -16580,8 +33600,19 @@ class $$EvidenceTableTableManager
                 Value<String?> relevance = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EvidenceCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 analysisId: analysisId,
+                examinationId: examinationId,
                 sourceType: sourceType,
                 sourceId: sourceId,
                 sourceDate: sourceDate,
@@ -16591,8 +33622,19 @@ class $$EvidenceTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
-                required String analysisId,
+                Value<String?> analysisId = const Value.absent(),
+                Value<String?> examinationId = const Value.absent(),
                 required String sourceType,
                 required String sourceId,
                 Value<DateTime?> sourceDate = const Value.absent(),
@@ -16600,8 +33642,19 @@ class $$EvidenceTableTableManager
                 Value<String?> relevance = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EvidenceCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 analysisId: analysisId,
+                examinationId: examinationId,
                 sourceType: sourceType,
                 sourceId: sourceId,
                 sourceDate: sourceDate,
@@ -16617,7 +33670,7 @@ class $$EvidenceTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({analysisId = false}) {
+          prefetchHooksCallback: ({analysisId = false, examinationId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -16650,6 +33703,19 @@ class $$EvidenceTableTableManager
                               )
                               as T;
                     }
+                    if (examinationId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.examinationId,
+                                referencedTable: $$EvidenceTableReferences
+                                    ._examinationIdTable(db),
+                                referencedColumn: $$EvidenceTableReferences
+                                    ._examinationIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
 
                     return state;
                   },
@@ -16674,10 +33740,20 @@ typedef $$EvidenceTableProcessedTableManager =
       $$EvidenceTableUpdateCompanionBuilder,
       (EvidenceData, $$EvidenceTableReferences),
       EvidenceData,
-      PrefetchHooks Function({bool analysisId})
+      PrefetchHooks Function({bool analysisId, bool examinationId})
     >;
 typedef $$DoctorReviewsTableCreateCompanionBuilder =
     DoctorReviewsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String examinationId,
       required String reviewStatus,
@@ -16687,6 +33763,16 @@ typedef $$DoctorReviewsTableCreateCompanionBuilder =
     });
 typedef $$DoctorReviewsTableUpdateCompanionBuilder =
     DoctorReviewsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> examinationId,
       Value<String> reviewStatus,
@@ -16732,6 +33818,56 @@ class $$DoctorReviewsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -16785,6 +33921,56 @@ class $$DoctorReviewsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -16838,6 +34024,48 @@ class $$DoctorReviewsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -16910,6 +34138,16 @@ class $$DoctorReviewsTableTableManager
               $$DoctorReviewsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> examinationId = const Value.absent(),
                 Value<String> reviewStatus = const Value.absent(),
@@ -16917,6 +34155,16 @@ class $$DoctorReviewsTableTableManager
                 Value<String> finalizedAnalysis = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => DoctorReviewsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 reviewStatus: reviewStatus,
@@ -16926,6 +34174,16 @@ class $$DoctorReviewsTableTableManager
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String examinationId,
                 required String reviewStatus,
@@ -16933,6 +34191,16 @@ class $$DoctorReviewsTableTableManager
                 required String finalizedAnalysis,
                 Value<int> rowid = const Value.absent(),
               }) => DoctorReviewsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 reviewStatus: reviewStatus,
@@ -17009,20 +34277,50 @@ typedef $$DoctorReviewsTableProcessedTableManager =
     >;
 typedef $$FinalReportsTableCreateCompanionBuilder =
     FinalReportsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       required String id,
       required String examinationId,
       required DateTime generatedAt,
       required String filePath,
       required String finalizedAnalysis,
+      Value<String?> relativePath,
+      Value<String?> checksum,
+      Value<int?> byteCount,
+      Value<String?> storageObjectPath,
+      Value<String> fileSyncStatus,
       Value<int> rowid,
     });
 typedef $$FinalReportsTableUpdateCompanionBuilder =
     FinalReportsCompanion Function({
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> localRevision,
+      Value<int?> lastSyncedVersion,
+      Value<String> syncStatus,
+      Value<DateTime?> lastSyncedAt,
+      Value<DateTime?> deletedAt,
+      Value<DateTime?> archivedAt,
       Value<String> id,
       Value<String> examinationId,
       Value<DateTime> generatedAt,
       Value<String> filePath,
       Value<String> finalizedAnalysis,
+      Value<String?> relativePath,
+      Value<String?> checksum,
+      Value<int?> byteCount,
+      Value<String?> storageObjectPath,
+      Value<String> fileSyncStatus,
       Value<int> rowid,
     });
 
@@ -17059,6 +34357,56 @@ class $$FinalReportsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -17076,6 +34424,31 @@ class $$FinalReportsTableFilterComposer
 
   ColumnFilters<String> get finalizedAnalysis => $composableBuilder(
     column: $table.finalizedAnalysis,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get checksum => $composableBuilder(
+    column: $table.checksum,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get byteCount => $composableBuilder(
+    column: $table.byteCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -17112,6 +34485,56 @@ class $$FinalReportsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -17129,6 +34552,31 @@ class $$FinalReportsTableOrderingComposer
 
   ColumnOrderings<String> get finalizedAnalysis => $composableBuilder(
     column: $table.finalizedAnalysis,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get checksum => $composableBuilder(
+    column: $table.checksum,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get byteCount => $composableBuilder(
+    column: $table.byteCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -17165,6 +34613,48 @@ class $$FinalReportsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSyncedVersion => $composableBuilder(
+    column: $table.lastSyncedVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get syncStatus => $composableBuilder(
+    column: $table.syncStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get lastSyncedAt => $composableBuilder(
+    column: $table.lastSyncedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get archivedAt => $composableBuilder(
+    column: $table.archivedAt,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -17178,6 +34668,27 @@ class $$FinalReportsTableAnnotationComposer
 
   GeneratedColumn<String> get finalizedAnalysis => $composableBuilder(
     column: $table.finalizedAnalysis,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get relativePath => $composableBuilder(
+    column: $table.relativePath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get checksum =>
+      $composableBuilder(column: $table.checksum, builder: (column) => column);
+
+  GeneratedColumn<int> get byteCount =>
+      $composableBuilder(column: $table.byteCount, builder: (column) => column);
+
+  GeneratedColumn<String> get storageObjectPath => $composableBuilder(
+    column: $table.storageObjectPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fileSyncStatus => $composableBuilder(
+    column: $table.fileSyncStatus,
     builder: (column) => column,
   );
 
@@ -17235,34 +34746,94 @@ class $$FinalReportsTableTableManager
               $$FinalReportsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> examinationId = const Value.absent(),
                 Value<DateTime> generatedAt = const Value.absent(),
                 Value<String> filePath = const Value.absent(),
                 Value<String> finalizedAnalysis = const Value.absent(),
+                Value<String?> relativePath = const Value.absent(),
+                Value<String?> checksum = const Value.absent(),
+                Value<int?> byteCount = const Value.absent(),
+                Value<String?> storageObjectPath = const Value.absent(),
+                Value<String> fileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FinalReportsCompanion(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 generatedAt: generatedAt,
                 filePath: filePath,
                 finalizedAnalysis: finalizedAnalysis,
+                relativePath: relativePath,
+                checksum: checksum,
+                byteCount: byteCount,
+                storageObjectPath: storageObjectPath,
+                fileSyncStatus: fileSyncStatus,
                 rowid: rowid,
               ),
           createCompanionCallback:
               ({
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int?> lastSyncedVersion = const Value.absent(),
+                Value<String> syncStatus = const Value.absent(),
+                Value<DateTime?> lastSyncedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<DateTime?> archivedAt = const Value.absent(),
                 required String id,
                 required String examinationId,
                 required DateTime generatedAt,
                 required String filePath,
                 required String finalizedAnalysis,
+                Value<String?> relativePath = const Value.absent(),
+                Value<String?> checksum = const Value.absent(),
+                Value<int?> byteCount = const Value.absent(),
+                Value<String?> storageObjectPath = const Value.absent(),
+                Value<String> fileSyncStatus = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FinalReportsCompanion.insert(
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                localRevision: localRevision,
+                lastSyncedVersion: lastSyncedVersion,
+                syncStatus: syncStatus,
+                lastSyncedAt: lastSyncedAt,
+                deletedAt: deletedAt,
+                archivedAt: archivedAt,
                 id: id,
                 examinationId: examinationId,
                 generatedAt: generatedAt,
                 filePath: filePath,
                 finalizedAnalysis: finalizedAnalysis,
+                relativePath: relativePath,
+                checksum: checksum,
+                byteCount: byteCount,
+                storageObjectPath: storageObjectPath,
+                fileSyncStatus: fileSyncStatus,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -17332,6 +34903,509 @@ typedef $$FinalReportsTableProcessedTableManager =
       FinalReport,
       PrefetchHooks Function({bool examinationId})
     >;
+typedef $$LocalWorkspacesTableCreateCompanionBuilder =
+    LocalWorkspacesCompanion Function({
+      required String id,
+      Value<String> name,
+      Value<String> mode,
+      Value<String?> cloudWorkspaceId,
+      Value<String?> cloudUserId,
+      Value<bool> isActive,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$LocalWorkspacesTableUpdateCompanionBuilder =
+    LocalWorkspacesCompanion Function({
+      Value<String> id,
+      Value<String> name,
+      Value<String> mode,
+      Value<String?> cloudWorkspaceId,
+      Value<String?> cloudUserId,
+      Value<bool> isActive,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$LocalWorkspacesTableFilterComposer
+    extends Composer<_$WisteriaDatabase, $LocalWorkspacesTable> {
+  $$LocalWorkspacesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cloudWorkspaceId => $composableBuilder(
+    column: $table.cloudWorkspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cloudUserId => $composableBuilder(
+    column: $table.cloudUserId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalWorkspacesTableOrderingComposer
+    extends Composer<_$WisteriaDatabase, $LocalWorkspacesTable> {
+  $$LocalWorkspacesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get mode => $composableBuilder(
+    column: $table.mode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cloudWorkspaceId => $composableBuilder(
+    column: $table.cloudWorkspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cloudUserId => $composableBuilder(
+    column: $table.cloudUserId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalWorkspacesTableAnnotationComposer
+    extends Composer<_$WisteriaDatabase, $LocalWorkspacesTable> {
+  $$LocalWorkspacesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get mode =>
+      $composableBuilder(column: $table.mode, builder: (column) => column);
+
+  GeneratedColumn<String> get cloudWorkspaceId => $composableBuilder(
+    column: $table.cloudWorkspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cloudUserId => $composableBuilder(
+    column: $table.cloudUserId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$LocalWorkspacesTableTableManager
+    extends
+        RootTableManager<
+          _$WisteriaDatabase,
+          $LocalWorkspacesTable,
+          LocalWorkspace,
+          $$LocalWorkspacesTableFilterComposer,
+          $$LocalWorkspacesTableOrderingComposer,
+          $$LocalWorkspacesTableAnnotationComposer,
+          $$LocalWorkspacesTableCreateCompanionBuilder,
+          $$LocalWorkspacesTableUpdateCompanionBuilder,
+          (
+            LocalWorkspace,
+            BaseReferences<
+              _$WisteriaDatabase,
+              $LocalWorkspacesTable,
+              LocalWorkspace
+            >,
+          ),
+          LocalWorkspace,
+          PrefetchHooks Function()
+        > {
+  $$LocalWorkspacesTableTableManager(
+    _$WisteriaDatabase db,
+    $LocalWorkspacesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalWorkspacesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalWorkspacesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalWorkspacesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String> mode = const Value.absent(),
+                Value<String?> cloudWorkspaceId = const Value.absent(),
+                Value<String?> cloudUserId = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalWorkspacesCompanion(
+                id: id,
+                name: name,
+                mode: mode,
+                cloudWorkspaceId: cloudWorkspaceId,
+                cloudUserId: cloudUserId,
+                isActive: isActive,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String> name = const Value.absent(),
+                Value<String> mode = const Value.absent(),
+                Value<String?> cloudWorkspaceId = const Value.absent(),
+                Value<String?> cloudUserId = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalWorkspacesCompanion.insert(
+                id: id,
+                name: name,
+                mode: mode,
+                cloudWorkspaceId: cloudWorkspaceId,
+                cloudUserId: cloudUserId,
+                isActive: isActive,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalWorkspacesTable, LocalWorkspace>(table),
+                  BaseReferences<
+                    _$WisteriaDatabase,
+                    $LocalWorkspacesTable,
+                    LocalWorkspace
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalWorkspacesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$WisteriaDatabase,
+      $LocalWorkspacesTable,
+      LocalWorkspace,
+      $$LocalWorkspacesTableFilterComposer,
+      $$LocalWorkspacesTableOrderingComposer,
+      $$LocalWorkspacesTableAnnotationComposer,
+      $$LocalWorkspacesTableCreateCompanionBuilder,
+      $$LocalWorkspacesTableUpdateCompanionBuilder,
+      (
+        LocalWorkspace,
+        BaseReferences<
+          _$WisteriaDatabase,
+          $LocalWorkspacesTable,
+          LocalWorkspace
+        >,
+      ),
+      LocalWorkspace,
+      PrefetchHooks Function()
+    >;
+typedef $$CloudIdMappingsTableCreateCompanionBuilder =
+    CloudIdMappingsCompanion Function({
+      required String entityType,
+      required String localId,
+      required String cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+typedef $$CloudIdMappingsTableUpdateCompanionBuilder =
+    CloudIdMappingsCompanion Function({
+      Value<String> entityType,
+      Value<String> localId,
+      Value<String> cloudId,
+      Value<String?> workspaceId,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$CloudIdMappingsTableFilterComposer
+    extends Composer<_$WisteriaDatabase, $CloudIdMappingsTable> {
+  $$CloudIdMappingsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CloudIdMappingsTableOrderingComposer
+    extends Composer<_$WisteriaDatabase, $CloudIdMappingsTable> {
+  $$CloudIdMappingsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localId => $composableBuilder(
+    column: $table.localId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CloudIdMappingsTableAnnotationComposer
+    extends Composer<_$WisteriaDatabase, $CloudIdMappingsTable> {
+  $$CloudIdMappingsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get localId =>
+      $composableBuilder(column: $table.localId, builder: (column) => column);
+
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$CloudIdMappingsTableTableManager
+    extends
+        RootTableManager<
+          _$WisteriaDatabase,
+          $CloudIdMappingsTable,
+          CloudIdMapping,
+          $$CloudIdMappingsTableFilterComposer,
+          $$CloudIdMappingsTableOrderingComposer,
+          $$CloudIdMappingsTableAnnotationComposer,
+          $$CloudIdMappingsTableCreateCompanionBuilder,
+          $$CloudIdMappingsTableUpdateCompanionBuilder,
+          (
+            CloudIdMapping,
+            BaseReferences<
+              _$WisteriaDatabase,
+              $CloudIdMappingsTable,
+              CloudIdMapping
+            >,
+          ),
+          CloudIdMapping,
+          PrefetchHooks Function()
+        > {
+  $$CloudIdMappingsTableTableManager(
+    _$WisteriaDatabase db,
+    $CloudIdMappingsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CloudIdMappingsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CloudIdMappingsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CloudIdMappingsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> entityType = const Value.absent(),
+                Value<String> localId = const Value.absent(),
+                Value<String> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CloudIdMappingsCompanion(
+                entityType: entityType,
+                localId: localId,
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String entityType,
+                required String localId,
+                required String cloudId,
+                Value<String?> workspaceId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CloudIdMappingsCompanion.insert(
+                entityType: entityType,
+                localId: localId,
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CloudIdMappingsTable, CloudIdMapping>(table),
+                  BaseReferences<
+                    _$WisteriaDatabase,
+                    $CloudIdMappingsTable,
+                    CloudIdMapping
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CloudIdMappingsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$WisteriaDatabase,
+      $CloudIdMappingsTable,
+      CloudIdMapping,
+      $$CloudIdMappingsTableFilterComposer,
+      $$CloudIdMappingsTableOrderingComposer,
+      $$CloudIdMappingsTableAnnotationComposer,
+      $$CloudIdMappingsTableCreateCompanionBuilder,
+      $$CloudIdMappingsTableUpdateCompanionBuilder,
+      (
+        CloudIdMapping,
+        BaseReferences<
+          _$WisteriaDatabase,
+          $CloudIdMappingsTable,
+          CloudIdMapping
+        >,
+      ),
+      CloudIdMapping,
+      PrefetchHooks Function()
+    >;
 typedef $$SyncItemsTableCreateCompanionBuilder =
     SyncItemsCompanion Function({
       required String id,
@@ -17341,6 +35415,15 @@ typedef $$SyncItemsTableCreateCompanionBuilder =
       Value<int?> cloudVersion,
       required String syncStatus,
       required DateTime updatedAt,
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<String> operation,
+      Value<int?> baseCloudVersion,
+      Value<String?> payloadJson,
+      Value<int> retryCount,
+      Value<String?> lastError,
+      Value<DateTime> createdAt,
+      Value<DateTime?> nextAttemptAt,
       Value<int> rowid,
     });
 typedef $$SyncItemsTableUpdateCompanionBuilder =
@@ -17352,6 +35435,15 @@ typedef $$SyncItemsTableUpdateCompanionBuilder =
       Value<int?> cloudVersion,
       Value<String> syncStatus,
       Value<DateTime> updatedAt,
+      Value<String?> cloudId,
+      Value<String?> workspaceId,
+      Value<String> operation,
+      Value<int?> baseCloudVersion,
+      Value<String?> payloadJson,
+      Value<int> retryCount,
+      Value<String?> lastError,
+      Value<DateTime> createdAt,
+      Value<DateTime?> nextAttemptAt,
       Value<int> rowid,
     });
 
@@ -17396,6 +35488,51 @@ class $$SyncItemsTableFilterComposer
 
   ColumnFilters<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get operation => $composableBuilder(
+    column: $table.operation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get baseCloudVersion => $composableBuilder(
+    column: $table.baseCloudVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -17443,6 +35580,51 @@ class $$SyncItemsTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get operation => $composableBuilder(
+    column: $table.operation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get baseCloudVersion => $composableBuilder(
+    column: $table.baseCloudVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastError => $composableBuilder(
+    column: $table.lastError,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SyncItemsTableAnnotationComposer
@@ -17482,6 +35664,43 @@ class $$SyncItemsTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get operation =>
+      $composableBuilder(column: $table.operation, builder: (column) => column);
+
+  GeneratedColumn<int> get baseCloudVersion => $composableBuilder(
+    column: $table.baseCloudVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get payloadJson => $composableBuilder(
+    column: $table.payloadJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get retryCount => $composableBuilder(
+    column: $table.retryCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get lastError =>
+      $composableBuilder(column: $table.lastError, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get nextAttemptAt => $composableBuilder(
+    column: $table.nextAttemptAt,
+    builder: (column) => column,
+  );
 }
 
 class $$SyncItemsTableTableManager
@@ -17522,6 +35741,15 @@ class $$SyncItemsTableTableManager
                 Value<int?> cloudVersion = const Value.absent(),
                 Value<String> syncStatus = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<String> operation = const Value.absent(),
+                Value<int?> baseCloudVersion = const Value.absent(),
+                Value<String?> payloadJson = const Value.absent(),
+                Value<int> retryCount = const Value.absent(),
+                Value<String?> lastError = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> nextAttemptAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SyncItemsCompanion(
                 id: id,
@@ -17531,6 +35759,15 @@ class $$SyncItemsTableTableManager
                 cloudVersion: cloudVersion,
                 syncStatus: syncStatus,
                 updatedAt: updatedAt,
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                operation: operation,
+                baseCloudVersion: baseCloudVersion,
+                payloadJson: payloadJson,
+                retryCount: retryCount,
+                lastError: lastError,
+                createdAt: createdAt,
+                nextAttemptAt: nextAttemptAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -17542,6 +35779,15 @@ class $$SyncItemsTableTableManager
                 Value<int?> cloudVersion = const Value.absent(),
                 required String syncStatus,
                 required DateTime updatedAt,
+                Value<String?> cloudId = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<String> operation = const Value.absent(),
+                Value<int?> baseCloudVersion = const Value.absent(),
+                Value<String?> payloadJson = const Value.absent(),
+                Value<int> retryCount = const Value.absent(),
+                Value<String?> lastError = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime?> nextAttemptAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SyncItemsCompanion.insert(
                 id: id,
@@ -17551,6 +35797,15 @@ class $$SyncItemsTableTableManager
                 cloudVersion: cloudVersion,
                 syncStatus: syncStatus,
                 updatedAt: updatedAt,
+                cloudId: cloudId,
+                workspaceId: workspaceId,
+                operation: operation,
+                baseCloudVersion: baseCloudVersion,
+                payloadJson: payloadJson,
+                retryCount: retryCount,
+                lastError: lastError,
+                createdAt: createdAt,
+                nextAttemptAt: nextAttemptAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -17584,6 +35839,919 @@ typedef $$SyncItemsTableProcessedTableManager =
       SyncItem,
       PrefetchHooks Function()
     >;
+typedef $$SyncConflictsTableCreateCompanionBuilder =
+    SyncConflictsCompanion Function({
+      required String id,
+      Value<String?> workspaceId,
+      required String entityType,
+      required String entityId,
+      Value<String?> cloudId,
+      required int localRevision,
+      required int cloudVersion,
+      required String localSnapshotJson,
+      required String cloudSnapshotJson,
+      Value<String> status,
+      Value<DateTime> detectedAt,
+      Value<DateTime?> resolvedAt,
+      Value<String?> resolutionNote,
+      Value<int> rowid,
+    });
+typedef $$SyncConflictsTableUpdateCompanionBuilder =
+    SyncConflictsCompanion Function({
+      Value<String> id,
+      Value<String?> workspaceId,
+      Value<String> entityType,
+      Value<String> entityId,
+      Value<String?> cloudId,
+      Value<int> localRevision,
+      Value<int> cloudVersion,
+      Value<String> localSnapshotJson,
+      Value<String> cloudSnapshotJson,
+      Value<String> status,
+      Value<DateTime> detectedAt,
+      Value<DateTime?> resolvedAt,
+      Value<String?> resolutionNote,
+      Value<int> rowid,
+    });
+
+class $$SyncConflictsTableFilterComposer
+    extends Composer<_$WisteriaDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cloudVersion => $composableBuilder(
+    column: $table.cloudVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localSnapshotJson => $composableBuilder(
+    column: $table.localSnapshotJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cloudSnapshotJson => $composableBuilder(
+    column: $table.cloudSnapshotJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get detectedAt => $composableBuilder(
+    column: $table.detectedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get resolvedAt => $composableBuilder(
+    column: $table.resolvedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resolutionNote => $composableBuilder(
+    column: $table.resolutionNote,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncConflictsTableOrderingComposer
+    extends Composer<_$WisteriaDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cloudId => $composableBuilder(
+    column: $table.cloudId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cloudVersion => $composableBuilder(
+    column: $table.cloudVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localSnapshotJson => $composableBuilder(
+    column: $table.localSnapshotJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cloudSnapshotJson => $composableBuilder(
+    column: $table.cloudSnapshotJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get detectedAt => $composableBuilder(
+    column: $table.detectedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get resolvedAt => $composableBuilder(
+    column: $table.resolvedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resolutionNote => $composableBuilder(
+    column: $table.resolutionNote,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncConflictsTableAnnotationComposer
+    extends Composer<_$WisteriaDatabase, $SyncConflictsTable> {
+  $$SyncConflictsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get cloudId =>
+      $composableBuilder(column: $table.cloudId, builder: (column) => column);
+
+  GeneratedColumn<int> get localRevision => $composableBuilder(
+    column: $table.localRevision,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get cloudVersion => $composableBuilder(
+    column: $table.cloudVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get localSnapshotJson => $composableBuilder(
+    column: $table.localSnapshotJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cloudSnapshotJson => $composableBuilder(
+    column: $table.cloudSnapshotJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get detectedAt => $composableBuilder(
+    column: $table.detectedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get resolvedAt => $composableBuilder(
+    column: $table.resolvedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get resolutionNote => $composableBuilder(
+    column: $table.resolutionNote,
+    builder: (column) => column,
+  );
+}
+
+class $$SyncConflictsTableTableManager
+    extends
+        RootTableManager<
+          _$WisteriaDatabase,
+          $SyncConflictsTable,
+          SyncConflict,
+          $$SyncConflictsTableFilterComposer,
+          $$SyncConflictsTableOrderingComposer,
+          $$SyncConflictsTableAnnotationComposer,
+          $$SyncConflictsTableCreateCompanionBuilder,
+          $$SyncConflictsTableUpdateCompanionBuilder,
+          (
+            SyncConflict,
+            BaseReferences<
+              _$WisteriaDatabase,
+              $SyncConflictsTable,
+              SyncConflict
+            >,
+          ),
+          SyncConflict,
+          PrefetchHooks Function()
+        > {
+  $$SyncConflictsTableTableManager(
+    _$WisteriaDatabase db,
+    $SyncConflictsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncConflictsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncConflictsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncConflictsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<String> entityType = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<String?> cloudId = const Value.absent(),
+                Value<int> localRevision = const Value.absent(),
+                Value<int> cloudVersion = const Value.absent(),
+                Value<String> localSnapshotJson = const Value.absent(),
+                Value<String> cloudSnapshotJson = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<DateTime> detectedAt = const Value.absent(),
+                Value<DateTime?> resolvedAt = const Value.absent(),
+                Value<String?> resolutionNote = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion(
+                id: id,
+                workspaceId: workspaceId,
+                entityType: entityType,
+                entityId: entityId,
+                cloudId: cloudId,
+                localRevision: localRevision,
+                cloudVersion: cloudVersion,
+                localSnapshotJson: localSnapshotJson,
+                cloudSnapshotJson: cloudSnapshotJson,
+                status: status,
+                detectedAt: detectedAt,
+                resolvedAt: resolvedAt,
+                resolutionNote: resolutionNote,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<String?> workspaceId = const Value.absent(),
+                required String entityType,
+                required String entityId,
+                Value<String?> cloudId = const Value.absent(),
+                required int localRevision,
+                required int cloudVersion,
+                required String localSnapshotJson,
+                required String cloudSnapshotJson,
+                Value<String> status = const Value.absent(),
+                Value<DateTime> detectedAt = const Value.absent(),
+                Value<DateTime?> resolvedAt = const Value.absent(),
+                Value<String?> resolutionNote = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncConflictsCompanion.insert(
+                id: id,
+                workspaceId: workspaceId,
+                entityType: entityType,
+                entityId: entityId,
+                cloudId: cloudId,
+                localRevision: localRevision,
+                cloudVersion: cloudVersion,
+                localSnapshotJson: localSnapshotJson,
+                cloudSnapshotJson: cloudSnapshotJson,
+                status: status,
+                detectedAt: detectedAt,
+                resolvedAt: resolvedAt,
+                resolutionNote: resolutionNote,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncConflictsTable, SyncConflict>(table),
+                  BaseReferences<
+                    _$WisteriaDatabase,
+                    $SyncConflictsTable,
+                    SyncConflict
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncConflictsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$WisteriaDatabase,
+      $SyncConflictsTable,
+      SyncConflict,
+      $$SyncConflictsTableFilterComposer,
+      $$SyncConflictsTableOrderingComposer,
+      $$SyncConflictsTableAnnotationComposer,
+      $$SyncConflictsTableCreateCompanionBuilder,
+      $$SyncConflictsTableUpdateCompanionBuilder,
+      (
+        SyncConflict,
+        BaseReferences<_$WisteriaDatabase, $SyncConflictsTable, SyncConflict>,
+      ),
+      SyncConflict,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncMetadataTableCreateCompanionBuilder =
+    SyncMetadataCompanion Function({
+      required String key,
+      Value<String?> workspaceId,
+      required String value,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SyncMetadataTableUpdateCompanionBuilder =
+    SyncMetadataCompanion Function({
+      Value<String> key,
+      Value<String?> workspaceId,
+      Value<String> value,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$SyncMetadataTableFilterComposer
+    extends Composer<_$WisteriaDatabase, $SyncMetadataTable> {
+  $$SyncMetadataTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncMetadataTableOrderingComposer
+    extends Composer<_$WisteriaDatabase, $SyncMetadataTable> {
+  $$SyncMetadataTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get key => $composableBuilder(
+    column: $table.key,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get value => $composableBuilder(
+    column: $table.value,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncMetadataTableAnnotationComposer
+    extends Composer<_$WisteriaDatabase, $SyncMetadataTable> {
+  $$SyncMetadataTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get key =>
+      $composableBuilder(column: $table.key, builder: (column) => column);
+
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get value =>
+      $composableBuilder(column: $table.value, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SyncMetadataTableTableManager
+    extends
+        RootTableManager<
+          _$WisteriaDatabase,
+          $SyncMetadataTable,
+          SyncMetadataData,
+          $$SyncMetadataTableFilterComposer,
+          $$SyncMetadataTableOrderingComposer,
+          $$SyncMetadataTableAnnotationComposer,
+          $$SyncMetadataTableCreateCompanionBuilder,
+          $$SyncMetadataTableUpdateCompanionBuilder,
+          (
+            SyncMetadataData,
+            BaseReferences<
+              _$WisteriaDatabase,
+              $SyncMetadataTable,
+              SyncMetadataData
+            >,
+          ),
+          SyncMetadataData,
+          PrefetchHooks Function()
+        > {
+  $$SyncMetadataTableTableManager(
+    _$WisteriaDatabase db,
+    $SyncMetadataTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncMetadataTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncMetadataTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncMetadataTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> key = const Value.absent(),
+                Value<String?> workspaceId = const Value.absent(),
+                Value<String> value = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncMetadataCompanion(
+                key: key,
+                workspaceId: workspaceId,
+                value: value,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String key,
+                Value<String?> workspaceId = const Value.absent(),
+                required String value,
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncMetadataCompanion.insert(
+                key: key,
+                workspaceId: workspaceId,
+                value: value,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncMetadataTable, SyncMetadataData>(table),
+                  BaseReferences<
+                    _$WisteriaDatabase,
+                    $SyncMetadataTable,
+                    SyncMetadataData
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncMetadataTableProcessedTableManager =
+    ProcessedTableManager<
+      _$WisteriaDatabase,
+      $SyncMetadataTable,
+      SyncMetadataData,
+      $$SyncMetadataTableFilterComposer,
+      $$SyncMetadataTableOrderingComposer,
+      $$SyncMetadataTableAnnotationComposer,
+      $$SyncMetadataTableCreateCompanionBuilder,
+      $$SyncMetadataTableUpdateCompanionBuilder,
+      (
+        SyncMetadataData,
+        BaseReferences<
+          _$WisteriaDatabase,
+          $SyncMetadataTable,
+          SyncMetadataData
+        >,
+      ),
+      SyncMetadataData,
+      PrefetchHooks Function()
+    >;
+typedef $$IntegrityIssuesTableCreateCompanionBuilder =
+    IntegrityIssuesCompanion Function({
+      required String id,
+      Value<DateTime> detectedAt,
+      required int schemaVersion,
+      required String issueType,
+      required String entityType,
+      Value<String?> entityId,
+      Value<String?> parentTable,
+      required String details,
+      Value<String?> rawRecordJson,
+      Value<String> resolutionStatus,
+      Value<int> rowid,
+    });
+typedef $$IntegrityIssuesTableUpdateCompanionBuilder =
+    IntegrityIssuesCompanion Function({
+      Value<String> id,
+      Value<DateTime> detectedAt,
+      Value<int> schemaVersion,
+      Value<String> issueType,
+      Value<String> entityType,
+      Value<String?> entityId,
+      Value<String?> parentTable,
+      Value<String> details,
+      Value<String?> rawRecordJson,
+      Value<String> resolutionStatus,
+      Value<int> rowid,
+    });
+
+class $$IntegrityIssuesTableFilterComposer
+    extends Composer<_$WisteriaDatabase, $IntegrityIssuesTable> {
+  $$IntegrityIssuesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get detectedAt => $composableBuilder(
+    column: $table.detectedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get issueType => $composableBuilder(
+    column: $table.issueType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get parentTable => $composableBuilder(
+    column: $table.parentTable,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rawRecordJson => $composableBuilder(
+    column: $table.rawRecordJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get resolutionStatus => $composableBuilder(
+    column: $table.resolutionStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$IntegrityIssuesTableOrderingComposer
+    extends Composer<_$WisteriaDatabase, $IntegrityIssuesTable> {
+  $$IntegrityIssuesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get detectedAt => $composableBuilder(
+    column: $table.detectedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get issueType => $composableBuilder(
+    column: $table.issueType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get parentTable => $composableBuilder(
+    column: $table.parentTable,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get details => $composableBuilder(
+    column: $table.details,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rawRecordJson => $composableBuilder(
+    column: $table.rawRecordJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get resolutionStatus => $composableBuilder(
+    column: $table.resolutionStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$IntegrityIssuesTableAnnotationComposer
+    extends Composer<_$WisteriaDatabase, $IntegrityIssuesTable> {
+  $$IntegrityIssuesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get detectedAt => $composableBuilder(
+    column: $table.detectedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get schemaVersion => $composableBuilder(
+    column: $table.schemaVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get issueType =>
+      $composableBuilder(column: $table.issueType, builder: (column) => column);
+
+  GeneratedColumn<String> get entityType => $composableBuilder(
+    column: $table.entityType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get parentTable => $composableBuilder(
+    column: $table.parentTable,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => column);
+
+  GeneratedColumn<String> get rawRecordJson => $composableBuilder(
+    column: $table.rawRecordJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get resolutionStatus => $composableBuilder(
+    column: $table.resolutionStatus,
+    builder: (column) => column,
+  );
+}
+
+class $$IntegrityIssuesTableTableManager
+    extends
+        RootTableManager<
+          _$WisteriaDatabase,
+          $IntegrityIssuesTable,
+          IntegrityIssue,
+          $$IntegrityIssuesTableFilterComposer,
+          $$IntegrityIssuesTableOrderingComposer,
+          $$IntegrityIssuesTableAnnotationComposer,
+          $$IntegrityIssuesTableCreateCompanionBuilder,
+          $$IntegrityIssuesTableUpdateCompanionBuilder,
+          (
+            IntegrityIssue,
+            BaseReferences<
+              _$WisteriaDatabase,
+              $IntegrityIssuesTable,
+              IntegrityIssue
+            >,
+          ),
+          IntegrityIssue,
+          PrefetchHooks Function()
+        > {
+  $$IntegrityIssuesTableTableManager(
+    _$WisteriaDatabase db,
+    $IntegrityIssuesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$IntegrityIssuesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$IntegrityIssuesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$IntegrityIssuesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> detectedAt = const Value.absent(),
+                Value<int> schemaVersion = const Value.absent(),
+                Value<String> issueType = const Value.absent(),
+                Value<String> entityType = const Value.absent(),
+                Value<String?> entityId = const Value.absent(),
+                Value<String?> parentTable = const Value.absent(),
+                Value<String> details = const Value.absent(),
+                Value<String?> rawRecordJson = const Value.absent(),
+                Value<String> resolutionStatus = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => IntegrityIssuesCompanion(
+                id: id,
+                detectedAt: detectedAt,
+                schemaVersion: schemaVersion,
+                issueType: issueType,
+                entityType: entityType,
+                entityId: entityId,
+                parentTable: parentTable,
+                details: details,
+                rawRecordJson: rawRecordJson,
+                resolutionStatus: resolutionStatus,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                Value<DateTime> detectedAt = const Value.absent(),
+                required int schemaVersion,
+                required String issueType,
+                required String entityType,
+                Value<String?> entityId = const Value.absent(),
+                Value<String?> parentTable = const Value.absent(),
+                required String details,
+                Value<String?> rawRecordJson = const Value.absent(),
+                Value<String> resolutionStatus = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => IntegrityIssuesCompanion.insert(
+                id: id,
+                detectedAt: detectedAt,
+                schemaVersion: schemaVersion,
+                issueType: issueType,
+                entityType: entityType,
+                entityId: entityId,
+                parentTable: parentTable,
+                details: details,
+                rawRecordJson: rawRecordJson,
+                resolutionStatus: resolutionStatus,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$IntegrityIssuesTable, IntegrityIssue>(table),
+                  BaseReferences<
+                    _$WisteriaDatabase,
+                    $IntegrityIssuesTable,
+                    IntegrityIssue
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$IntegrityIssuesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$WisteriaDatabase,
+      $IntegrityIssuesTable,
+      IntegrityIssue,
+      $$IntegrityIssuesTableFilterComposer,
+      $$IntegrityIssuesTableOrderingComposer,
+      $$IntegrityIssuesTableAnnotationComposer,
+      $$IntegrityIssuesTableCreateCompanionBuilder,
+      $$IntegrityIssuesTableUpdateCompanionBuilder,
+      (
+        IntegrityIssue,
+        BaseReferences<
+          _$WisteriaDatabase,
+          $IntegrityIssuesTable,
+          IntegrityIssue
+        >,
+      ),
+      IntegrityIssue,
+      PrefetchHooks Function()
+    >;
 
 class $WisteriaDatabaseManager {
   final _$WisteriaDatabase _db;
@@ -17606,6 +36774,8 @@ class $WisteriaDatabaseManager {
       $$MedicalDocumentsTableTableManager(_db, _db.medicalDocuments);
   $$ExaminationsTableTableManager get examinations =>
       $$ExaminationsTableTableManager(_db, _db.examinations);
+  $$ExaminationAmendmentsTableTableManager get examinationAmendments =>
+      $$ExaminationAmendmentsTableTableManager(_db, _db.examinationAmendments);
   $$MedicalImagesTableTableManager get medicalImages =>
       $$MedicalImagesTableTableManager(_db, _db.medicalImages);
   $$MedicalModelsTableTableManager get medicalModels =>
@@ -17626,6 +36796,16 @@ class $WisteriaDatabaseManager {
       $$DoctorReviewsTableTableManager(_db, _db.doctorReviews);
   $$FinalReportsTableTableManager get finalReports =>
       $$FinalReportsTableTableManager(_db, _db.finalReports);
+  $$LocalWorkspacesTableTableManager get localWorkspaces =>
+      $$LocalWorkspacesTableTableManager(_db, _db.localWorkspaces);
+  $$CloudIdMappingsTableTableManager get cloudIdMappings =>
+      $$CloudIdMappingsTableTableManager(_db, _db.cloudIdMappings);
   $$SyncItemsTableTableManager get syncItems =>
       $$SyncItemsTableTableManager(_db, _db.syncItems);
+  $$SyncConflictsTableTableManager get syncConflicts =>
+      $$SyncConflictsTableTableManager(_db, _db.syncConflicts);
+  $$SyncMetadataTableTableManager get syncMetadata =>
+      $$SyncMetadataTableTableManager(_db, _db.syncMetadata);
+  $$IntegrityIssuesTableTableManager get integrityIssues =>
+      $$IntegrityIssuesTableTableManager(_db, _db.integrityIssues);
 }

@@ -5,12 +5,14 @@ import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 import '../database/database.dart';
+import '../database/sync/sync_outbox_service.dart';
 import '../database/repositories/examination_repository.dart';
 import '../database/repositories/medical_image_repository.dart';
 import '../database/repositories/medical_model_repository.dart';
 import '../database/repositories/model_run_repository.dart';
 import '../models/system_model_catalog.dart';
 import '../storage/medical_image_storage.dart';
+import '../storage/portable_file_storage.dart';
 import 'examination_context.dart';
 import 'onnx_inference_service.dart';
 
@@ -638,11 +640,36 @@ class MultiModelExaminationService {
 
         // Persist the uploaded image under this single parent examination once.
         if (slot.savedImageId == null || slot.savedImagePath == null) {
-          final savedPath = await imageStorage.saveImage(
-            patientId: patientId,
-            examinationId: examId,
-            originalFilePath: slot.imageFile.path,
-          );
+          final String savedPath;
+          String? relativePath;
+          String? checksum;
+          int? byteCount;
+          if (imageStorage.runtimeType == MedicalImageStorage) {
+            final meta = await imageStorage.saveImageWithMetadata(
+              patientId: patientId,
+              examinationId: examId,
+              originalFilePath: slot.imageFile.path,
+            );
+            savedPath = meta.absolutePath;
+            relativePath = meta.relativePath;
+            checksum = meta.checksum;
+            byteCount = meta.byteCount;
+          } else {
+            savedPath = await imageStorage.saveImage(
+              patientId: patientId,
+              examinationId: examId,
+              originalFilePath: slot.imageFile.path,
+            );
+            final fileMeta = await PortableFileStorage.computeFileMetadata(
+              savedPath,
+            );
+            checksum = fileMeta.checksum;
+            byteCount = fileMeta.byteCount;
+            relativePath = await PortableFileStorage.toRelativePath(
+              savedPath,
+              root: imageStorage.root,
+            );
+          }
           final imageId = _uuid.v4();
           final imageDate = DateTime.now();
           final ext =
@@ -657,6 +684,9 @@ class MultiModelExaminationService {
             fileFormat: ext,
             modality: slot.entry.modality,
             clinicalDate: imageDate,
+            relativePath: relativePath,
+            checksum: checksum,
+            byteCount: byteCount,
           );
           slot.savedImageId = imageId;
           slot.savedImagePath = savedPath;
@@ -830,8 +860,8 @@ class MultiModelExaminationService {
   }
 
   /// Persists selected patient medical history records as immutable supporting
-  /// evidence rows inside `evidence` (keyed by `analysisId = examinationId`
-  /// so no synthetic `ai_analyses` LLM row is created).
+  /// evidence rows inside `evidence` keyed explicitly by `examinationId` (with
+  /// `analysisId = NULL`, so no synthetic `ai_analyses` LLM row is created).
   Future<void> _persistSupportingEvidence({
     required String examinationId,
     required String patientId,
@@ -850,6 +880,10 @@ class MultiModelExaminationService {
       doctorNotes: null,
       previousDataRange: historyWindow,
       status: 'IN_PROGRESS',
+      createdAt: examinationDate,
+      updatedAt: examinationDate,
+      localRevision: 1,
+      syncStatus: SyncState.pending,
     );
     final selected = contextHelper.select(
       dummyExam,
@@ -861,13 +895,23 @@ class MultiModelExaminationService {
     if (selected.isEmpty) return;
 
     await db.transaction(() async {
+      final outbox = SyncOutboxService(db);
+      final workspaceId = await outbox.getOrCreateDefaultWorkspaceId();
+      final nowUtc = DateTime.now().toUtc();
       for (final event in selected) {
+        final evId = _uuid.v4();
+        final cloudId = await outbox.getOrCreateCloudId(
+          entityType: SyncEntityType.evidence,
+          localId: evId,
+          workspaceId: workspaceId,
+        );
         await db
             .into(db.evidence)
             .insert(
               EvidenceCompanion.insert(
-                id: _uuid.v4(),
-                analysisId: examinationId,
+                id: evId,
+                analysisId: const Value(null),
+                examinationId: Value(examinationId),
                 sourceType: event.type,
                 sourceId: event.id,
                 sourceDate: Value(event.date),
@@ -877,8 +921,21 @@ class MultiModelExaminationService {
                   'type': event.type,
                 }),
                 relevance: const Value('supporting_record'),
+                cloudId: Value(cloudId),
+                workspaceId: Value(workspaceId),
+                createdAt: Value(nowUtc),
+                updatedAt: Value(nowUtc),
+                localRevision: const Value(1),
+                syncStatus: const Value(SyncState.pending),
               ),
             );
+        await outbox.enqueueMutation(
+          entityType: SyncEntityType.evidence,
+          entityId: evId,
+          cloudId: cloudId,
+          workspaceId: workspaceId,
+          localRevision: 1,
+        );
       }
     });
   }
@@ -898,7 +955,11 @@ class MultiModelExaminationService {
       MedicalImageRepository(db).getImagesForExamination(examinationId),
       ModelRunRepository(db).getRunsForExamination(examinationId),
       (db.select(db.evidence)
-            ..where((ev) => ev.analysisId.equals(examinationId))
+            ..where(
+              (ev) =>
+                  ev.examinationId.equals(examinationId) &
+                  ev.analysisId.isNull(),
+            )
             ..orderBy([(ev) => OrderingTerm.desc(ev.sourceDate)]))
           .get(),
       (db.select(db.doctorReviews)
@@ -1104,6 +1165,15 @@ class MultiModelExaminationService {
           'This examination is finalized and read-only. Further edits are blocked.',
         );
       }
+      final outbox = SyncOutboxService(db);
+      final workspaceId =
+          exam?.workspaceId ?? await outbox.getOrCreateDefaultWorkspaceId();
+      final reviewCloudId = await outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.doctorReview,
+        localId: id,
+        workspaceId: workspaceId,
+      );
+      final nowUtc = now.toUtc();
       await db
           .into(db.doctorReviews)
           .insert(
@@ -1113,12 +1183,49 @@ class MultiModelExaminationService {
               reviewStatus: status,
               reviewedAt: now,
               finalizedAnalysis: payload,
+              cloudId: Value(reviewCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(nowUtc),
+              updatedAt: Value(nowUtc),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
+      await outbox.enqueueMutation(
+        entityType: SyncEntityType.doctorReview,
+        entityId: id,
+        cloudId: reviewCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
       if (finalize && exam != null) {
-        await (db.update(db.examinations)
-              ..where((e) => e.id.equals(examinationId)))
-            .write(const ExaminationsCompanion(status: Value('COMPLETED')));
+        final examCloudId = exam.cloudId ??
+            await outbox.getOrCreateCloudId(
+              entityType: SyncEntityType.examination,
+              localId: examinationId,
+              workspaceId: workspaceId,
+            );
+        final nextRevision = exam.localRevision + 1;
+        await (db.update(
+          db.examinations,
+        )..where((e) => e.id.equals(examinationId))).write(
+          ExaminationsCompanion(
+            status: const Value('COMPLETED'),
+            cloudId: Value(examCloudId),
+            workspaceId: Value(workspaceId),
+            updatedAt: Value(nowUtc),
+            localRevision: Value(nextRevision),
+            syncStatus: const Value(SyncState.pending),
+          ),
+        );
+        await outbox.enqueueMutation(
+          entityType: SyncEntityType.examination,
+          entityId: examinationId,
+          cloudId: examCloudId,
+          workspaceId: workspaceId,
+          localRevision: nextRevision,
+          baseCloudVersion: exam.lastSyncedVersion,
+        );
       }
     });
 

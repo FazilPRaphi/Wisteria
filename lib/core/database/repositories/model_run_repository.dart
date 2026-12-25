@@ -4,12 +4,14 @@ import 'package:drift/drift.dart';
 
 import '../../models/system_model_catalog.dart';
 import '../database.dart';
+import '../sync/sync_outbox_service.dart';
 import 'examination_repository.dart';
 
 class ModelRunRepository {
   final WisteriaDatabase database;
+  final SyncOutboxService _outbox;
 
-  ModelRunRepository(this.database);
+  ModelRunRepository(this.database) : _outbox = SyncOutboxService(database);
 
   Future<void> _ensureNotFinalized(String examinationId) async {
     final exam =
@@ -39,58 +41,27 @@ class ModelRunRepository {
     required double normalProbability,
     required double pneumoniaProbability,
   }) {
-    return database.transaction(() async {
-      await _ensureNotFinalized(examinationId);
-      await database
-          .into(database.modelRuns)
-          .insert(
-            ModelRunsCompanion.insert(
-              id: runId,
-              examinationId: examinationId,
-              modelId: modelId,
-              modelVersionId: modelVersionId,
-              inputImageId: inputImageId,
-              inputImageDate: inputImageDate,
-              executionTimestamp: executionTimestamp,
-            ),
-          );
-
-      await database
-          .into(database.modelRunResults)
-          .insert(
-            ModelRunResultsCompanion.insert(
-              id: resultId,
-              modelRunId: runId,
-              status: 'SUCCESS',
-              confidence: Value(confidence.toString()),
-              rawModelOutput: Value(
-                jsonEncode({
-                  'prediction': prediction,
-                  'normalProbability': normalProbability,
-                  'pneumoniaProbability': pneumoniaProbability,
-                }),
-              ),
-            ),
-          );
-
-      await database
-          .into(database.modelFindings)
-          .insert(
-            ModelFindingsCompanion.insert(
-              id: findingId,
-              modelRunResultId: resultId,
-              label: 'classification',
-              value: prediction,
-              confidence: Value(confidence.toString()),
-            ),
-          );
-    });
+    return _insertSuccessfulRun(
+      runId: runId,
+      resultId: resultId,
+      findingId: findingId,
+      examinationId: examinationId,
+      modelId: modelId,
+      modelVersionId: modelVersionId,
+      inputImageId: inputImageId,
+      inputImageDate: inputImageDate,
+      executionTimestamp: executionTimestamp,
+      prediction: prediction,
+      confidence: confidence,
+      rawOutput: {
+        'prediction': prediction,
+        'normalProbability': normalProbability,
+        'pneumoniaProbability': pneumoniaProbability,
+      },
+    );
   }
 
   /// Saves a successful Brain Tumor Classification run.
-  ///
-  /// [scores] is a map of class label → probability, e.g.
-  ///   {'glioma': 0.87, 'meningioma': 0.05, 'notumor': 0.04, 'pituitary': 0.04}
   Future<void> saveSuccessfulBrainTumorRun({
     required String runId,
     required String resultId,
@@ -105,58 +76,24 @@ class ModelRunRepository {
     required double confidence,
     required Map<String, double> scores,
   }) {
-    return database.transaction(() async {
-      await _ensureNotFinalized(examinationId);
-      await database
-          .into(database.modelRuns)
-          .insert(
-            ModelRunsCompanion.insert(
-              id: runId,
-              examinationId: examinationId,
-              modelId: modelId,
-              modelVersionId: modelVersionId,
-              inputImageId: inputImageId,
-              inputImageDate: inputImageDate,
-              executionTimestamp: executionTimestamp,
-            ),
-          );
-
-      await database
-          .into(database.modelRunResults)
-          .insert(
-            ModelRunResultsCompanion.insert(
-              id: resultId,
-              modelRunId: runId,
-              status: 'SUCCESS',
-              confidence: Value(confidence.toString()),
-              rawModelOutput: Value(
-                jsonEncode({
-                  'prediction': prediction,
-                  'modelType': 'brain_tumor',
-                  ...scores,
-                }),
-              ),
-            ),
-          );
-
-      await database
-          .into(database.modelFindings)
-          .insert(
-            ModelFindingsCompanion.insert(
-              id: findingId,
-              modelRunResultId: resultId,
-              label: 'classification',
-              value: prediction,
-              confidence: Value(confidence.toString()),
-            ),
-          );
-    });
+    return _saveClassification(
+      modelType: 'brain_tumor',
+      runId: runId,
+      resultId: resultId,
+      findingId: findingId,
+      examinationId: examinationId,
+      modelId: modelId,
+      modelVersionId: modelVersionId,
+      inputImageId: inputImageId,
+      inputImageDate: inputImageDate,
+      executionTimestamp: executionTimestamp,
+      prediction: prediction,
+      confidence: confidence,
+      scores: scores,
+    );
   }
 
   /// Saves a successful Diabetic Retinopathy Classification run.
-  ///
-  /// [scores] is a map of class label → probability, e.g.
-  ///   {'Mild': 0.1, 'Moderate': 0.2, 'No_DR': 0.6, 'Proliferate_DR': 0.05, 'Severe': 0.05}
   Future<void> saveSuccessfulDiabeticRetinopathyRun({
     required String runId,
     required String resultId,
@@ -171,58 +108,24 @@ class ModelRunRepository {
     required double confidence,
     required Map<String, double> scores,
   }) {
-    return database.transaction(() async {
-      await _ensureNotFinalized(examinationId);
-      await database
-          .into(database.modelRuns)
-          .insert(
-            ModelRunsCompanion.insert(
-              id: runId,
-              examinationId: examinationId,
-              modelId: modelId,
-              modelVersionId: modelVersionId,
-              inputImageId: inputImageId,
-              inputImageDate: inputImageDate,
-              executionTimestamp: executionTimestamp,
-            ),
-          );
-
-      await database
-          .into(database.modelRunResults)
-          .insert(
-            ModelRunResultsCompanion.insert(
-              id: resultId,
-              modelRunId: runId,
-              status: 'SUCCESS',
-              confidence: Value(confidence.toString()),
-              rawModelOutput: Value(
-                jsonEncode({
-                  'prediction': prediction,
-                  'modelType': 'diabetic_retinopathy',
-                  ...scores,
-                }),
-              ),
-            ),
-          );
-
-      await database
-          .into(database.modelFindings)
-          .insert(
-            ModelFindingsCompanion.insert(
-              id: findingId,
-              modelRunResultId: resultId,
-              label: 'classification',
-              value: prediction,
-              confidence: Value(confidence.toString()),
-            ),
-          );
-    });
+    return _saveClassification(
+      modelType: 'diabetic_retinopathy',
+      runId: runId,
+      resultId: resultId,
+      findingId: findingId,
+      examinationId: examinationId,
+      modelId: modelId,
+      modelVersionId: modelVersionId,
+      inputImageId: inputImageId,
+      inputImageDate: inputImageDate,
+      executionTimestamp: executionTimestamp,
+      prediction: prediction,
+      confidence: confidence,
+      scores: scores,
+    );
   }
 
   /// Saves a successful Skin Lesion Classification run.
-  ///
-  /// [scores] is a map of class label → probability in training order:
-  ///   {'akiec': ..., 'bcc': ..., 'bkl': ..., 'df': ..., 'mel': ..., 'nv': ..., 'vasc': ...}
   Future<void> saveSuccessfulSkinLesionRun({
     required String runId,
     required String resultId,
@@ -311,8 +214,61 @@ class ModelRunRepository {
     required double confidence,
     required Map<String, double> scores,
   }) {
+    return _insertSuccessfulRun(
+      runId: runId,
+      resultId: resultId,
+      findingId: findingId,
+      examinationId: examinationId,
+      modelId: modelId,
+      modelVersionId: modelVersionId,
+      inputImageId: inputImageId,
+      inputImageDate: inputImageDate,
+      executionTimestamp: executionTimestamp,
+      prediction: prediction,
+      confidence: confidence,
+      rawOutput: {
+        'prediction': prediction,
+        'modelType': modelType,
+        ...scores,
+      },
+    );
+  }
+
+  Future<void> _insertSuccessfulRun({
+    required String runId,
+    required String resultId,
+    required String findingId,
+    required String examinationId,
+    required String modelId,
+    required String modelVersionId,
+    required String inputImageId,
+    required DateTime inputImageDate,
+    required DateTime executionTimestamp,
+    required String prediction,
+    required double confidence,
+    required Map<String, dynamic> rawOutput,
+  }) {
     return database.transaction(() async {
       await _ensureNotFinalized(examinationId);
+      final now = DateTime.now().toUtc();
+      final workspaceId = await _outbox.getOrCreateDefaultWorkspaceId();
+
+      final runCloudId = await _outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.modelRun,
+        localId: runId,
+        workspaceId: workspaceId,
+      );
+      final resultCloudId = await _outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.modelRunResult,
+        localId: resultId,
+        workspaceId: workspaceId,
+      );
+      final findingCloudId = await _outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.modelFinding,
+        localId: findingId,
+        workspaceId: workspaceId,
+      );
+
       await database
           .into(database.modelRuns)
           .insert(
@@ -324,6 +280,12 @@ class ModelRunRepository {
               inputImageId: inputImageId,
               inputImageDate: inputImageDate,
               executionTimestamp: executionTimestamp,
+              cloudId: Value(runCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(now),
+              updatedAt: Value(now),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
 
@@ -335,13 +297,13 @@ class ModelRunRepository {
               modelRunId: runId,
               status: 'SUCCESS',
               confidence: Value(confidence.toString()),
-              rawModelOutput: Value(
-                jsonEncode({
-                  'prediction': prediction,
-                  'modelType': modelType,
-                  ...scores,
-                }),
-              ),
+              rawModelOutput: Value(jsonEncode(rawOutput)),
+              cloudId: Value(resultCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(now),
+              updatedAt: Value(now),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
 
@@ -354,8 +316,36 @@ class ModelRunRepository {
               label: 'classification',
               value: prediction,
               confidence: Value(confidence.toString()),
+              cloudId: Value(findingCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(now),
+              updatedAt: Value(now),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
+
+      await _outbox.enqueueMutation(
+        entityType: SyncEntityType.modelRun,
+        entityId: runId,
+        cloudId: runCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
+      await _outbox.enqueueMutation(
+        entityType: SyncEntityType.modelRunResult,
+        entityId: resultId,
+        cloudId: resultCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
+      await _outbox.enqueueMutation(
+        entityType: SyncEntityType.modelFinding,
+        entityId: findingId,
+        cloudId: findingCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
     });
   }
 
@@ -373,6 +363,20 @@ class ModelRunRepository {
   }) {
     return database.transaction(() async {
       await _ensureNotFinalized(examinationId);
+      final now = DateTime.now().toUtc();
+      final workspaceId = await _outbox.getOrCreateDefaultWorkspaceId();
+
+      final runCloudId = await _outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.modelRun,
+        localId: runId,
+        workspaceId: workspaceId,
+      );
+      final resultCloudId = await _outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.modelRunResult,
+        localId: resultId,
+        workspaceId: workspaceId,
+      );
+
       await database
           .into(database.modelRuns)
           .insert(
@@ -384,6 +388,12 @@ class ModelRunRepository {
               inputImageId: inputImageId,
               inputImageDate: inputImageDate,
               executionTimestamp: executionTimestamp,
+              cloudId: Value(runCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(now),
+              updatedAt: Value(now),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
 
@@ -395,8 +405,29 @@ class ModelRunRepository {
               modelRunId: runId,
               status: 'FAILED',
               uncertainty: Value(errorMessage),
+              cloudId: Value(resultCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(now),
+              updatedAt: Value(now),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
+
+      await _outbox.enqueueMutation(
+        entityType: SyncEntityType.modelRun,
+        entityId: runId,
+        cloudId: runCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
+      await _outbox.enqueueMutation(
+        entityType: SyncEntityType.modelRunResult,
+        entityId: resultId,
+        cloudId: resultCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
     });
   }
 

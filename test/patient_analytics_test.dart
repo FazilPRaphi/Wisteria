@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:wisteria/core/database/database.dart';
 import 'package:wisteria/core/database/repositories/examination_repository.dart';
+import 'package:wisteria/core/database/repositories/medical_image_repository.dart';
 import 'package:wisteria/core/database/repositories/medical_model_repository.dart';
 import 'package:wisteria/core/database/repositories/model_run_repository.dart';
 import 'package:wisteria/core/database/repositories/patient_analytics_repository.dart';
@@ -35,6 +36,22 @@ Future<WisteriaDatabase> records({bool empty = false}) async {
     checksum: '',
     installationStatus: 'INSTALLED',
   );
+  await registry.createModel(
+    id: MedicalModelRepository.diabeticRetinopathyModelId,
+    name: 'Diabetic Retinopathy ResNet18',
+    task: 'DR Classification',
+    modality: 'Retinal Fundus',
+    runtime: 'ONNX Runtime',
+  );
+  await registry.registerVersion(
+    id: 'dr',
+    modelId: MedicalModelRepository.diabeticRetinopathyModelId,
+    version: '1.0',
+    filePath: '',
+    checksum: '',
+    installationStatus: 'INSTALLED',
+  );
+  final imageRepo = MedicalImageRepository(db);
   for (final (i, id) in [
     'new',
     'new',
@@ -51,6 +68,15 @@ Future<WisteriaDatabase> records({bool empty = false}) async {
       previousDataRange: '',
     );
     if (id == null) continue;
+    await imageRepo.createMedicalImage(
+      id: 'img$i',
+      examinationId: '$i',
+      filePath: 'img$i.png',
+      originalFileName: 'img$i.png',
+      fileFormat: 'png',
+      modality: 'Image',
+      clinicalDate: date,
+    );
     await ModelRunRepository(db).saveSuccessfulRun(
       runId: 'r$i',
       resultId: 's$i',

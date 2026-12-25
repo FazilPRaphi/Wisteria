@@ -8,9 +8,11 @@ import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../database.dart';
+import '../sync/sync_outbox_service.dart';
 import '../../services/clinical_extraction.dart';
 import '../../services/document_extraction.dart';
 import '../../services/ollama_service.dart';
+import '../../storage/portable_file_storage.dart';
 
 const verified = 'Verified',
     draft = 'Draft',
@@ -63,9 +65,13 @@ class MedicalDocumentRepository {
       .customSelect(
         '''SELECT id, patient_id, original_name, file_path, format, byte_count,
               checksum, imported_at, clinical_date, title, category, status,
-              extraction_json, reviewed_json, notes, failure, verified_at
+              extraction_json, reviewed_json, notes, failure, verified_at,
+              relative_path, storage_object_path, file_sync_status,
+              cloud_id, workspace_id, created_at, updated_at, local_revision,
+              last_synced_version, sync_status, last_synced_at, deleted_at,
+              archived_at
        FROM medical_documents
-       WHERE patient_id = ?
+       WHERE patient_id = ? AND deleted_at IS NULL
        ORDER BY clinical_date DESC, imported_at DESC''',
         variables: [Variable(patientId)],
         readsFrom: {db.medicalDocuments},
@@ -90,10 +96,15 @@ class MedicalDocumentRepository {
       .customSelect(
         '''SELECT id, patient_id, original_name, file_path, format, byte_count,
               checksum, imported_at, clinical_date, title, category, status,
-              reviewed_json, notes, verified_at
+              reviewed_json, notes, verified_at,
+              relative_path, storage_object_path, file_sync_status,
+              cloud_id, workspace_id, created_at, updated_at, local_revision,
+              last_synced_version, sync_status, last_synced_at, deleted_at,
+              archived_at
        FROM medical_documents
        WHERE patient_id = ? AND status = ? AND verified_at IS NOT NULL
          AND clinical_date IS NOT NULL AND reviewed_json IS NOT NULL
+         AND deleted_at IS NULL
        ORDER BY clinical_date DESC''',
         variables: [Variable(patientId), const Variable(verified)],
       )
@@ -104,14 +115,45 @@ class MedicalDocumentRepository {
     db.medicalDocuments,
   )..where((d) => d.patientId.equals(patientId) & d.id.equals(id))).getSingle();
   Future<void> _update(String id, MedicalDocumentsCompanion values) async {
+    final existing = await get(id);
+    final outbox = SyncOutboxService(db);
+    final workspaceId =
+        existing.workspaceId ?? await outbox.getOrCreateDefaultWorkspaceId();
+    final cloudId = existing.cloudId ??
+        await outbox.getOrCreateCloudId(
+          entityType: SyncEntityType.medicalDocument,
+          localId: id,
+          workspaceId: workspaceId,
+        );
+    final nextRevision = existing.localRevision + 1;
+    final now = DateTime.now().toUtc();
+
+    final enriched = values.copyWith(
+      cloudId: Value(cloudId),
+      workspaceId: Value(workspaceId),
+      updatedAt: Value(now),
+      localRevision: Value(nextRevision),
+      syncStatus: const Value(SyncState.pending),
+    );
+
     if (await (db.update(db.medicalDocuments)
               ..where((d) => d.patientId.equals(patientId) & d.id.equals(id)))
-            .write(values) !=
+            .write(enriched) !=
         1) {
       throw const FormatException(
         'This patient record is no longer available.',
       );
     }
+
+    await outbox.enqueueMutation(
+      entityType: SyncEntityType.medicalDocument,
+      entityId: id,
+      cloudId: cloudId,
+      workspaceId: workspaceId,
+      operation: SyncOperation.upsert,
+      localRevision: nextRevision,
+      baseCloudVersion: existing.lastSyncedVersion,
+    );
   }
 
   Future<MedicalDocument> prepare(String path, ImportJob job) async {
@@ -161,10 +203,22 @@ class MedicalDocumentRepository {
       }
       job.check();
       final bytes = await target.length();
+      final relativePath = await PortableFileStorage.toRelativePath(
+        target.path,
+        root: root,
+      );
       return await db.transaction(() async {
         await (db.select(
           db.patients,
         )..where((p) => p.id.equals(patientId))).getSingle();
+        final outbox = SyncOutboxService(db);
+        final workspaceId = await outbox.getOrCreateDefaultWorkspaceId();
+        final cloudId = await outbox.getOrCreateCloudId(
+          entityType: SyncEntityType.medicalDocument,
+          localId: id,
+          workspaceId: workspaceId,
+        );
+        final now = DateTime.now().toUtc();
         await db
             .into(db.medicalDocuments)
             .insert(
@@ -180,8 +234,23 @@ class MedicalDocumentRepository {
                 title: p.basenameWithoutExtension(path),
                 category: 'Other',
                 status: draft,
+                relativePath: Value(relativePath),
+                cloudId: Value(cloudId),
+                workspaceId: Value(workspaceId),
+                createdAt: Value(now),
+                updatedAt: Value(now),
+                localRevision: const Value(1),
+                syncStatus: const Value(SyncState.pending),
               ),
             );
+        await outbox.enqueueMutation(
+          entityType: SyncEntityType.medicalDocument,
+          entityId: id,
+          cloudId: cloudId,
+          workspaceId: workspaceId,
+          operation: SyncOperation.upsert,
+          localRevision: 1,
+        );
         return get(id);
       });
     } catch (_) {
@@ -307,8 +376,14 @@ class MedicalDocumentRepository {
 
   Future<void> remove(String id) async {
     final doc = await get(id);
-    final path = await _path(id, doc.format);
-    if (doc.filePath != path ||
+    final legacyExpectedPath = await _path(id, doc.format);
+    final resolvedPath = await PortableFileStorage.resolvePath(
+      relativePath: doc.relativePath,
+      legacyAbsolutePath: doc.filePath,
+      root: root,
+    );
+    final path = resolvedPath ?? legacyExpectedPath;
+    if ((doc.filePath != legacyExpectedPath && path != legacyExpectedPath) ||
         !Uuid.isValidUUID(fromString: id) ||
         !['pdf', 'png', 'jpg', 'jpeg'].contains(doc.format)) {
       throw const FormatException(
@@ -330,9 +405,29 @@ class MedicalDocumentRepository {
           );
         }
         if (await file.exists()) held = await file.rename('$path.deleting');
+        final outbox = SyncOutboxService(db);
+        final workspaceId =
+            doc.workspaceId ?? await outbox.getOrCreateDefaultWorkspaceId();
+        final cloudId = doc.cloudId ??
+            await outbox.getOrCreateCloudId(
+              entityType: SyncEntityType.medicalDocument,
+              localId: id,
+              workspaceId: workspaceId,
+            );
         await (db.delete(
           db.medicalDocuments,
         )..where((d) => d.id.equals(id) & d.patientId.equals(patientId))).go();
+        if (doc.lastSyncedVersion != null) {
+          await outbox.enqueueMutation(
+            entityType: SyncEntityType.medicalDocument,
+            entityId: id,
+            cloudId: cloudId,
+            workspaceId: workspaceId,
+            operation: SyncOperation.delete,
+            localRevision: doc.localRevision + 1,
+            baseCloudVersion: doc.lastSyncedVersion,
+          );
+        }
       });
     } catch (_) {
       await held?.rename(path);

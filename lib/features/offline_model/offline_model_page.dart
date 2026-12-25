@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -26,7 +27,9 @@ enum _SidebarTab { memories, history }
 /// real HTTP response streaming, Markdown rendering, persistent multi-conversation
 /// history with New Chat, unsent drafts, and a persistent collapsible Memory sidebar.
 class WisChatPage extends StatefulWidget {
-  const WisChatPage({super.key});
+  final Directory? storageRoot;
+
+  const WisChatPage({super.key, this.storageRoot});
 
   @override
   State<WisChatPage> createState() => _WisChatPageState();
@@ -35,7 +38,7 @@ class WisChatPage extends StatefulWidget {
 class _WisChatPageState extends State<WisChatPage>
     with AutomaticKeepAliveClientMixin {
   final OllamaService _ollama = OllamaService();
-  final WisChatStorage _storage = WisChatStorage();
+  late final WisChatStorage _storage = WisChatStorage(root: widget.storageRoot);
   final TextEditingController _controller = TextEditingController();
   final ScrollController _scrollController = ScrollController();
   final FocusNode _inputFocusNode = FocusNode();

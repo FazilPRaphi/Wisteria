@@ -5,8 +5,10 @@ import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 import '../database/database.dart';
+import '../database/repositories/examination_repository.dart';
 import '../database/repositories/medical_document_repository.dart';
 import '../database/repositories/patient_analytics_repository.dart';
+import '../database/sync/sync_outbox_service.dart';
 import 'clinical_extraction.dart';
 import 'document_extraction.dart';
 import 'ollama_service.dart';
@@ -129,7 +131,9 @@ class ExaminationContext {
             WITH ranked AS (
               SELECT
                 r.id, r.examination_id, r.review_status, r.reviewed_at,
-                r.finalized_analysis,
+                r.finalized_analysis, r.cloud_id, r.workspace_id, r.created_at,
+                r.updated_at, r.local_revision, r.last_synced_version,
+                r.sync_status, r.last_synced_at, r.deleted_at, r.archived_at,
                 ROW_NUMBER() OVER (
                   PARTITION BY r.examination_id
                   ORDER BY r.reviewed_at DESC, r.id DESC
@@ -138,7 +142,10 @@ class ExaminationContext {
               INNER JOIN examinations e ON e.id = r.examination_id
               WHERE e.patient_id = ?
             )
-            SELECT id, examination_id, review_status, reviewed_at, finalized_analysis
+            SELECT id, examination_id, review_status, reviewed_at,
+              finalized_analysis, cloud_id, workspace_id, created_at,
+              updated_at, local_revision, last_synced_version, sync_status,
+              last_synced_at, deleted_at, archived_at
             FROM ranked
             WHERE rn = 1
             ''',
@@ -314,6 +321,11 @@ class ExaminationContext {
     final exam = await (db.select(
       db.examinations,
     )..where((t) => t.id.equals(examId))).getSingle();
+    if (ExaminationRepository.isFinalizedStatus(exam.status)) {
+      throw StateError(
+        'This examination is finalized and read-only. Generating new AI analysis or updating its history window is blocked.',
+      );
+    }
     final current = (await PatientAnalyticsRepository(
       db,
     ).load(exam.patientId)).firstWhere((s) => s.exam.id == examId);
@@ -381,6 +393,17 @@ class ExaminationContext {
     }
     final id = uuid.v4();
     return db.transaction(() async {
+      final latestExam = await (db.select(
+        db.examinations,
+      )..where((e) => e.id.equals(examId) & e.patientId.equals(exam.patientId))).getSingleOrNull();
+      if (latestExam == null) {
+        throw const FormatException('Examination is no longer available.');
+      }
+      if (ExaminationRepository.isFinalizedStatus(latestExam.status)) {
+        throw StateError(
+          'This examination is finalized and read-only. Further modifications are blocked.',
+        );
+      }
       final used = sources.keys.where((e) => e.document != null);
       if (used.isNotEmpty) {
         final currentDocs = await MedicalDocumentRepository(
@@ -393,14 +416,48 @@ class ExaminationContext {
           );
         }
       }
+      final outbox = SyncOutboxService(db);
+      final workspaceId =
+          latestExam.workspaceId ?? await outbox.getOrCreateDefaultWorkspaceId();
+      final examCloudId = latestExam.cloudId ??
+          await outbox.getOrCreateCloudId(
+            entityType: SyncEntityType.examination,
+            localId: examId,
+            workspaceId: workspaceId,
+          );
+      final nowUtc = DateTime.now().toUtc();
+      final nextExamRevision = latestExam.localRevision + 1;
       final updated =
           await (db.update(db.examinations)..where(
                 (e) => e.id.equals(examId) & e.patientId.equals(exam.patientId),
               ))
-              .write(ExaminationsCompanion(previousDataRange: Value(window)));
+              .write(
+                ExaminationsCompanion(
+                  previousDataRange: Value(window),
+                  cloudId: Value(examCloudId),
+                  workspaceId: Value(workspaceId),
+                  updatedAt: Value(nowUtc),
+                  localRevision: Value(nextExamRevision),
+                  syncStatus: const Value(SyncState.pending),
+                ),
+              );
       if (updated != 1) {
         throw const FormatException('Examination is no longer available.');
       }
+      await outbox.enqueueMutation(
+        entityType: SyncEntityType.examination,
+        entityId: examId,
+        cloudId: examCloudId,
+        workspaceId: workspaceId,
+        localRevision: nextExamRevision,
+        baseCloudVersion: latestExam.lastSyncedVersion,
+      );
+
+      final analysisCloudId = await outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.aiAnalysis,
+        localId: id,
+        workspaceId: workspaceId,
+      );
       await db
           .into(db.aiAnalyses)
           .insert(
@@ -413,36 +470,90 @@ class ExaminationContext {
               summary: Value(result['summary']),
               uncertainty: Value(result['uncertainty']),
               status: 'DRAFT',
+              cloudId: Value(analysisCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(nowUtc),
+              updatedAt: Value(nowUtc),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
+      await outbox.enqueueMutation(
+        entityType: SyncEntityType.aiAnalysis,
+        entityId: id,
+        cloudId: analysisCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
+
       for (final (i, entry) in sources.entries.indexed) {
         final event = entry.key;
+        final evId = uuid.v4();
+        final evCloudId = await outbox.getOrCreateCloudId(
+          entityType: SyncEntityType.evidence,
+          localId: evId,
+          workspaceId: workspaceId,
+        );
         await db
             .into(db.evidence)
             .insert(
               EvidenceCompanion.insert(
-                id: uuid.v4(),
-                analysisId: id,
+                id: evId,
+                analysisId: Value(id),
+                examinationId: Value(exam.id),
                 sourceType: event.type,
                 sourceId: event.id,
                 sourceDate: Value(event.date),
                 content: jsonEncode(entry.value),
                 relevance: Value('${i + 1}'),
+                cloudId: Value(evCloudId),
+                workspaceId: Value(workspaceId),
+                createdAt: Value(nowUtc),
+                updatedAt: Value(nowUtc),
+                localRevision: const Value(1),
+                syncStatus: const Value(SyncState.pending),
               ),
             );
+        await outbox.enqueueMutation(
+          entityType: SyncEntityType.evidence,
+          entityId: evId,
+          cloudId: evCloudId,
+          workspaceId: workspaceId,
+          localRevision: 1,
+        );
       }
+      final currentEvId = uuid.v4();
+      final currentEvCloudId = await outbox.getOrCreateCloudId(
+        entityType: SyncEntityType.evidence,
+        localId: currentEvId,
+        workspaceId: workspaceId,
+      );
       await db
           .into(db.evidence)
           .insert(
             EvidenceCompanion.insert(
-              id: uuid.v4(),
-              analysisId: id,
+              id: currentEvId,
+              analysisId: Value(id),
+              examinationId: Value(exam.id),
               sourceType: 'Current examination',
               sourceId: exam.id,
               sourceDate: Value(exam.examinationDate),
               content: jsonEncode(now),
+              cloudId: Value(currentEvCloudId),
+              workspaceId: Value(workspaceId),
+              createdAt: Value(nowUtc),
+              updatedAt: Value(nowUtc),
+              localRevision: const Value(1),
+              syncStatus: const Value(SyncState.pending),
             ),
           );
+      await outbox.enqueueMutation(
+        entityType: SyncEntityType.evidence,
+        entityId: currentEvId,
+        cloudId: currentEvCloudId,
+        workspaceId: workspaceId,
+        localRevision: 1,
+      );
       return (db.select(
         db.aiAnalyses,
       )..where((a) => a.id.equals(id))).getSingle();
