@@ -46,3 +46,9 @@ app.*.map.json
 
 # Native Windows build prerequisites (see tool/setup_windows_ocr.ps1)
 /.windows-deps/
+
+# Local Supabase runtime/build configuration (never commit credentials)
+/config/supabase.local.json
+.env
+.env.local
+*.env.json

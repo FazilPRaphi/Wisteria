@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../core/database/database.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../../core/workspace/workspace_scope.dart';
+import '../security/pin_setup_page.dart';
 import '../shared/wisteria_back_button.dart';
 import '../shared/wisteria_page_route.dart';
+import '../sync/sync_account_page.dart';
 import 'privacy_policy_viewer_page.dart';
 
 /// Settings page with genuine application preferences.
@@ -106,6 +109,11 @@ class _SettingsPageState extends State<SettingsPage> {
 
                         const SizedBox(height: 20),
 
+                        // ── Security ──
+                        _buildSecuritySection(colors),
+
+                        const SizedBox(height: 20),
+
                         // ── Application ──
                         _buildSection(
                           colors: colors,
@@ -190,6 +198,190 @@ class _SettingsPageState extends State<SettingsPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildSecuritySection(WisteriaColorPalette colors) {
+    final scope = WorkspaceScope.maybeOf(context);
+    final controller = scope?.controller;
+    final workspace = controller?.activeWorkspace ?? scope?.workspace;
+    final pinEnabled = controller?.isPinEnabled ?? false;
+    final autoLockMinutes = controller?.autoLockMinutes ?? 0;
+
+    return _buildSection(
+      colors: colors,
+      title: 'Security & Account',
+      icon: Icons.lock_outline_rounded,
+      children: [
+        if (controller != null && workspace != null) ...[
+          _buildSettingRow(
+            colors: colors,
+            label: 'Local PIN Lock',
+            description: pinEnabled
+                ? 'Enabled for "${workspace.name}" (device-specific, never synced).'
+                : 'Protect access to Wisteria on this device with a 4–8 digit PIN.',
+            trailing: Wrap(
+              spacing: 8,
+              children: [
+                if (!pinEnabled)
+                  FilledButton(
+                    key: const Key('settings_enable_pin_btn'),
+                    onPressed: () async {
+                      await Navigator.of(context).push(
+                        WisteriaPageRoute(
+                          page: PinSetupPage(
+                            controller: controller,
+                            mode: PinSetupMode.enable,
+                          ),
+                        ),
+                      );
+                      if (mounted) setState(() {});
+                    },
+                    child: const Text('Enable PIN'),
+                  )
+                else ...[
+                  OutlinedButton(
+                    key: const Key('settings_change_pin_btn'),
+                    style: OutlinedButton.styleFrom(
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.zero,
+                      ),
+                      side: BorderSide(color: colors.border),
+                    ),
+                    onPressed: () async {
+                      await Navigator.of(context).push(
+                        WisteriaPageRoute(
+                          page: PinSetupPage(
+                            controller: controller,
+                            mode: PinSetupMode.change,
+                          ),
+                        ),
+                      );
+                      if (mounted) setState(() {});
+                    },
+                    child: const Text('Change'),
+                  ),
+                  OutlinedButton(
+                    key: const Key('settings_disable_pin_btn'),
+                    style: OutlinedButton.styleFrom(
+                      shape: const RoundedRectangleBorder(
+                        borderRadius: BorderRadius.zero,
+                      ),
+                      side: BorderSide(
+                        color: colors.error.withValues(alpha: 0.6),
+                      ),
+                      foregroundColor: colors.error,
+                    ),
+                    onPressed: () async {
+                      await Navigator.of(context).push(
+                        WisteriaPageRoute(
+                          page: PinSetupPage(
+                            controller: controller,
+                            mode: PinSetupMode.disable,
+                          ),
+                        ),
+                      );
+                      if (mounted) setState(() {});
+                    },
+                    child: const Text('Disable'),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          if (pinEnabled) ...[
+            Divider(color: colors.border, height: 32),
+            _buildSettingRow(
+              colors: colors,
+              label: 'Auto-Lock Inactivity Timeout',
+              description: 'Automatically lock Wisteria after inactivity.',
+              trailing: DropdownButton<int>(
+                value: const [0, 5, 15, 30, 60].contains(autoLockMinutes)
+                    ? autoLockMinutes
+                    : 0,
+                dropdownColor: colors.surfaceContainer,
+                underline: const SizedBox.shrink(),
+                items: const [
+                  DropdownMenuItem(value: 0, child: Text('Manual only')),
+                  DropdownMenuItem(value: 5, child: Text('5 minutes')),
+                  DropdownMenuItem(value: 15, child: Text('15 minutes')),
+                  DropdownMenuItem(value: 30, child: Text('30 minutes')),
+                  DropdownMenuItem(value: 60, child: Text('60 minutes')),
+                ],
+                onChanged: (val) async {
+                  if (val == null) return;
+                  await controller.pinService.setAutoLockMinutes(
+                    workspace.workspaceId,
+                    val,
+                  );
+                  await controller.refreshPinSettings();
+                  if (mounted) setState(() {});
+                },
+              ),
+            ),
+            Divider(color: colors.border, height: 32),
+            _buildSettingRow(
+              colors: colors,
+              label: 'Lock Now',
+              description: 'Immediately lock this workstation behind your PIN.',
+              trailing: FilledButton.icon(
+                key: const Key('settings_lock_now_btn'),
+                onPressed: () {
+                  Navigator.of(context).popUntil((r) => r.isFirst);
+                  controller.lockNow();
+                },
+                icon: const Icon(Icons.lock_rounded, size: 16),
+                label: const Text('Lock App'),
+              ),
+            ),
+          ],
+          Divider(color: colors.border, height: 32),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: colors.surfaceLowest,
+              border: Border.all(color: colors.borderSubtle),
+            ),
+            child: Text(
+              'Note: Local PIN locks access to the Wisteria application UI. It does not encrypt the local SQLite database or stored medical files at rest.',
+              style: TextStyle(
+                fontSize: 11.5,
+                height: 1.4,
+                color: colors.textMuted,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ] else ...[
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: colors.surfaceLowest,
+              border: Border.all(color: colors.warning.withValues(alpha: 0.45)),
+            ),
+            child: Text(
+              'Workspace security context is unavailable on this route. Return to the dashboard and reopen Settings to configure your local PIN.',
+              style: TextStyle(
+                fontSize: 12,
+                height: 1.4,
+                color: colors.textSecondary,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+        _buildNavigationTile(
+          colors: colors,
+          icon: Icons.cloud_outlined,
+          title: 'Workspace & Cloud Account',
+          subtitle: controller?.currentCloudUser != null
+              ? 'Signed in as ${controller!.currentCloudUser!.email}'
+              : 'Offline workspace — connect an optional Wisteria Cloud account.',
+          onTap: () => Navigator.of(context).push(
+            WisteriaPageRoute(page: const SyncAccountPage()),
+          ),
+        ),
+      ],
     );
   }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../core/database/database.dart';
 import '../../core/database/repositories/patient_repository.dart';
@@ -137,7 +138,7 @@ class _NewPatientRegistrationPageState
     setState(() => _isSubmitting = true);
 
     try {
-      final patientId = 'patient-${DateTime.now().microsecondsSinceEpoch}';
+      final patientId = const Uuid().v4();
 
       final name = _nameController.text.trim();
       final phone = _phoneController.text.trim();

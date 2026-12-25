@@ -8,6 +8,7 @@ import '../../core/database/database.dart';
 import '../../core/database/repositories/doctor_repository.dart';
 import '../../core/storage/doctor_document_storage.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../../core/workspace/workspace_scope.dart';
 import '../shared/wisteria_back_button.dart';
 import 'doctor_document_viewer_page.dart';
 
@@ -22,7 +23,8 @@ class DoctorProfilePage extends StatefulWidget {
 
 class _DoctorProfilePageState extends State<DoctorProfilePage> {
   late final DoctorRepository _doctorRepository;
-  late final DoctorDocumentStorage _documentStorage;
+  late DoctorDocumentStorage _documentStorage;
+  bool _storageReady = false;
 
   final _formKey = GlobalKey<FormState>();
 
@@ -46,8 +48,18 @@ class _DoctorProfilePageState extends State<DoctorProfilePage> {
   void initState() {
     super.initState();
     _doctorRepository = DoctorRepository(widget.database);
-    _documentStorage = DoctorDocumentStorage();
     _loadProfile();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_storageReady) {
+      _storageReady = true;
+      _documentStorage = DoctorDocumentStorage(
+        root: WorkspaceScope.maybeOf(context)?.storageRoot,
+      );
+    }
   }
 
   Future<void> _loadProfile() async {
@@ -142,16 +154,24 @@ class _DoctorProfilePageState extends State<DoctorProfilePage> {
         return;
       }
 
-      final savedPath = await _documentStorage.saveDocument(selectedFile.path!);
+      final saved = await _documentStorage.saveDocumentWithMetadata(
+        selectedFile.path!,
+      );
 
       if (!mounted) return;
 
       setState(() {
-        _documentPath = savedPath;
+        _documentPath = saved.absolutePath;
         _documentFileName = selectedFile.name;
       });
 
-      await _saveDocumentPathToProfile(savedPath, selectedFile.name);
+      await _saveDocumentPathToProfile(
+        saved.absolutePath,
+        selectedFile.name,
+        relativePath: saved.relativePath,
+        checksum: saved.checksum,
+        byteCount: saved.byteCount,
+      );
     } catch (e) {
       if (!mounted) return;
 
@@ -170,7 +190,13 @@ class _DoctorProfilePageState extends State<DoctorProfilePage> {
     }
   }
 
-  Future<void> _saveDocumentPathToProfile(String path, String name) async {
+  Future<void> _saveDocumentPathToProfile(
+    String path,
+    String name, {
+    String? relativePath,
+    String? checksum,
+    int? byteCount,
+  }) async {
     try {
       await _doctorRepository.saveProfile(
         id: 'local-doctor',
@@ -185,6 +211,9 @@ class _DoctorProfilePageState extends State<DoctorProfilePage> {
         signature: _optionalValue(_signatureController),
         documentPath: path,
         documentFileName: name,
+        documentRelativePath: relativePath,
+        documentChecksum: checksum,
+        documentByteCount: byteCount,
       );
     } catch (_) {}
   }

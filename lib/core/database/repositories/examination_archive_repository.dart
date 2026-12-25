@@ -108,7 +108,9 @@ class ExaminationArchiveRepository {
             WITH ranked AS (
               SELECT
                 r.id, r.examination_id, r.review_status, r.reviewed_at,
-                r.finalized_analysis,
+                r.finalized_analysis, r.cloud_id, r.workspace_id, r.created_at,
+                r.updated_at, r.local_revision, r.last_synced_version,
+                r.sync_status, r.last_synced_at, r.deleted_at, r.archived_at,
                 ROW_NUMBER() OVER (
                   PARTITION BY r.examination_id
                   ORDER BY r.reviewed_at DESC, r.id DESC
@@ -117,7 +119,10 @@ class ExaminationArchiveRepository {
               INNER JOIN examinations e ON e.id = r.examination_id
               WHERE e.patient_id = ?
             )
-            SELECT id, examination_id, review_status, reviewed_at, finalized_analysis
+            SELECT id, examination_id, review_status, reviewed_at,
+              finalized_analysis, cloud_id, workspace_id, created_at,
+              updated_at, local_revision, last_synced_version, sync_status,
+              last_synced_at, deleted_at, archived_at
             FROM ranked
             WHERE rn = 1
             ''',
@@ -131,7 +136,11 @@ class ExaminationArchiveRepository {
             WITH ranked AS (
               SELECT
                 f.id, f.examination_id, f.generated_at, f.file_path,
-                f.finalized_analysis,
+                f.finalized_analysis, f.relative_path, f.checksum, f.byte_count,
+                f.storage_object_path, f.file_sync_status, f.cloud_id,
+                f.workspace_id, f.created_at, f.updated_at, f.local_revision,
+                f.last_synced_version, f.sync_status, f.last_synced_at,
+                f.deleted_at, f.archived_at,
                 ROW_NUMBER() OVER (
                   PARTITION BY f.examination_id
                   ORDER BY f.generated_at DESC, f.id DESC
@@ -140,7 +149,11 @@ class ExaminationArchiveRepository {
               INNER JOIN examinations e ON e.id = f.examination_id
               WHERE e.patient_id = ?
             )
-            SELECT id, examination_id, generated_at, file_path, finalized_analysis
+            SELECT id, examination_id, generated_at, file_path,
+              finalized_analysis, relative_path, checksum, byte_count,
+              storage_object_path, file_sync_status, cloud_id, workspace_id,
+              created_at, updated_at, local_revision, last_synced_version,
+              sync_status, last_synced_at, deleted_at, archived_at
             FROM ranked
             WHERE rn = 1
             ''',

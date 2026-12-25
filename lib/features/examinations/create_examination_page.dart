@@ -13,6 +13,7 @@ import '../../core/models/system_model_catalog.dart';
 import '../../core/services/onnx_inference_service.dart';
 import '../../core/storage/medical_image_storage.dart';
 import '../../core/theme/wisteria_theme.dart';
+import '../../core/workspace/workspace_scope.dart';
 import '../patients/patient_examination_records_page.dart';
 import '../shared/wisteria_back_button.dart';
 import '../shared/wisteria_page_route.dart';
@@ -52,7 +53,8 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
   late final MedicalImageRepository _imageRepo;
   late final MedicalModelRepository _modelRepo;
   late final ModelRunRepository _runRepo;
-  late final MedicalImageStorage _imageStorage;
+  late MedicalImageStorage _imageStorage;
+  bool _storageReady = false;
 
   // ── Specialty selection ──
   String? _selectedSpecialty; // Selected from _specialtyToModelId.
@@ -124,8 +126,18 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
     _imageRepo = MedicalImageRepository(widget.database);
     _modelRepo = MedicalModelRepository(widget.database);
     _runRepo = ModelRunRepository(widget.database);
-    _imageStorage = MedicalImageStorage();
     _ensureModel();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_storageReady) {
+      _storageReady = true;
+      _imageStorage = MedicalImageStorage(
+        root: WorkspaceScope.maybeOf(context)?.storageRoot,
+      );
+    }
   }
 
   @override
@@ -302,7 +314,7 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
             _selectedImageOriginalName?.split('.').last.toLowerCase() ??
             'unknown';
 
-        final savedPath = await _imageStorage.saveImage(
+        final savedImage = await _imageStorage.saveImageWithMetadata(
           patientId: widget.patientId,
           examinationId: _draftExaminationId!,
           originalFilePath: imageFile.path,
@@ -314,15 +326,18 @@ class _CreateExaminationPageState extends State<CreateExaminationPage> {
         await _imageRepo.createMedicalImage(
           id: imageId,
           examinationId: _draftExaminationId!,
-          filePath: savedPath,
+          filePath: savedImage.absolutePath,
           originalFileName: _selectedImageOriginalName ?? 'unknown',
           fileFormat: extension,
           modality: _activeModality,
           clinicalDate: _imageDate!,
+          relativePath: savedImage.relativePath,
+          checksum: savedImage.checksum,
+          byteCount: savedImage.byteCount,
         );
 
         _savedImageId = imageId;
-        _savedImagePath = savedPath;
+        _savedImagePath = savedImage.absolutePath;
       }
 
       // Step 3: Run ONNX inference using the correct model.

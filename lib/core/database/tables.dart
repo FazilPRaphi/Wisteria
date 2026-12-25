@@ -1,10 +1,55 @@
 import 'package:drift/drift.dart';
 
 // ============================================================
+// SHARED SYNC METADATA MIXIN (added in schema v6)
+// ============================================================
+
+/// Common local-first synchronization metadata attached to every clinical
+/// entity table. Local revision counters (`localRevision`) are strictly
+/// separated from server-acknowledged versions (`lastSyncedVersion`).
+mixin SyncMetadataColumns on Table {
+  /// Stable, device-independent UUID v4 identifier used for cloud sync.
+  /// Never replaces legacy local primary keys (e.g. `local-doctor`,
+  /// `patient-<microseconds>`).
+  TextColumn get cloudId => text().nullable()();
+
+  /// Workspace UUID owning this record (local offline workspace until linked).
+  TextColumn get workspaceId => text().nullable()();
+
+  /// Local creation timestamp (defaults to current timestamp for backward
+  /// compatibility with legacy inserts).
+  DateTimeColumn get createdAt =>
+      dateTime().withDefault(currentDateAndTime)();
+
+  /// Local modification timestamp.
+  DateTimeColumn get updatedAt =>
+      dateTime().withDefault(currentDateAndTime)();
+
+  /// Monotonically incremented local edit revision (starts at 1).
+  IntColumn get localRevision => integer().withDefault(const Constant(1))();
+
+  /// Last server-acknowledged integer version (null until synced).
+  IntColumn get lastSyncedVersion => integer().nullable()();
+
+  /// Synchronization state: PENDING | SYNCED | CONFLICT | FAILED | LOCAL_ONLY.
+  TextColumn get syncStatus =>
+      text().withDefault(const Constant('PENDING'))();
+
+  /// Timestamp of last successful cloud synchronization acknowledgement.
+  DateTimeColumn get lastSyncedAt => dateTime().nullable()();
+
+  /// Soft-delete tombstone timestamp (null when active).
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  /// Archive timestamp (preserves record and child history without hard delete).
+  DateTimeColumn get archivedAt => dateTime().nullable()();
+}
+
+// ============================================================
 // DOCTOR PROFILE
 // ============================================================
 
-class DoctorProfiles extends Table {
+class DoctorProfiles extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get doctorName => text()();
@@ -25,6 +70,18 @@ class DoctorProfiles extends Table {
 
   TextColumn get documentFileName => text().nullable()();
 
+  // Portable file metadata (v6)
+  TextColumn get documentRelativePath => text().nullable()();
+
+  TextColumn get documentChecksum => text().nullable()();
+
+  IntColumn get documentByteCount => integer().nullable()();
+
+  TextColumn get documentStoragePath => text().nullable()();
+
+  TextColumn get documentFileSyncStatus =>
+      text().withDefault(const Constant('LOCAL_ONLY'))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
@@ -33,7 +90,7 @@ class DoctorProfiles extends Table {
 // PATIENT
 // ============================================================
 
-class Patients extends Table {
+class Patients extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get name => text()();
@@ -60,7 +117,7 @@ class Patients extends Table {
 // PREVIOUS MEDICAL INFORMATION
 // ============================================================
 
-class PreviousMedicalInformations extends Table {
+class PreviousMedicalInformations extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get patientId => text().references(Patients, #id)();
@@ -81,7 +138,7 @@ class PreviousMedicalInformations extends Table {
 // PREVIOUS MEDICATION
 // ============================================================
 
-class PreviousMedications extends Table {
+class PreviousMedications extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get patientId => text().references(Patients, #id)();
@@ -106,7 +163,7 @@ class PreviousMedications extends Table {
 // PREVIOUS TEST RESULTS
 // ============================================================
 
-class PreviousTestResults extends Table {
+class PreviousTestResults extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get patientId => text().references(Patients, #id)();
@@ -131,7 +188,7 @@ class PreviousTestResults extends Table {
 // PATIENT MEDICAL DOCUMENTS
 // ============================================================
 
-class MedicalDocuments extends Table {
+class MedicalDocuments extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
   TextColumn get patientId => text().references(Patients, #id)();
   TextColumn get originalName => text()();
@@ -151,6 +208,12 @@ class MedicalDocuments extends Table {
   TextColumn get failure => text().nullable()();
   DateTimeColumn get verifiedAt => dateTime().nullable()();
 
+  // Portable file metadata (v6)
+  TextColumn get relativePath => text().nullable()();
+  TextColumn get storageObjectPath => text().nullable()();
+  TextColumn get fileSyncStatus =>
+      text().withDefault(const Constant('LOCAL_ONLY'))();
+
   @override
   Set<Column> get primaryKey => {id};
   @override
@@ -163,7 +226,7 @@ class MedicalDocuments extends Table {
 // EXAMINATION
 // ============================================================
 
-class Examinations extends Table {
+class Examinations extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get patientId => text().references(Patients, #id)();
@@ -183,10 +246,34 @@ class Examinations extends Table {
 }
 
 // ============================================================
+// EXAMINATION AMENDMENTS (append-only addenda for completed exams, v6)
+// ============================================================
+
+class ExaminationAmendments extends Table with SyncMetadataColumns {
+  TextColumn get id => text()();
+
+  TextColumn get examinationId => text().references(Examinations, #id)();
+
+  TextColumn get authorDoctorId =>
+      text().nullable().references(DoctorProfiles, #id)();
+
+  TextColumn get amendmentType => text()();
+
+  TextColumn get reason => text()();
+
+  TextColumn get content => text()();
+
+  DateTimeColumn get authoredAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+// ============================================================
 // MEDICAL IMAGE
 // ============================================================
 
-class MedicalImages extends Table {
+class MedicalImages extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get examinationId => text().references(Examinations, #id)();
@@ -201,12 +288,24 @@ class MedicalImages extends Table {
 
   DateTimeColumn get clinicalDate => dateTime()();
 
+  // Portable file metadata (v6)
+  TextColumn get relativePath => text().nullable()();
+
+  TextColumn get checksum => text().nullable()();
+
+  IntColumn get byteCount => integer().nullable()();
+
+  TextColumn get storageObjectPath => text().nullable()();
+
+  TextColumn get fileSyncStatus =>
+      text().withDefault(const Constant('LOCAL_ONLY'))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
 
 // ============================================================
-// MEDICAL MODEL
+// MEDICAL MODEL (local reference catalog)
 // ============================================================
 
 class MedicalModels extends Table {
@@ -227,7 +326,7 @@ class MedicalModels extends Table {
 }
 
 // ============================================================
-// MODEL VERSION
+// MODEL VERSION (local reference catalog)
 // ============================================================
 
 class ModelVersions extends Table {
@@ -253,7 +352,7 @@ class ModelVersions extends Table {
 // MODEL RUN
 // ============================================================
 
-class ModelRuns extends Table {
+class ModelRuns extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get examinationId => text().references(Examinations, #id)();
@@ -276,7 +375,7 @@ class ModelRuns extends Table {
 // MODEL RUN RESULT
 // ============================================================
 
-class ModelRunResults extends Table {
+class ModelRunResults extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get modelRunId => text().references(ModelRuns, #id)();
@@ -297,7 +396,7 @@ class ModelRunResults extends Table {
 // MODEL FINDING
 // ============================================================
 
-class ModelFindings extends Table {
+class ModelFindings extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get modelRunResultId => text().references(ModelRunResults, #id)();
@@ -316,7 +415,7 @@ class ModelFindings extends Table {
 // AI ANALYSIS
 // ============================================================
 
-class AiAnalyses extends Table {
+class AiAnalyses extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get examinationId => text().references(Examinations, #id)();
@@ -341,10 +440,17 @@ class AiAnalyses extends Table {
 // EVIDENCE
 // ============================================================
 
-class Evidence extends Table {
+/// Supports both LLM-backed AI analyses (`analysisId` → `AiAnalyses.id`) and
+/// non-LLM mixed examination supporting history (`examinationId` →
+/// `Examinations.id`). At least one parent reference must be non-null.
+class Evidence extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
-  TextColumn get analysisId => text().references(AiAnalyses, #id)();
+  TextColumn get analysisId =>
+      text().nullable().references(AiAnalyses, #id)();
+
+  TextColumn get examinationId =>
+      text().nullable().references(Examinations, #id)();
 
   TextColumn get sourceType => text()();
 
@@ -358,13 +464,18 @@ class Evidence extends Table {
 
   @override
   Set<Column> get primaryKey => {id};
+
+  @override
+  List<String> get customConstraints => [
+    'CHECK (analysis_id IS NOT NULL OR examination_id IS NOT NULL)',
+  ];
 }
 
 // ============================================================
 // DOCTOR REVIEW
 // ============================================================
 
-class DoctorReviews extends Table {
+class DoctorReviews extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get examinationId => text().references(Examinations, #id)();
@@ -383,7 +494,7 @@ class DoctorReviews extends Table {
 // FINAL REPORT
 // ============================================================
 
-class FinalReports extends Table {
+class FinalReports extends Table with SyncMetadataColumns {
   TextColumn get id => text()();
 
   TextColumn get examinationId => text().references(Examinations, #id)();
@@ -394,14 +505,73 @@ class FinalReports extends Table {
 
   TextColumn get finalizedAnalysis => text()();
 
+  // Portable file metadata (v6)
+  TextColumn get relativePath => text().nullable()();
+
+  TextColumn get checksum => text().nullable()();
+
+  IntColumn get byteCount => integer().nullable()();
+
+  TextColumn get storageObjectPath => text().nullable()();
+
+  TextColumn get fileSyncStatus =>
+      text().withDefault(const Constant('LOCAL_ONLY'))();
+
   @override
   Set<Column> get primaryKey => {id};
 }
 
 // ============================================================
-// SYNC ITEM
+// LOCAL INFRASTRUCTURE & SYNC TABLES (v6)
 // ============================================================
 
+/// Tracks local offline and future cloud-linked workspaces on this device.
+class LocalWorkspaces extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get name => text().withDefault(const Constant('Local Workspace'))();
+
+  /// OFFLINE | CLOUD
+  TextColumn get mode => text().withDefault(const Constant('OFFLINE'))();
+
+  TextColumn get cloudWorkspaceId => text().nullable()();
+
+  TextColumn get cloudUserId => text().nullable()();
+
+  BoolColumn get isActive => boolean().withDefault(const Constant(true))();
+
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Persistent, idempotent mapping between local primary keys (including legacy
+/// non-UUID IDs like `local-doctor` and `patient-<microseconds>`) and stable
+/// cloud UUID v4 identifiers.
+class CloudIdMappings extends Table {
+  TextColumn get entityType => text()();
+
+  TextColumn get localId => text()();
+
+  TextColumn get cloudId => text()();
+
+  TextColumn get workspaceId => text().nullable()();
+
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {entityType, localId};
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {entityType, cloudId},
+  ];
+}
+
+/// Durable local synchronization outbox (upgraded from legacy SyncItems).
 class SyncItems extends Table {
   TextColumn get id => text()();
 
@@ -416,6 +586,104 @@ class SyncItems extends Table {
   TextColumn get syncStatus => text()();
 
   DateTimeColumn get updatedAt => dateTime()();
+
+  // Upgraded outbox columns (v6)
+  TextColumn get cloudId => text().nullable()();
+
+  TextColumn get workspaceId => text().nullable()();
+
+  /// UPSERT | DELETE | ARCHIVE | MEDIA_UPLOAD
+  TextColumn get operation => text().withDefault(const Constant('UPSERT'))();
+
+  IntColumn get baseCloudVersion => integer().nullable()();
+
+  TextColumn get payloadJson => text().nullable()();
+
+  IntColumn get retryCount => integer().withDefault(const Constant(0))();
+
+  TextColumn get lastError => text().nullable()();
+
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+
+  DateTimeColumn get nextAttemptAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Local conflict log storing both local and server snapshots for manual
+/// resolution in future sync phases.
+class SyncConflicts extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get workspaceId => text().nullable()();
+
+  TextColumn get entityType => text()();
+
+  TextColumn get entityId => text()();
+
+  TextColumn get cloudId => text().nullable()();
+
+  IntColumn get localRevision => integer()();
+
+  IntColumn get cloudVersion => integer()();
+
+  TextColumn get localSnapshotJson => text()();
+
+  TextColumn get cloudSnapshotJson => text()();
+
+  /// OPEN | RESOLVED_LOCAL | RESOLVED_CLOUD | DISMISSED
+  TextColumn get status => text().withDefault(const Constant('OPEN'))();
+
+  DateTimeColumn get detectedAt => dateTime().withDefault(currentDateAndTime)();
+
+  DateTimeColumn get resolvedAt => dateTime().nullable()();
+
+  TextColumn get resolutionNote => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Key/value local synchronization cursors and device metadata.
+class SyncMetadata extends Table {
+  TextColumn get key => text()();
+
+  TextColumn get workspaceId => text().nullable()();
+
+  TextColumn get value => text()();
+
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}
+
+/// Quarantined/audited database integrity issues detected during migration or
+/// integrity verification. Preserves full row JSON so ambiguous records are
+/// never silently deleted.
+class IntegrityIssues extends Table {
+  TextColumn get id => text()();
+
+  DateTimeColumn get detectedAt => dateTime().withDefault(currentDateAndTime)();
+
+  IntColumn get schemaVersion => integer()();
+
+  TextColumn get issueType => text()();
+
+  TextColumn get entityType => text()();
+
+  TextColumn get entityId => text().nullable()();
+
+  TextColumn get parentTable => text().nullable()();
+
+  TextColumn get details => text()();
+
+  TextColumn get rawRecordJson => text().nullable()();
+
+  /// REPAIRED | QUARANTINED | UNRESOLVED
+  TextColumn get resolutionStatus =>
+      text().withDefault(const Constant('UNRESOLVED'))();
 
   @override
   Set<Column> get primaryKey => {id};

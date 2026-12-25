@@ -44,7 +44,18 @@ void main() {
           find.text('Learn how Wisteria handles and protects your information.'),
           findsOneWidget,
         );
-        expect(find.byIcon(Icons.chevron_right_rounded), findsOneWidget);
+        // Security & Account also uses a navigation chevron; verify the
+        // Privacy Policy row specifically displays its chevron.
+        expect(
+          find.descendant(
+            of: find.ancestor(
+              of: find.text('Privacy Policy'),
+              matching: find.byType(Row),
+            ).first,
+            matching: find.byIcon(Icons.chevron_right_rounded),
+          ),
+          findsOneWidget,
+        );
 
         await tester.ensureVisible(find.text('Privacy Policy'));
         await tester.tap(find.text('Privacy Policy'));

@@ -323,6 +323,54 @@ class _PatientInformationPageState extends State<PatientInformationPage> {
         ),
       );
       Navigator.of(context).pop('deleted');
+    } on StateError catch (e) {
+      if (!mounted) return;
+      final archiveConfirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) {
+          final dlgColors = WisteriaColors.of(context);
+          return AlertDialog(
+            backgroundColor: dlgColors.surfaceContainer,
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+            title: Text(
+              'Archive Patient Instead?',
+              style: TextStyle(
+                color: dlgColors.textPrimary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            content: Text(
+              '${e.message}\n\nArchiving hides "${patient.name}" from the active directory while preserving all examinations, documents, images, and AI results.',
+              style: TextStyle(color: dlgColors.textSecondary, height: 1.4),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: dlgColors.primaryMuted,
+                  foregroundColor: dlgColors.textOnPrimary,
+                ),
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Archive Patient'),
+              ),
+            ],
+          );
+        },
+      );
+      if (archiveConfirmed == true) {
+        await _patientRepository.archivePatient(patient.id);
+        if (!mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Patient "${patient.name}" archived safely.'),
+            backgroundColor: WisteriaColors.of(context).primaryMuted,
+          ),
+        );
+        Navigator.of(context).pop('deleted');
+      }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(

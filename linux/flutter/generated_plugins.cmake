@@ -3,7 +3,9 @@
 #
 
 list(APPEND FLUTTER_PLUGIN_LIST
+  app_links_linux
   flutter_onnxruntime
+  flutter_secure_storage_linux
   pp_ocr
   url_launcher_linux
 )

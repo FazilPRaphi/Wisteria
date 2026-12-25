@@ -4,7 +4,7 @@ import '../../core/database/database.dart';
 import '../../core/theme/wisteria_theme.dart';
 import '../doctor/doctor_profile_page.dart';
 import '../models/medical_model_page.dart';
-import '../shared/placeholder_page.dart';
+import '../sync/sync_account_page.dart';
 import 'settings_page.dart';
 
 /// Panel B — Doctor & System Workspace
@@ -110,17 +110,11 @@ class SystemWorkspacePanel extends StatelessWidget {
       ),
       _SystemCard(
         title: 'Sync',
-        subtitle: 'Data synchronization across workstations',
+        subtitle: 'Cloud account connection and synchronization status',
         accentColor: colors.secondary,
         tintColor: colors.primary,
         imagePath: 'assets/images/data sync.jpg',
-        onTap: () => _navigate(
-          context,
-          const PlaceholderPage(
-            title: 'Data Synchronization',
-            subtitle: 'Synchronize clinical data across your workstations.',
-          ),
-        ),
+        onTap: () => _navigate(context, const SyncAccountPage()),
       ),
     ];
 
